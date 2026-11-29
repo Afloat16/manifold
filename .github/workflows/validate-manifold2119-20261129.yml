@@ -1,4 +1,5 @@
 name: Validate OBJ stream failure fixtures (2026-11-29)
+run-name: OBJ stream fixtures at 921aaee3
 'on':
   push:
     branches:
