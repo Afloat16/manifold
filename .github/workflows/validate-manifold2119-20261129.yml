@@ -1,0 +1,140 @@
+name: Validate OBJ stream failure fixtures (2026-11-29)
+'on':
+  push:
+    branches:
+    - validation/obj-stream-fixtures-20261129
+permissions:
+  contents: read
+jobs:
+  native_obj:
+    name: Native OBJ tests and old-loop control
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CC: gcc-14
+      CXX: g++-14
+    steps:
+    - uses: actions/checkout@v7
+    - name: Select the exact source candidate
+      shell: bash
+      run: |
+        set -euo pipefail
+        cp .github/validation/validate-manifold2119-control.sh "$RUNNER_TEMP/validate-manifold2119-control.sh"
+        git fetch --no-tags --depth=1 origin 921aaee3320d438f02cf86b3aa32c6751fc0baf5
+        git checkout --detach 921aaee3320d438f02cf86b3aa32c6751fc0baf5
+        test "$(git rev-parse HEAD)" = "921aaee3320d438f02cf86b3aa32c6751fc0baf5"
+        git rev-parse HEAD
+    - name: Install CMake
+      uses: awalsh128/cache-apt-pkgs-action@v1
+      with:
+        packages: cmake
+        version: '1'
+    - &id001
+      uses: ./.github/actions/git-clone
+      with:
+        name: gtest
+        url: https://github.com/google/googletest.git
+        tag: v1.17.0
+    - name: Configure native
+      shell: bash
+      run: |
+        set -euo pipefail
+        cmake -S . -B "$RUNNER_TEMP/manifold-native" \
+          -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_CXX_STANDARD=17 \
+          -DBUILD_SHARED_LIBS=ON -DMANIFOLD_STRICT=ON \
+          -DMANIFOLD_DEBUG=ON -DMANIFOLD_ASSERT=ON -DMANIFOLD_PAR=OFF \
+          -DMANIFOLD_TEST=ON -DMANIFOLD_PYBIND=OFF -DASSIMP_ENABLE=OFF \
+          -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST="$GITHUB_WORKSPACE/gtest"
+    - name: Build native tests
+      shell: bash
+      run: |
+        set -euo pipefail
+        cmake --build "$RUNNER_TEMP/manifold-native" --target manifold_test --parallel 2
+    - name: Run native OBJ tests
+      shell: bash
+      run: |
+        set -euo pipefail
+        cd "$RUNNER_TEMP/manifold-native/test"
+        ./manifold_test --gtest_filter='Manifold.Obj*'
+    - name: Verify the old reader loop hangs and restore the fix
+      shell: bash
+      run: |
+        set -euo pipefail
+        bash "$RUNNER_TEMP/validate-manifold2119-control.sh" "$RUNNER_TEMP/manifold-native" native
+    - name: Verify source remains unchanged
+      shell: bash
+      run: |
+        set -euo pipefail
+        git diff --exit-code
+  wasm_obj:
+    name: WASM OBJ tests (DEBUG=${{ matrix.debug }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        debug:
+        - 'OFF'
+        - 'ON'
+    steps:
+    - uses: actions/checkout@v7
+    - name: Select the exact source candidate
+      shell: bash
+      run: |
+        set -euo pipefail
+        cp .github/validation/validate-manifold2119-control.sh "$RUNNER_TEMP/validate-manifold2119-control.sh"
+        git fetch --no-tags --depth=1 origin 921aaee3320d438f02cf86b3aa32c6751fc0baf5
+        git checkout --detach 921aaee3320d438f02cf86b3aa32c6751fc0baf5
+        test "$(git rev-parse HEAD)" = "921aaee3320d438f02cf86b3aa32c6751fc0baf5"
+        git rev-parse HEAD
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '24'
+    - name: Install CMake
+      uses: awalsh128/cache-apt-pkgs-action@v1
+      with:
+        packages: cmake
+        version: '1'
+    - name: Setup Emsdk 5.0.2
+      uses: mymindstorm/setup-emsdk@v16
+      with:
+        version: 5.0.2
+    - uses: ./.github/actions/git-clone
+      with:
+        name: tbb
+        url: https://github.com/oneapi-src/oneTBB.git
+        tag: v2022.3.0
+    - *id001
+    - name: Configure WASM with the upstream exception policy
+      shell: bash
+      run: |
+        set -euo pipefail
+        emcmake cmake -S . -B "$RUNNER_TEMP/manifold-wasm" \
+          -DCMAKE_BUILD_TYPE=MinSizeRel -DMANIFOLD_STRICT=ON \
+          -DMANIFOLD_PAR=OFF -DMANIFOLD_USE_BUILTIN_TBB=ON \
+          -DMANIFOLD_DEBUG=${{ matrix.debug }} -DMANIFOLD_ASSERT=${{ matrix.debug }} \
+          -DMANIFOLD_TEST=ON -DMANIFOLD_PYBIND=OFF \
+          -DFETCHCONTENT_SOURCE_DIR_TBB="$GITHUB_WORKSPACE/tbb" \
+          -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST="$GITHUB_WORKSPACE/gtest"
+    - name: Build WASM tests
+      shell: bash
+      run: |
+        set -euo pipefail
+        cmake --build "$RUNNER_TEMP/manifold-wasm" --target manifold_test --parallel 2
+    - name: Run WASM OBJ tests
+      shell: bash
+      run: |
+        set -euo pipefail
+        cd "$RUNNER_TEMP/manifold-wasm/test"
+        node ./manifold_test.js --gtest_filter='Manifold.Obj*'
+    - name: Verify the release old-loop control and restore the fix
+      shell: bash
+      run: |
+        set -euo pipefail
+        bash "$RUNNER_TEMP/validate-manifold2119-control.sh" "$RUNNER_TEMP/manifold-wasm" wasm
+      if: matrix.debug == 'OFF'
+    - name: Verify source remains unchanged
+      shell: bash
+      run: |
+        set -euo pipefail
+        git diff --exit-code
