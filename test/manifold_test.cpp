@@ -1075,6 +1075,48 @@ TEST(Manifold, ObjHugeFaceIndex) {
   }
 }
 
+// Report a read failure without throwing, including in WASM release builds.
+class BadReadBuffer : public std::stringbuf {
+ public:
+  BadReadBuffer(const std::string& input, std::istream& stream)
+      : std::stringbuf(input), stream_(stream) {}
+
+ private:
+  int_type underflow() override {
+    stream_.setstate(std::ios::badbit);
+    return traits_type::to_int_type('\n');
+  }
+  int_type uflow() override { return underflow(); }
+
+  std::istream& stream_;
+};
+
+TEST(Manifold, ObjReadFailureState) {
+  for (const auto& input :
+       {std::string(), std::string(kTetOBJ) + "f 2 3 4\n"}) {
+    for (bool asManifold : {false, true}) {
+      std::istream stream(nullptr);
+      BadReadBuffer buffer(input, stream);
+      stream.rdbuf(&buffer);
+      ASSERT_TRUE(stream.good());
+      const size_t expectedVerts = input.empty() ? 0 : 4;
+
+      if (asManifold) {
+        const Manifold mesh = Manifold::ReadOBJ(stream);
+        EXPECT_EQ(mesh.NumVert(), expectedVerts);
+      } else {
+        const MeshGL64 mesh = ReadOBJ(stream);
+        EXPECT_EQ(mesh.NumVert(), expectedVerts);
+      }
+
+      EXPECT_TRUE(stream.bad());
+      EXPECT_FALSE(stream.eof());
+    }
+  }
+}
+
+#if (defined(__cpp_exceptions) || defined(_CPPUNWIND)) && \
+    !defined(__EMSCRIPTEN__)
 class FailingReadBuffer : public std::stringbuf {
  public:
   explicit FailingReadBuffer(const std::string& input)
@@ -1119,6 +1161,7 @@ TEST(Manifold, ObjReadFailureExceptionMask) {
     }
   }
 }
+#endif
 #endif
 
 TEST(Manifold, OppositeFace) {
