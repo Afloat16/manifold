@@ -1,0 +1,740 @@
+Note: Google Test filter = Manifold.*:Smooth.*:Boolean.*:BooleanComplex.*:Context.*:Properties.*
+[==========] Running 358 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 19 tests from Properties
+[ RUN      ] Properties.Measurements
+[       OK ] Properties.Measurements (0 ms)
+[ RUN      ] Properties.BooleanBarycentricWeightsRemainFinite
+[       OK ] Properties.BooleanBarycentricWeightsRemainFinite (0 ms)
+[ RUN      ] Properties.Epsilon
+[       OK ] Properties.Epsilon (0 ms)
+[ RUN      ] Properties.Epsilon2
+[       OK ] Properties.Epsilon2 (0 ms)
+[ RUN      ] Properties.Tolerance
+[       OK ] Properties.Tolerance (0 ms)
+[ RUN      ] Properties.ToleranceSphere
+[       OK ] Properties.ToleranceSphere (22048 ms)
+[ RUN      ] Properties.ToleranceCylinder
+[       OK ] Properties.ToleranceCylinder (2 ms)
+[ RUN      ] Properties.ToleranceCube
+[       OK ] Properties.ToleranceCube (0 ms)
+[ RUN      ] Properties.CalculateCurvature
+[       OK ] Properties.CalculateCurvature (9 ms)
+[ RUN      ] Properties.MeanCurvatureObtuseConvexDihedrals
+[       OK ] Properties.MeanCurvatureObtuseConvexDihedrals (0 ms)
+[ RUN      ] Properties.MeanCurvatureObtuseConcaveDihedrals
+[       OK ] Properties.MeanCurvatureObtuseConcaveDihedrals (0 ms)
+[ RUN      ] Properties.MeanCurvatureRotatedCube
+[       OK ] Properties.MeanCurvatureRotatedCube (0 ms)
+[ RUN      ] Properties.CurvatureChannels
+[       OK ] Properties.CurvatureChannels (1 ms)
+[ RUN      ] Properties.CalculateNormals
+[       OK ] Properties.CalculateNormals (2 ms)
+[ RUN      ] Properties.CalculateNormalsWithPropertySeams
+[       OK ] Properties.CalculateNormalsWithPropertySeams (0 ms)
+[ RUN      ] Properties.PropertyIndexTooLarge
+[       OK ] Properties.PropertyIndexTooLarge (0 ms)
+[ RUN      ] Properties.SetPropertiesNegative
+[       OK ] Properties.SetPropertiesNegative (0 ms)
+[ RUN      ] Properties.Coplanar
+[       OK ] Properties.Coplanar (0 ms)
+[ RUN      ] Properties.CalculateCurvatureDeterministic
+[       OK ] Properties.CalculateCurvatureDeterministic (38 ms)
+[----------] 19 tests from Properties (22108 ms total)
+
+[----------] 151 tests from Manifold
+[ RUN      ] Manifold.GetMeshGL
+[       OK ] Manifold.GetMeshGL (0 ms)
+[ RUN      ] Manifold.SharedTopologyCopyIsolation
+[       OK ] Manifold.SharedTopologyCopyIsolation (2 ms)
+[ RUN      ] Manifold.SharedTopologyThrowingCallbacks
+[       OK ] Manifold.SharedTopologyThrowingCallbacks (0 ms)
+[ RUN      ] Manifold.SharedTopologyConcurrentCopies
+[       OK ] Manifold.SharedTopologyConcurrentCopies (14 ms)
+[ RUN      ] Manifold.WarpNonFiniteResults
+[       OK ] Manifold.WarpNonFiniteResults (0 ms)
+[ RUN      ] Manifold.MeshDeterminism
+[       OK ] Manifold.MeshDeterminism (0 ms)
+[ RUN      ] Manifold.Empty
+[       OK ] Manifold.Empty (0 ms)
+[ RUN      ] Manifold.ErrorStrings
+[       OK ] Manifold.ErrorStrings (0 ms)
+[ RUN      ] Manifold.ValidInput
+[       OK ] Manifold.ValidInput (0 ms)
+[ RUN      ] Manifold.ValidInputOneRunIndex
+[       OK ] Manifold.ValidInputOneRunIndex (0 ms)
+[ RUN      ] Manifold.InvalidInput1
+[       OK ] Manifold.InvalidInput1 (0 ms)
+[ RUN      ] Manifold.InvalidInput2
+[       OK ] Manifold.InvalidInput2 (0 ms)
+[ RUN      ] Manifold.InvalidInput3
+[       OK ] Manifold.InvalidInput3 (0 ms)
+[ RUN      ] Manifold.InvalidInput4
+[       OK ] Manifold.InvalidInput4 (0 ms)
+[ RUN      ] Manifold.InvalidInput5
+[       OK ] Manifold.InvalidInput5 (0 ms)
+[ RUN      ] Manifold.InvalidInputOddHalfedgeCount
+[       OK ] Manifold.InvalidInputOddHalfedgeCount (0 ms)
+[ RUN      ] Manifold.InvalidInput6
+[       OK ] Manifold.InvalidInput6 (0 ms)
+[ RUN      ] Manifold.InvalidInput64BitIndex
+[       OK ] Manifold.InvalidInput64BitIndex (0 ms)
+[ RUN      ] Manifold.InvalidInputPropertiesWrongLength
+[       OK ] Manifold.InvalidInputPropertiesWrongLength (0 ms)
+[ RUN      ] Manifold.InvalidInput7
+[       OK ] Manifold.InvalidInput7 (0 ms)
+[ RUN      ] Manifold.InvalidInputRunIndexPastEnd
+[       OK ] Manifold.InvalidInputRunIndexPastEnd (0 ms)
+[ RUN      ] Manifold.InvalidInputRunIndexDecreasing
+[       OK ] Manifold.InvalidInputRunIndexDecreasing (0 ms)
+[ RUN      ] Manifold.InvalidInputRunIndexStart
+[       OK ] Manifold.InvalidInputRunIndexStart (0 ms)
+[ RUN      ] Manifold.InvalidInputRunIDsWithoutIndex
+[       OK ] Manifold.InvalidInputRunIDsWithoutIndex (0 ms)
+[ RUN      ] Manifold.InvalidInputShortTangents
+[       OK ] Manifold.InvalidInputShortTangents (0 ms)
+[ RUN      ] Manifold.LongTangents
+[       OK ] Manifold.LongTangents (0 ms)
+[ RUN      ] Manifold.InvalidInputNoProperties
+[       OK ] Manifold.InvalidInputNoProperties (0 ms)
+[ RUN      ] Manifold.ErrorPropagationDecompose
+[       OK ] Manifold.ErrorPropagationDecompose (0 ms)
+[ RUN      ] Manifold.ErrorPropagationHull
+[       OK ] Manifold.ErrorPropagationHull (0 ms)
+[ RUN      ] Manifold.ErrorPropagationHullMulti
+[       OK ] Manifold.ErrorPropagationHullMulti (0 ms)
+[ RUN      ] Manifold.ErrorPropagationSetProperties
+[       OK ] Manifold.ErrorPropagationSetProperties (0 ms)
+[ RUN      ] Manifold.ErrorPropagationCalculateCurvature
+[       OK ] Manifold.ErrorPropagationCalculateCurvature (0 ms)
+[ RUN      ] Manifold.ErrorPropagationCalculateNormals
+[       OK ] Manifold.ErrorPropagationCalculateNormals (0 ms)
+[ RUN      ] Manifold.NormalsCavity
+[       OK ] Manifold.NormalsCavity (1 ms)
+[ RUN      ] Manifold.NormalsRotateBeforeCalc
+[       OK ] Manifold.NormalsRotateBeforeCalc (0 ms)
+[ RUN      ] Manifold.LargeRotationsPreserveVolume
+[       OK ] Manifold.LargeRotationsPreserveVolume (0 ms)
+[ RUN      ] Manifold.NormalsRotateAfterCalc
+[       OK ] Manifold.NormalsRotateAfterCalc (0 ms)
+[ RUN      ] Manifold.NormalsAutoSubstitute
+[       OK ] Manifold.NormalsAutoSubstitute (0 ms)
+[ RUN      ] Manifold.NormalsRoundTrip
+[       OK ] Manifold.NormalsRoundTrip (2 ms)
+[ RUN      ] Manifold.NormalsRefinePreserved
+[       OK ] Manifold.NormalsRefinePreserved (1 ms)
+[ RUN      ] Manifold.NormalsSmoothByNormalsNoArg
+[       OK ] Manifold.NormalsSmoothByNormalsNoArg (0 ms)
+[ RUN      ] Manifold.NormalsDroppedWithChannels
+[       OK ] Manifold.NormalsDroppedWithChannels (0 ms)
+[ RUN      ] Manifold.NormalsNormalizedPerRun
+[       OK ] Manifold.NormalsNormalizedPerRun (1 ms)
+[ RUN      ] Manifold.NormalsSharedPropVertMixedFlagsUndefined
+[       OK ] Manifold.NormalsSharedPropVertMixedFlagsUndefined (0 ms)
+[ RUN      ] Manifold.GetNormalUnflaggedMeshFrame
+[       OK ] Manifold.GetNormalUnflaggedMeshFrame (0 ms)
+[ RUN      ] Manifold.MixedNormalsDefaultIDRoundTrip
+[       OK ] Manifold.MixedNormalsDefaultIDRoundTrip (6 ms)
+[ RUN      ] Manifold.UntrackedRunsGroupedByNormals
+[       OK ] Manifold.UntrackedRunsGroupedByNormals (0 ms)
+[ RUN      ] Manifold.TransformMixedNormalsPerMeshID
+[       OK ] Manifold.TransformMixedNormalsPerMeshID (0 ms)
+[ RUN      ] Manifold.AsOriginalMixedNormalsKept
+[       OK ] Manifold.AsOriginalMixedNormalsKept (7 ms)
+[ RUN      ] Manifold.MinkowskiKeepsNormals
+[       OK ] Manifold.MinkowskiKeepsNormals (145 ms)
+[ RUN      ] Manifold.ComposeMixedNormalsPerMeshID
+[       OK ] Manifold.ComposeMixedNormalsPerMeshID (0 ms)
+[ RUN      ] Manifold.BooleanSubtractMixedQPerMeshIDNegation
+[       OK ] Manifold.BooleanSubtractMixedQPerMeshIDNegation (1 ms)
+[ RUN      ] Manifold.ErrorPropagationSmoothByNormals
+[       OK ] Manifold.ErrorPropagationSmoothByNormals (0 ms)
+[ RUN      ] Manifold.ErrorPropagationRefine
+[       OK ] Manifold.ErrorPropagationRefine (0 ms)
+[ RUN      ] Manifold.ErrorPropagationAsOriginal
+[       OK ] Manifold.ErrorPropagationAsOriginal (0 ms)
+[ RUN      ] Manifold.ErrorPropagationWarp
+[       OK ] Manifold.ErrorPropagationWarp (0 ms)
+[ RUN      ] Manifold.ErrorPropagationMinkowski
+[       OK ] Manifold.ErrorPropagationMinkowski (0 ms)
+[ RUN      ] Manifold.ErrorPropagationSplitByPlane
+[       OK ] Manifold.ErrorPropagationSplitByPlane (0 ms)
+[ RUN      ] Manifold.ErrorPropagationTrimByPlane
+[       OK ] Manifold.ErrorPropagationTrimByPlane (0 ms)
+[ RUN      ] Manifold.ErrorPropagationMirror
+[       OK ] Manifold.ErrorPropagationMirror (0 ms)
+[ RUN      ] Manifold.ErrorPropagationSimplify
+[       OK ] Manifold.ErrorPropagationSimplify (0 ms)
+[ RUN      ] Manifold.ObjRoundTrip
+[       OK ] Manifold.ObjRoundTrip (1 ms)
+[ RUN      ] Manifold.ObjReportShortWrites
+[       OK ] Manifold.ObjReportShortWrites (0 ms)
+[ RUN      ] Manifold.ObjReportFlushErrors
+[       OK ] Manifold.ObjReportFlushErrors (0 ms)
+[ RUN      ] Manifold.ObjNoTrailingNewline
+[       OK ] Manifold.ObjNoTrailingNewline (0 ms)
+[ RUN      ] Manifold.ObjHugeFaceIndex
+[       OK ] Manifold.ObjHugeFaceIndex (0 ms)
+[ RUN      ] Manifold.ObjFiniteVerticesRoundTripExactly
+[       OK ] Manifold.ObjFiniteVerticesRoundTripExactly (0 ms)
+[ RUN      ] Manifold.ObjRandomFiniteVerticesRoundTripExactly
+[       OK ] Manifold.ObjRandomFiniteVerticesRoundTripExactly (6 ms)
+[ RUN      ] Manifold.ObjReadScientificCoordinates
+[       OK ] Manifold.ObjReadScientificCoordinates (0 ms)
+[ RUN      ] Manifold.ObjReadHexadecimalCoordinates
+[       OK ] Manifold.ObjReadHexadecimalCoordinates (0 ms)
+[ RUN      ] Manifold.ObjThinSolidRetainsVolume
+[       OK ] Manifold.ObjThinSolidRetainsVolume (0 ms)
+[ RUN      ] Manifold.ObjOrdinarySolidRoundTrip
+[       OK ] Manifold.ObjOrdinarySolidRoundTrip (0 ms)
+[ RUN      ] Manifold.OppositeFace
+[       OK ] Manifold.OppositeFace (0 ms)
+[ RUN      ] Manifold.Decompose
+[       OK ] Manifold.Decompose (0 ms)
+[ RUN      ] Manifold.DecomposeGroupsEnclosedNegativeVolume
+[       OK ] Manifold.DecomposeGroupsEnclosedNegativeVolume (0 ms)
+[ RUN      ] Manifold.DecomposeDeeplyNestedVugsAndSeparateSolid
+[       OK ] Manifold.DecomposeDeeplyNestedVugsAndSeparateSolid (0 ms)
+[ RUN      ] Manifold.DecomposeProps
+[       OK ] Manifold.DecomposeProps (0 ms)
+[ RUN      ] Manifold.DecomposeManyUnequalComponents
+[       OK ] Manifold.DecomposeManyUnequalComponents (1 ms)
+[ RUN      ] Manifold.Sphere
+[       OK ] Manifold.Sphere (2 ms)
+[ RUN      ] Manifold.CircularQualityPerThread
+[       OK ] Manifold.CircularQualityPerThread (47 ms)
+[ RUN      ] Manifold.CircularQualitySegmentsFor
+[       OK ] Manifold.CircularQualitySegmentsFor (0 ms)
+[ RUN      ] Manifold.CircularQualityFactories
+[       OK ] Manifold.CircularQualityFactories (1 ms)
+[ RUN      ] Manifold.RevolveDivisionsForAngle
+[       OK ] Manifold.RevolveDivisionsForAngle (499 ms)
+[ RUN      ] Manifold.CircularSegmentsTinyAngle
+[       OK ] Manifold.CircularSegmentsTinyAngle (0 ms)
+[ RUN      ] Manifold.AssignToMovedFrom
+[       OK ] Manifold.AssignToMovedFrom (0 ms)
+[ RUN      ] Manifold.Cylinder
+[       OK ] Manifold.Cylinder (21 ms)
+[ RUN      ] Manifold.CylinderZeroRadiusLow
+[       OK ] Manifold.CylinderZeroRadiusLow (5 ms)
+[ RUN      ] Manifold.CylinderCenter
+[       OK ] Manifold.CylinderCenter (5 ms)
+[ RUN      ] Manifold.ConstructorsOriginalID
+[       OK ] Manifold.ConstructorsOriginalID (0 ms)
+[ RUN      ] Manifold.Extrude
+[       OK ] Manifold.Extrude (0 ms)
+[ RUN      ] Manifold.ExtrudeInvalid
+[       OK ] Manifold.ExtrudeInvalid (0 ms)
+[ RUN      ] Manifold.ShortContours
+[       OK ] Manifold.ShortContours (0 ms)
+[ RUN      ] Manifold.ExtrudeNegativeDivisions
+[       OK ] Manifold.ExtrudeNegativeDivisions (0 ms)
+[ RUN      ] Manifold.ExtrudeSquare
+[       OK ] Manifold.ExtrudeSquare (0 ms)
+[ RUN      ] Manifold.ExtrudeCone
+[       OK ] Manifold.ExtrudeCone (0 ms)
+[ RUN      ] Manifold.Revolve
+[       OK ] Manifold.Revolve (0 ms)
+[ RUN      ] Manifold.Revolve2
+[       OK ] Manifold.Revolve2 (0 ms)
+[ RUN      ] Manifold.Revolve3
+[       OK ] Manifold.Revolve3 (0 ms)
+[ RUN      ] Manifold.RevolveClip
+[       OK ] Manifold.RevolveClip (0 ms)
+[ RUN      ] Manifold.PartialRevolveOnYAxis
+[       OK ] Manifold.PartialRevolveOnYAxis (0 ms)
+[ RUN      ] Manifold.PartialRevolveOffset
+[       OK ] Manifold.PartialRevolveOffset (0 ms)
+[ RUN      ] Manifold.PartialRevolveSmallAngle
+[       OK ] Manifold.PartialRevolveSmallAngle (0 ms)
+[ RUN      ] Manifold.RevolveInvalidAngle
+[       OK ] Manifold.RevolveInvalidAngle (0 ms)
+[ RUN      ] Manifold.RevolveSliceCountOverflow
+[       OK ] Manifold.RevolveSliceCountOverflow (0 ms)
+[ RUN      ] Manifold.RevolveAxisVerticesNotRepeated
+[       OK ] Manifold.RevolveAxisVerticesNotRepeated (1522 ms)
+[ RUN      ] Manifold.RevolveNegativeAngle
+[       OK ] Manifold.RevolveNegativeAngle (0 ms)
+[ RUN      ] Manifold.Warp
+[       OK ] Manifold.Warp (0 ms)
+[ RUN      ] Manifold.Warp2
+[       OK ] Manifold.Warp2 (0 ms)
+[ RUN      ] Manifold.WarpBatch
+[       OK ] Manifold.WarpBatch (0 ms)
+[ RUN      ] Manifold.Project
+[       OK ] Manifold.Project (0 ms)
+[ RUN      ] Manifold.ProjectRefinedSphereContours
+[       OK ] Manifold.ProjectRefinedSphereContours (53 ms)
+[ RUN      ] Manifold.ProjectGrowingContoursAndHoles
+[       OK ] Manifold.ProjectGrowingContoursAndHoles (26 ms)
+[ RUN      ] Manifold.Transform
+[       OK ] Manifold.Transform (0 ms)
+[ RUN      ] Manifold.Slice
+[       OK ] Manifold.Slice (0 ms)
+[ RUN      ] Manifold.SliceEmptyObject
+[       OK ] Manifold.SliceEmptyObject (0 ms)
+[ RUN      ] Manifold.Simplify
+[       OK ] Manifold.Simplify (12 ms)
+[ RUN      ] Manifold.SimplifyNaNTolerance
+[       OK ] Manifold.SimplifyNaNTolerance (12 ms)
+[ RUN      ] Manifold.SimplifyToEmpty
+[       OK ] Manifold.SimplifyToEmpty (0 ms)
+[ RUN      ] Manifold.SimplifyThinJamb
+[       OK ] Manifold.SimplifyThinJamb (0 ms)
+[ RUN      ] Manifold.MeshID
+[       OK ] Manifold.MeshID (0 ms)
+[ RUN      ] Manifold.MeshRelation
+[       OK ] Manifold.MeshRelation (10 ms)
+[ RUN      ] Manifold.MeshRelationTransform
+[       OK ] Manifold.MeshRelationTransform (0 ms)
+[ RUN      ] Manifold.MeshRelationRefine
+[       OK ] Manifold.MeshRelationRefine (46 ms)
+[ RUN      ] Manifold.MeshRelationRefinePrecision
+[       OK ] Manifold.MeshRelationRefinePrecision (6 ms)
+[ RUN      ] Manifold.MeshGLRoundTrip
+[       OK ] Manifold.MeshGLRoundTrip (0 ms)
+[ RUN      ] Manifold.Merge
+[       OK ] Manifold.Merge (0 ms)
+[ RUN      ] Manifold.MergeTolerance
+[       OK ] Manifold.MergeTolerance (0 ms)
+[ RUN      ] Manifold.MergeNaNTolerance
+[       OK ] Manifold.MergeNaNTolerance (0 ms)
+[ RUN      ] Manifold.MergeCollapsedEdgeParity
+[       OK ] Manifold.MergeCollapsedEdgeParity (0 ms)
+[ RUN      ] Manifold.MergeSingleCollapsedTriangle
+[       OK ] Manifold.MergeSingleCollapsedTriangle (0 ms)
+[ RUN      ] Manifold.MergeEmpty
+[       OK ] Manifold.MergeEmpty (0 ms)
+[ RUN      ] Manifold.PinchedVert
+[       OK ] Manifold.PinchedVert (0 ms)
+[ RUN      ] Manifold.FaceIDRoundTrip
+[       OK ] Manifold.FaceIDRoundTrip (0 ms)
+[ RUN      ] Manifold.MirrorUnion
+[       OK ] Manifold.MirrorUnion (0 ms)
+[ RUN      ] Manifold.MirrorUnion2
+[       OK ] Manifold.MirrorUnion2 (0 ms)
+[ RUN      ] Manifold.MirroredNormals
+[       OK ] Manifold.MirroredNormals (0 ms)
+[ RUN      ] Manifold.Invalid
+[       OK ] Manifold.Invalid (0 ms)
+[ RUN      ] Manifold.EmptyCrossSectionGivesEmpty
+[       OK ] Manifold.EmptyCrossSectionGivesEmpty (0 ms)
+[ RUN      ] Manifold.InvalidParameterWithEmptyCrossSection
+[       OK ] Manifold.InvalidParameterWithEmptyCrossSection (0 ms)
+[ RUN      ] Manifold.NonFiniteCubeIsInvalid
+[       OK ] Manifold.NonFiniteCubeIsInvalid (0 ms)
+[ RUN      ] Manifold.NonFiniteSphereIsInvalid
+[       OK ] Manifold.NonFiniteSphereIsInvalid (0 ms)
+[ RUN      ] Manifold.NonFiniteCylinderIsInvalid
+[       OK ] Manifold.NonFiniteCylinderIsInvalid (0 ms)
+[ RUN      ] Manifold.NonFiniteRevolveCoordinatesAreInvalid
+[       OK ] Manifold.NonFiniteRevolveCoordinatesAreInvalid (0 ms)
+[ RUN      ] Manifold.RevolveStillIgnoresShortContours
+[       OK ] Manifold.RevolveStillIgnoresShortContours (0 ms)
+[ RUN      ] Manifold.CylinderFiniteNegativeTopRadiusUsesBottomRadius
+[       OK ] Manifold.CylinderFiniteNegativeTopRadiusUsesBottomRadius (0 ms)
+[ RUN      ] Manifold.CylinderExtremeRadiusRatio
+[       OK ] Manifold.CylinderExtremeRadiusRatio (0 ms)
+[ RUN      ] Manifold.MergeDegenerates
+[       OK ] Manifold.MergeDegenerates (0 ms)
+[ RUN      ] Manifold.MergeRefine
+[       OK ] Manifold.MergeRefine (1 ms)
+[ RUN      ] Manifold.DeepChainDoesNotOverflowNumLeaves
+[       OK ] Manifold.DeepChainDoesNotOverflowNumLeaves (2746 ms)
+[ RUN      ] Manifold.DedupeEdgesNeverMovesACorner
+[       OK ] Manifold.DedupeEdgesNeverMovesACorner (326 ms)
+[ RUN      ] Manifold.RemoveDegeneratesSplitsAtNewVert
+[       OK ] Manifold.RemoveDegeneratesSplitsAtNewVert (0 ms)
+[----------] 151 tests from Manifold (5556 ms total)
+
+[----------] 49 tests from Context
+[ RUN      ] Context.ExecutionContextProgress
+[       OK ] Context.ExecutionContextProgress (0 ms)
+[ RUN      ] Context.ManifoldMirrorRemainsDeferred
+[       OK ] Context.ManifoldMirrorRemainsDeferred (0 ms)
+[ RUN      ] Context.ManifoldMirrorCanBeCancelledBeforeEvaluation
+[       OK ] Context.ManifoldMirrorCanBeCancelledBeforeEvaluation (0 ms)
+[ RUN      ] Context.ExecutionContextAlreadyEvaluated
+[       OK ] Context.ExecutionContextAlreadyEvaluated (0 ms)
+[ RUN      ] Context.ExecutionContextCancelBeforeEval
+[       OK ] Context.ExecutionContextCancelBeforeEval (2 ms)
+[ RUN      ] Context.ExecutionContextMatchesPlainStatus
+[       OK ] Context.ExecutionContextMatchesPlainStatus (6 ms)
+[ RUN      ] Context.ExecutionContextProgressSubtract
+[       OK ] Context.ExecutionContextProgressSubtract (1 ms)
+[ RUN      ] Context.ExecutionContextReuse
+[       OK ] Context.ExecutionContextReuse (0 ms)
+[ RUN      ] Context.ExecutionContextCancelPermanent
+[       OK ] Context.ExecutionContextCancelPermanent (16 ms)
+[ RUN      ] Context.ExecutionContextCancelStickyAcrossManifolds
+[       OK ] Context.ExecutionContextCancelStickyAcrossManifolds (0 ms)
+[ RUN      ] Context.ExecutionContextFreshContextEscapesCancel
+[       OK ] Context.ExecutionContextFreshContextEscapesCancel (0 ms)
+[ RUN      ] Context.ExecutionContextCancelSkippedOnLeaf
+[       OK ] Context.ExecutionContextCancelSkippedOnLeaf (0 ms)
+[ RUN      ] Context.ExecutionContextQueryLeavesProgress
+[       OK ] Context.ExecutionContextQueryLeavesProgress (1 ms)
+[ RUN      ] Context.ExecutionContextCopyShareState
+[       OK ] Context.ExecutionContextCopyShareState (0 ms)
+[ RUN      ] Context.ExecutionContextMoveSemantics
+[       OK ] Context.ExecutionContextMoveSemantics (0 ms)
+[ RUN      ] Context.ExecutionContextNoWorkNeeded
+[       OK ] Context.ExecutionContextNoWorkNeeded (0 ms)
+[ RUN      ] Context.ExecutionContextProgressInvariant
+[       OK ] Context.ExecutionContextProgressInvariant (0 ms)
+[ RUN      ] Context.ForEachCtxSkipsWhenCancelled
+[       OK ] Context.ForEachCtxSkipsWhenCancelled (0 ms)
+[ RUN      ] Context.ForEachCtxNullCtxPassesThrough
+[       OK ] Context.ForEachCtxNullCtxPassesThrough (0 ms)
+[ RUN      ] Context.ForEachCtxCancelMidSeqLoop
+[       OK ] Context.ForEachCtxCancelMidSeqLoop (0 ms)
+[ RUN      ] Context.ParallelStableSortStability
+[       OK ] Context.ParallelStableSortStability (12 ms)
+[ RUN      ] Context.ManifoldContextRawCopyPreservesAttachment
+[       OK ] Context.ManifoldContextRawCopyPreservesAttachment (0 ms)
+[ RUN      ] Context.ManifoldContextAssignmentPreservesAttachment
+[       OK ] Context.ManifoldContextAssignmentPreservesAttachment (0 ms)
+[ RUN      ] Context.ManifoldContextDeferredOpsDropAttachment
+[       OK ] Context.ManifoldContextDeferredOpsDropAttachment (0 ms)
+[ RUN      ] Context.ManifoldContextStaticFactoriesDropAttachment
+[       OK ] Context.ManifoldContextStaticFactoriesDropAttachment (0 ms)
+[ RUN      ] Context.ManifoldContextStaticHullLeavesInputProgress
+[       OK ] Context.ManifoldContextStaticHullLeavesInputProgress (0 ms)
+[ RUN      ] Context.ManifoldContextStaticHullPreservesCachedErrors
+[       OK ] Context.ManifoldContextStaticHullPreservesCachedErrors (0 ms)
+[ RUN      ] Context.ManifoldContextStatusObservesAttached
+[       OK ] Context.ManifoldContextStatusObservesAttached (0 ms)
+[ RUN      ] Context.ManifoldContextDeferredTreeRootObserves
+[       OK ] Context.ManifoldContextDeferredTreeRootObserves (0 ms)
+[ RUN      ] Context.ManifoldContextCancelMidRefine
+[       OK ] Context.ManifoldContextCancelMidRefine (0 ms)
+[ RUN      ] Context.ManifoldContextRefineDropsAttachmentFromResult
+[       OK ] Context.ManifoldContextRefineDropsAttachmentFromResult (0 ms)
+[ RUN      ] Context.ManifoldContextEveryOpDropsAttachment
+[       OK ] Context.ManifoldContextEveryOpDropsAttachment (122 ms)
+[ RUN      ] Context.ManifoldContextCancelMidHull
+[       OK ] Context.ManifoldContextCancelMidHull (1 ms)
+[ RUN      ] Context.ManifoldContextCancelMidMinkowski
+[       OK ] Context.ManifoldContextCancelMidMinkowski (0 ms)
+[ RUN      ] Context.ManifoldContextCancelMidEval
+[       OK ] Context.ManifoldContextCancelMidEval (0 ms)
+[ RUN      ] Context.MeshGLHappyPath
+[       OK ] Context.MeshGLHappyPath (0 ms)
+[ RUN      ] Context.MeshGLMatchesCtor
+[       OK ] Context.MeshGLMatchesCtor (0 ms)
+[ RUN      ] Context.MeshGLCancelBeforeIngest
+[       OK ] Context.MeshGLCancelBeforeIngest (0 ms)
+[ RUN      ] Context.EmptyInputFactoriesComplete
+[       OK ] Context.EmptyInputFactoriesComplete (0 ms)
+[ RUN      ] Context.MeshGLCancelBeforeEmptyInputWinsOverNoError
+[       OK ] Context.MeshGLCancelBeforeEmptyInputWinsOverNoError (0 ms)
+[ RUN      ] Context.MeshGLCancelBeforeMalformedWinsOverValidation
+[       OK ] Context.MeshGLCancelBeforeMalformedWinsOverValidation (0 ms)
+[ RUN      ] Context.MeshGLValidationErrorWithoutCancel
+[       OK ] Context.MeshGLValidationErrorWithoutCancel (0 ms)
+[ RUN      ] Context.MeshGLReuseForBoolean
+[       OK ] Context.MeshGLReuseForBoolean (0 ms)
+[ RUN      ] Context.MeshGLReuseForSecondFromMeshGL
+[       OK ] Context.MeshGLReuseForSecondFromMeshGL (0 ms)
+[ RUN      ] Context.MeshGLStickyCancelAcrossCalls
+[       OK ] Context.MeshGLStickyCancelAcrossCalls (0 ms)
+[ RUN      ] Context.LevelSetHappyPath
+[       OK ] Context.LevelSetHappyPath (12 ms)
+[ RUN      ] Context.LevelSetCoarseGrid
+[       OK ] Context.LevelSetCoarseGrid (0 ms)
+[ RUN      ] Context.LevelSetMatchesFactory
+[       OK ] Context.LevelSetMatchesFactory (24 ms)
+[ RUN      ] Context.LevelSetCancelBeforeSampling
+[       OK ] Context.LevelSetCancelBeforeSampling (0 ms)
+[----------] 49 tests from Context (208 ms total)
+
+[----------] 88 tests from Boolean
+[ RUN      ] Boolean.Tetra
+[       OK ] Boolean.Tetra (0 ms)
+[ RUN      ] Boolean.MeshGLRoundTrip
+[       OK ] Boolean.MeshGLRoundTrip (0 ms)
+[ RUN      ] Boolean.Normals
+[       OK ] Boolean.Normals (6 ms)
+[ RUN      ] Boolean.MissingNormals
+[       OK ] Boolean.MissingNormals (0 ms)
+[ RUN      ] Boolean.EmptyOriginal
+[       OK ] Boolean.EmptyOriginal (0 ms)
+[ RUN      ] Boolean.Mirrored
+[       OK ] Boolean.Mirrored (0 ms)
+[ RUN      ] Boolean.Cubes
+[       OK ] Boolean.Cubes (0 ms)
+[ RUN      ] Boolean.Cubes2
+[       OK ] Boolean.Cubes2 (0 ms)
+[ RUN      ] Boolean.DeterminismSimpleSubtract
+[       OK ] Boolean.DeterminismSimpleSubtract (0 ms)
+[ RUN      ] Boolean.DeterminismSimpleUnion
+[       OK ] Boolean.DeterminismSimpleUnion (0 ms)
+[ RUN      ] Boolean.DeterminismSimpleIntersect
+[       OK ] Boolean.DeterminismSimpleIntersect (0 ms)
+[ RUN      ] Boolean.CubeUnion
+[       OK ] Boolean.CubeUnion (0 ms)
+[ RUN      ] Boolean.CubeUnionProp
+[       OK ] Boolean.CubeUnionProp (0 ms)
+[ RUN      ] Boolean.Simplify
+[       OK ] Boolean.Simplify (15 ms)
+[ RUN      ] Boolean.SimplifyCracks
+[       OK ] Boolean.SimplifyCracks (353 ms)
+[ RUN      ] Boolean.SimplifyShards
+[       OK ] Boolean.SimplifyShards (3 ms)
+[ RUN      ] Boolean.DegenerateSwapCycle
+[       OK ] Boolean.DegenerateSwapCycle (15 ms)
+[ RUN      ] Boolean.DegenerateSwapLoop
+[       OK ] Boolean.DegenerateSwapLoop (22 ms)
+[ RUN      ] Boolean.DegenerateSplitQuadAtEnd
+[       OK ] Boolean.DegenerateSplitQuadAtEnd (2 ms)
+[ RUN      ] Boolean.DegenerateSplitQuadSharedEdge
+[       OK ] Boolean.DegenerateSplitQuadSharedEdge (11 ms)
+[ RUN      ] Boolean.DegenerateSplitQuadNormal
+[       OK ] Boolean.DegenerateSplitQuadNormal (1 ms)
+[ RUN      ] Boolean.NoRetainedVerts
+[       OK ] Boolean.NoRetainedVerts (0 ms)
+[ RUN      ] Boolean.PropertiesNoIntersection
+[       OK ] Boolean.PropertiesNoIntersection (0 ms)
+[ RUN      ] Boolean.MixedProperties
+[       OK ] Boolean.MixedProperties (0 ms)
+[ RUN      ] Boolean.MixedNumProp
+[       OK ] Boolean.MixedNumProp (0 ms)
+[ RUN      ] Boolean.PropsMismatch
+[       OK ] Boolean.PropsMismatch (0 ms)
+[ RUN      ] Boolean.UnionDifference
+[       OK ] Boolean.UnionDifference (0 ms)
+[ RUN      ] Boolean.TreeTransforms
+[       OK ] Boolean.TreeTransforms (0 ms)
+[ RUN      ] Boolean.CreatePropertiesSlow
+[       OK ] Boolean.CreatePropertiesSlow (2060 ms)
+[ RUN      ] Boolean.SimpleProperties
+[       OK ] Boolean.SimpleProperties (0 ms)
+[ RUN      ] Boolean.SelfSubtract
+[       OK ] Boolean.SelfSubtract (0 ms)
+[ RUN      ] Boolean.Perturb
+[       OK ] Boolean.Perturb (0 ms)
+[ RUN      ] Boolean.Perturb1
+[       OK ] Boolean.Perturb1 (1 ms)
+[ RUN      ] Boolean.Perturb2
+[       OK ] Boolean.Perturb2 (5 ms)
+[ RUN      ] Boolean.Perturb3
+[       OK ] Boolean.Perturb3 (36 ms)
+[ RUN      ] Boolean.SmoothExtrusionCrossing
+[       OK ] Boolean.SmoothExtrusionCrossing (84 ms)
+[ RUN      ] Boolean.ConvexExtrusionCrossing
+[       OK ] Boolean.ConvexExtrusionCrossing (224 ms)
+[ RUN      ] Boolean.Coplanar
+[       OK ] Boolean.Coplanar (1 ms)
+[ RUN      ] Boolean.MultiCoplanar
+[       OK ] Boolean.MultiCoplanar (0 ms)
+[ RUN      ] Boolean.AlmostCoplanar
+[       OK ] Boolean.AlmostCoplanar (0 ms)
+[ RUN      ] Boolean.FaceUnion
+[       OK ] Boolean.FaceUnion (0 ms)
+[ RUN      ] Boolean.EdgeUnion
+[       OK ] Boolean.EdgeUnion (0 ms)
+[ RUN      ] Boolean.EdgeUnion2
+[       OK ] Boolean.EdgeUnion2 (0 ms)
+[ RUN      ] Boolean.CornerUnion
+[       OK ] Boolean.CornerUnion (0 ms)
+[ RUN      ] Boolean.Split
+[       OK ] Boolean.Split (0 ms)
+[ RUN      ] Boolean.SplitByPlaneEmpty
+[       OK ] Boolean.SplitByPlaneEmpty (0 ms)
+[ RUN      ] Boolean.TrimByPlaneEmpty
+[       OK ] Boolean.TrimByPlaneEmpty (0 ms)
+[ RUN      ] Boolean.SplitByPlane
+[       OK ] Boolean.SplitByPlane (0 ms)
+[ RUN      ] Boolean.SplitByPlane60
+[       OK ] Boolean.SplitByPlane60 (0 ms)
+[ RUN      ] Boolean.PlaneOutsideBoundsPreservesGeometry
+[       OK ] Boolean.PlaneOutsideBoundsPreservesGeometry (0 ms)
+[ RUN      ] Boolean.PlaneAtOrInsideBounds
+[       OK ] Boolean.PlaneAtOrInsideBounds (4 ms)
+[ RUN      ] Boolean.PlaneExtremeNormals
+[       OK ] Boolean.PlaneExtremeNormals (2 ms)
+[ RUN      ] Boolean.PlaneInvalidArguments
+[       OK ] Boolean.PlaneInvalidArguments (0 ms)
+[ RUN      ] Boolean.ConvexConvexMinkowski
+[       OK ] Boolean.ConvexConvexMinkowski (1 ms)
+[ RUN      ] Boolean.ConvexConvexMinkowskiDifference
+[       OK ] Boolean.ConvexConvexMinkowskiDifference (55 ms)
+[ RUN      ] Boolean.NonConvexConvexMinkowskiSum
+[       OK ] Boolean.NonConvexConvexMinkowskiSum (2306 ms)
+[ RUN      ] Boolean.NonConvexConvexMinkowskiDifference
+[       OK ] Boolean.NonConvexConvexMinkowskiDifference (2388 ms)
+[ RUN      ] Boolean.NonConvexNonConvexMinkowskiSum
+[       OK ] Boolean.NonConvexNonConvexMinkowskiSum (102 ms)
+[ RUN      ] Boolean.NonConvexNonConvexMinkowskiDifference
+[       OK ] Boolean.NonConvexNonConvexMinkowskiDifference (99 ms)
+[ RUN      ] Boolean.ConvexNonConvexMinkowskiDifference
+[       OK ] Boolean.ConvexNonConvexMinkowskiDifference (170 ms)
+[ RUN      ] Boolean.MinkowskiSumTranslatedComponents
+[       OK ] Boolean.MinkowskiSumTranslatedComponents (8016 ms)
+[ RUN      ] Boolean.MinkowskiDifferenceEnclosingNonConvexCutter
+[       OK ] Boolean.MinkowskiDifferenceEnclosingNonConvexCutter (5760 ms)
+[ RUN      ] Boolean.MinkowskiDifferenceDistributesOverCutterUnion
+[       OK ] Boolean.MinkowskiDifferenceDistributesOverCutterUnion (2398 ms)
+[ RUN      ] Boolean.MinkowskiDifferenceEmptyBase
+[       OK ] Boolean.MinkowskiDifferenceEmptyBase (0 ms)
+[ RUN      ] Boolean.MinkowskiEmptyOperandControls
+[       OK ] Boolean.MinkowskiEmptyOperandControls (0 ms)
+[ RUN      ] Boolean.MinkowskiEmptyBaseInputErrors
+[       OK ] Boolean.MinkowskiEmptyBaseInputErrors (0 ms)
+[ RUN      ] Boolean.MinkowskiDifferenceEmptyBaseCancelled
+[       OK ] Boolean.MinkowskiDifferenceEmptyBaseCancelled (0 ms)
+[ RUN      ] Boolean.Vug
+[       OK ] Boolean.Vug (0 ms)
+[ RUN      ] Boolean.Empty
+[       OK ] Boolean.Empty (0 ms)
+[ RUN      ] Boolean.Winding
+[       OK ] Boolean.Winding (0 ms)
+[ RUN      ] Boolean.NonIntersecting
+[       OK ] Boolean.NonIntersecting (0 ms)
+[ RUN      ] Boolean.Precision
+[       OK ] Boolean.Precision (0 ms)
+[ RUN      ] Boolean.Precision2
+[       OK ] Boolean.Precision2 (0 ms)
+[ RUN      ] Boolean.Precision3
+[       OK ] Boolean.Precision3 (0 ms)
+[ RUN      ] Boolean.SimpleCubeRegression
+[       OK ] Boolean.SimpleCubeRegression (1 ms)
+[ RUN      ] Boolean.BatchBoolean
+[       OK ] Boolean.BatchBoolean (3 ms)
+[ RUN      ] Boolean.NonFiniteTransformInUnion
+[       OK ] Boolean.NonFiniteTransformInUnion (0 ms)
+[ RUN      ] Boolean.NonFiniteTransformInBatchBoolean
+[       OK ] Boolean.NonFiniteTransformInBatchBoolean (69 ms)
+[ RUN      ] Boolean.NonFiniteTransformStatusPrecedence
+[       OK ] Boolean.NonFiniteTransformStatusPrecedence (0 ms)
+[ RUN      ] Boolean.CoplanarBatchUnion
+[       OK ] Boolean.CoplanarBatchUnion (10 ms)
+[ RUN      ] Boolean.CollinearEdgesBatchUnion
+[       OK ] Boolean.CollinearEdgesBatchUnion (72 ms)
+[ RUN      ] Boolean.TieReachWithinBroadPhase
+[       OK ] Boolean.TieReachWithinBroadPhase (3 ms)
+[ RUN      ] Boolean.SharedSubtreeAfterSiblingDestroyed
+[       OK ] Boolean.SharedSubtreeAfterSiblingDestroyed (0 ms)
+[ RUN      ] Boolean.PartialCoincidentFaceUnion
+[       OK ] Boolean.PartialCoincidentFaceUnion (374 ms)
+[ RUN      ] Boolean.PointWithinToleranceOfCoincidentEdge
+[       OK ] Boolean.PointWithinToleranceOfCoincidentEdge (0 ms)
+[ RUN      ] Boolean.ReversedFaceNearCoincidentCubes
+[       OK ] Boolean.ReversedFaceNearCoincidentCubes (0 ms)
+[ RUN      ] Boolean.SmallResultOfLargeOperands
+[       OK ] Boolean.SmallResultOfLargeOperands (0 ms)
+[ RUN      ] Boolean.FoldedFinNearCoincidentBoxes
+[       OK ] Boolean.FoldedFinNearCoincidentBoxes (0 ms)
+[----------] 88 tests from Boolean (24706 ms total)
+
+[----------] 28 tests from Smooth
+[ RUN      ] Smooth.Tetrahedron
+[       OK ] Smooth.Tetrahedron (48 ms)
+[ RUN      ] Smooth.RefineQuads
+[       OK ] Smooth.RefineQuads (34 ms)
+[ RUN      ] Smooth.TruncatedCone
+[       OK ] Smooth.TruncatedCone (7 ms)
+[ RUN      ] Smooth.ToLength
+[       OK ] Smooth.ToLength (233 ms)
+[ RUN      ] Smooth.Sphere
+[       OK ] Smooth.Sphere (107 ms)
+[ RUN      ] Smooth.Precision
+[       OK ] Smooth.Precision (31 ms)
+[ RUN      ] Smooth.FacetedNormals
+[       OK ] Smooth.FacetedNormals (568 ms)
+[ RUN      ] Smooth.NormalTransform
+[       OK ] Smooth.NormalTransform (4 ms)
+[ RUN      ] Smooth.MissingNormals
+[       OK ] Smooth.MissingNormals (0 ms)
+[ RUN      ] Smooth.MissingNormalChannels
+[       OK ] Smooth.MissingNormalChannels (0 ms)
+[ RUN      ] Smooth.GetMeshGLNormalizesNormals
+[       OK ] Smooth.GetMeshGLNormalizesNormals (0 ms)
+[ RUN      ] Smooth.MissingNormalsCone
+[       OK ] Smooth.MissingNormalsCone (2 ms)
+[ RUN      ] Smooth.OperandOrder
+[       OK ] Smooth.OperandOrder (40 ms)
+[ RUN      ] Smooth.Fillet
+[       OK ] Smooth.Fillet (5 ms)
+[ RUN      ] Smooth.Fillet2
+[       OK ] Smooth.Fillet2 (5 ms)
+[ RUN      ] Smooth.Manual
+[       OK ] Smooth.Manual (77 ms)
+[ RUN      ] Smooth.ExportTangentsFollowTriangleRuns
+[       OK ] Smooth.ExportTangentsFollowTriangleRuns (479 ms)
+[ RUN      ] Smooth.InvalidTangents
+[       OK ] Smooth.InvalidTangents (0 ms)
+[ RUN      ] Smooth.Mirrored
+[       OK ] Smooth.Mirrored (0 ms)
+[ RUN      ] Smooth.Csaszar
+[       OK ] Smooth.Csaszar (157 ms)
+[ RUN      ] Smooth.Torus
+[       OK ] Smooth.Torus (20 ms)
+[ RUN      ] Smooth.SDF
+[       OK ] Smooth.SDF (3853 ms)
+[ RUN      ] Smooth.RefineInvalid
+[       OK ] Smooth.RefineInvalid (0 ms)
+[ RUN      ] Smooth.RefineTooLarge
+[       OK ] Smooth.RefineTooLarge (0 ms)
+[ RUN      ] Smooth.RefinePropertiesTooLarge
+[       OK ] Smooth.RefinePropertiesTooLarge (0 ms)
+[ RUN      ] Smooth.SphereTooLarge
+[       OK ] Smooth.SphereTooLarge (0 ms)
+[ RUN      ] Smooth.RefineFlatTriangles
+[       OK ] Smooth.RefineFlatTriangles (1639 ms)
+[ RUN      ] Smooth.RefineLongEdges
+[       OK ] Smooth.RefineLongEdges (612 ms)
+[----------] 28 tests from Smooth (7936 ms total)
+
+[----------] 23 tests from BooleanComplex
+[ RUN      ] BooleanComplex.Sphere
+[       OK ] BooleanComplex.Sphere (2 ms)
+[ RUN      ] BooleanComplex.MeshRelation
+[       OK ] BooleanComplex.MeshRelation (123 ms)
+[ RUN      ] BooleanComplex.Cylinders
+[       OK ] BooleanComplex.Cylinders (7 ms)
+[ RUN      ] BooleanComplex.Subtract
+[       OK ] BooleanComplex.Subtract (0 ms)
+[ RUN      ] BooleanComplex.Close
+[       OK ] BooleanComplex.Close (6617 ms)
+[ RUN      ] BooleanComplex.BooleanVolumes
+[       OK ] BooleanComplex.BooleanVolumes (3 ms)
+[ RUN      ] BooleanComplex.Spiral
+[       OK ] BooleanComplex.Spiral (1 ms)
+[ RUN      ] BooleanComplex.Sweep
+[       OK ] BooleanComplex.Sweep (398 ms)
+[ RUN      ] BooleanComplex.InterpolatedNormals
+[       OK ] BooleanComplex.InterpolatedNormals (0 ms)
+[ RUN      ] BooleanComplex.Ring
+[       OK ] BooleanComplex.Ring (3 ms)
+[ RUN      ] BooleanComplex.SelfIntersect
+[       OK ] BooleanComplex.SelfIntersect (160 ms)
+[ RUN      ] BooleanComplex.GenericTwinBooleanTest7081
+[       OK ] BooleanComplex.GenericTwinBooleanTest7081 (47932 ms)
+[ RUN      ] BooleanComplex.GenericTwinBooleanTest7863
+[       OK ] BooleanComplex.GenericTwinBooleanTest7863 (12 ms)
+[ RUN      ] BooleanComplex.Havocglass8Bool
+[       OK ] BooleanComplex.Havocglass8Bool (2 ms)
+[ RUN      ] BooleanComplex.CraycloudBool
+[       OK ] BooleanComplex.CraycloudBool (3 ms)
+[ RUN      ] BooleanComplex.HullMask
+[       OK ] BooleanComplex.HullMask (121 ms)
+[ RUN      ] BooleanComplex.LazyCollider
+[       OK ] BooleanComplex.LazyCollider (4 ms)
+[ RUN      ] BooleanComplex.CoincidentFaceDifferenceSurface
+[       OK ] BooleanComplex.CoincidentFaceDifferenceSurface (22 ms)
+[ RUN      ] BooleanComplex.NearCopyBoxUnionSurface
+[       OK ] BooleanComplex.NearCopyBoxUnionSurface (11 ms)
+[ RUN      ] BooleanComplex.SecondSwapPassStaysNearFlat
+[       OK ] BooleanComplex.SecondSwapPassStaysNearFlat (0 ms)
+[ RUN      ] BooleanComplex.NormalsReplacedAfterSecondSwapPass
+[       OK ] BooleanComplex.NormalsReplacedAfterSecondSwapPass (1 ms)
+[ RUN      ] BooleanComplex.SplitBudgetKeepsSurface
+[       OK ] BooleanComplex.SplitBudgetKeepsSurface (11 ms)
+[ RUN      ] BooleanComplex.ShortEdgeAfterColinearKeepsSurface
+[       OK ] BooleanComplex.ShortEdgeAfterColinearKeepsSurface (95 ms)
+[----------] 23 tests from BooleanComplex (55541 ms total)
+
+[----------] Global test environment tear-down
+[==========] 358 tests from 6 test suites ran. (116058 ms total)
+[  PASSED  ] 358 tests.

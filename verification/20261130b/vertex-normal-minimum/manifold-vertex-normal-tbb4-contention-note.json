@@ -1,0 +1,6 @@
+{
+  "reason": "more_new reported a concurrent diagnostic pinned to CPU7 during the first TBB4 group. That diagnostic exited status130 before the final official rerun. Only TBB4 was repeated to resolve the known overlap. TBB1 was pinned to CPU4.",
+  "initial_log": "manifold-vertex-normal-tbb-benchmark.log",
+  "initial_derived_medians": "manifold-vertex-normal-tbb4-contention-initial-summary.json",
+  "retention_limitation": "A mistaken relative path prevented copying the initial samples before the repeat started. The original complete text log and printed medians survive, but its per-process raw samples were overwritten. All final official raw samples are retained."
+}

@@ -1,0 +1,78 @@
+{
+  "README.md": {
+    "bytes": 7728,
+    "sha256": "6439d2393ec454f71d4ff6ddb7300bf4a44a707f4d7fb8c18143101f82628166"
+  },
+  "benchmark_manifold_vertex_normals.cpp": {
+    "bytes": 7065,
+    "sha256": "a67ec82ab0eba6c440b3c596af7e258db14525c8988c3d7ea006bb49bdf2f85f"
+  },
+  "manifold-vertex-normal-exact-summary.json": {
+    "bytes": 12359,
+    "sha256": "ba4bee716fba31f10f0c33f16410896c41a8c1cb795cd547d5da147a314bb07d"
+  },
+  "manifold-vertex-normal-format.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "manifold-vertex-normal-native-seq.log": {
+    "bytes": 34928,
+    "sha256": "05014331d0d98e248d2f9ba56cbeae4a1ebfa5b747710a3250d3c2b4d1781ba1"
+  },
+  "manifold-vertex-normal-native-tbb.log": {
+    "bytes": 36612,
+    "sha256": "97ffa60382abf40950de6d23cf71b11a8c2e2123497d7ba476aca36e3917d54d"
+  },
+  "manifold-vertex-normal-new.json": {
+    "bytes": 8449,
+    "sha256": "a8c55a2c84c9ccd7975c05c1199785c864d51ced346af4258a61f241a48967f2"
+  },
+  "manifold-vertex-normal-pr-body.md": {
+    "bytes": 2987,
+    "sha256": "7b067fccd1a70ea69be1d9b8f74a70729ef1d724708159019a6763802ecca4fa"
+  },
+  "manifold-vertex-normal-python-seq.log": {
+    "bytes": 272,
+    "sha256": "4970da3c7e202277f6022154b7ab0565daa2b81864f36caddc94b9a031e43b28"
+  },
+  "manifold-vertex-normal-python-tbb.log": {
+    "bytes": 272,
+    "sha256": "00486a38583018be9c528de1ae6b392243798aa4bed0efa1c16c6cfeacaccc5f"
+  },
+  "manifold-vertex-normal-seq-summary.json": {
+    "bytes": 8669,
+    "sha256": "adf13b40271922810458518f73b6d7f937551f4be75654fcc1ddc40eb2b27629"
+  },
+  "manifold-vertex-normal-source-verification.json": {
+    "bytes": 6328,
+    "sha256": "c6247c0ebd3c44bd5d2a5ed129a6a5a6216165babe36937ad25ae0700ce67752"
+  },
+  "manifold-vertex-normal-tbb1-summary.json": {
+    "bytes": 8676,
+    "sha256": "05a2486bccfa7ce6e733331061a54aab1bed08e25d12aec17491508cdda6dff9"
+  },
+  "manifold-vertex-normal-tbb4-contention-note.json": {
+    "bytes": 675,
+    "sha256": "b9101b41060ed59f7b7e27cf1cae70fe35baef84495aa81a04d98fca7db0d7d0"
+  },
+  "manifold-vertex-normal-tbb4-summary.json": {
+    "bytes": 8661,
+    "sha256": "070f6056b2d0f0b8853142a25d467a6c8ab2315f976a14abdc983e9f6ac78651"
+  },
+  "raw-results-and-audit.tar.gz": {
+    "bytes": 448704,
+    "sha256": "7b328729dd22064ac7d111925eef6cb5c0dd51291f1e0d4db3cd684d85046008"
+  },
+  "run_manifold_vertex_normals.py": {
+    "bytes": 3280,
+    "sha256": "ffa60800342b056fe6a30514e03607b852676832b09823995207f754da65586d"
+  },
+  "run_verify_manifold_vertex_normals.py": {
+    "bytes": 2713,
+    "sha256": "ae36a21c55c552687f9ebfa378570d6b0579721d169fe8eb770d5e278b02c759"
+  },
+  "verify_manifold_vertex_normals.cpp": {
+    "bytes": 3898,
+    "sha256": "c4708bec954a88c9a1877f98860222392de43f38f60e5c3479dfcccd0a4d5f96"
+  }
+}

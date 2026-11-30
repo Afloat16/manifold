@@ -1,0 +1,108 @@
+{
+  "repository": "elalish/manifold",
+  "profile_group": "Latest verified top-30 contributor positions",
+  "status": "source_branch_ready_pr_403_prefill_ready",
+  "title": "perf: avoid redundant atomic writes for vertex normal starts",
+  "source_sha": "126fd8a4278a9c9167a3710c23529df4cbabc378",
+  "local_tested_sha": "831664cd49c1742c7f42394ba212712d28e630e3",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "tree_sha": "c9f1ffdf0ac31a926de6333daa2e1b8b9d7fd22c",
+  "branch": "perf/vertex-normal-minimum-load-20261130b",
+  "source_url": "https://github.com/Afloat16/manifold/commit/126fd8a4278a9c9167a3710c23529df4cbabc378",
+  "compare_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/vertex-normal-minimum-load-20261130b",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "changed_files": [
+    "src/impl.cpp"
+  ],
+  "benefit": "Avoid failing atomic read-modify-write operations when an incident halfedge cannot improve the known minimum; preserve the minimum edge and deterministic normal accumulation order.",
+  "baseline_reproduction": "Complete public nonlinear WarpBatch plus Status on a 131072-triangle sphere: 27.002950 ms median with TBB 4 threads, 53.848149 ms sequential.",
+  "candidate_reproduction": "Same public path: 24.808829 ms with TBB 4 threads (-8.13%), 51.083096 ms sequential (-5.13%); all complete normals/positions/exports and downstream Boolean exports match.",
+  "verification": {
+    "sequential_native_passed": 358,
+    "tbb_native_passed": 372,
+    "native_scope": "Manifold.*:Smooth.*:Boolean.*:BooleanComplex.*:Context.*:Properties.*",
+    "sequential_python_passed": 146,
+    "sequential_python_skipped": 1,
+    "tbb_python_passed": 146,
+    "tbb_python_skipped": 1,
+    "public_workloads_per_configuration": 13,
+    "configurations": [
+      "sequential",
+      "oneTBB 1 thread",
+      "oneTBB 4 threads"
+    ],
+    "fresh_process_pairs_per_configuration": 5,
+    "warmups": 2,
+    "repetitions": 11,
+    "all_final_mesh_hashes_identical": true,
+    "input_geometry_unchanged": true,
+    "complete_internal_and_downstream_states_per_configuration": 12,
+    "normal_repetitions_per_state": 8,
+    "complete_states_byte_identical_between_versions_and_configurations": true,
+    "library_sha256": {
+      "sequential_candidate": "3b2328120e5123b77f4844f7993f3f0bd79e3a384021e4804001ba98a709ef0d",
+      "tbb_base": "a2398856ac3cbc6926568a32d36332325418290425b67424e98eea6a0d4c71e4",
+      "tbb_candidate": "9cdc50802063d456703ecc76a83b6c21653ded507a19a88b5460b80372b8a568"
+    },
+    "comment_only_rebuild_matches_tested_binaries": true,
+    "format_passed": true,
+    "git_diff_check_passed": true
+  },
+  "limitations": [
+    "No uniform speedup: sequential 2048-triangle warp +2.17%, TBB4 resolved-export control +2.20%, TBB4 32768-triangle import +0.09%. All final workload results retained.",
+    "GCC14.2 Linux Release with assertions/debug disabled, oneTBB2022.1. No claim about other platforms, compilers or higher thread counts.",
+    "Raw calling-thread CPU measurements exclude TBB worker CPU and are not total parallel CPU cost; wall time is the primary measure.",
+    "First TBB4 group had a reported CPU7 contention and was repeated. Its original text log and medians survive, but its raw per-process samples were accidentally overwritten; all final raw samples survive.",
+    "Performance improvement, not a functional baseline failure. No peak-memory claim.",
+    "Builds exited successfully with pre-existing /tmp jobserver warnings in binding-stub generation; no claim of warning-free builds."
+  ],
+  "dedup": {
+    "files": [
+      "manifold-vertex-normal-dedup.json",
+      "manifold-vertex-normal-fork-audit.json"
+    ],
+    "author_prs": 83,
+    "fork_branches": 136,
+    "distinct_heads": 134,
+    "function_variants": 1,
+    "upstream_pr_full_diffs": [
+      1445,
+      1982,
+      1853,
+      1175,
+      1148,
+      1033,
+      1190,
+      1186,
+      1269,
+      1791,
+      525,
+      1602,
+      1347,
+      1694
+    ],
+    "conclusion": "No same minimum-load optimization found. All audited fork CalculateVertNormals definitions retain the unconditional first CAS. #1445 minimum-edge determinism is preserved; #1190 and #1791 AtomicAdd helpers implement a different operation."
+  },
+  "open_cap": {
+    "actual_open": 3,
+    "effective_cap": 20,
+    "prior_sources_from_this_worker": 7,
+    "including_this_source": 11,
+    "concurrent_parent_containment_source_reservation": 1,
+    "including_concurrent_parent_source": 12
+  },
+  "body_file": "manifold-vertex-normal-pr-body.md",
+  "prefill_file": "manifold-vertex-normal-prefilled-url.txt",
+  "summary_files": [
+    "manifold-vertex-normal-seq-summary.json",
+    "manifold-vertex-normal-tbb1-summary.json",
+    "manifold-vertex-normal-tbb4-summary.json"
+  ],
+  "pr_url": null,
+  "merged": false,
+  "pr_creation_error": "403 Resource not accessible by integration",
+  "prefilled_pr_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/vertex-normal-minimum-load-20261130b?expand=1&title=perf%3A+avoid+redundant+atomic+writes+for+vertex+normal+starts&body=%23%23+Problem+and+change%0A%0A%60CalculateVertNormals%60+selects+the+minimum+incident+halfedge+ID+to+keep+the+angle-weighted+normal+accumulation+deterministic.+The+current+loop+starts+every+attempt+at+%60INT_MAX%60%2C+so+even+edges+that+cannot+improve+the+minimum+execute+a+failing+atomic+read-modify-write.%0A%0ALoad+the+current+minimum+first+and+attempt+a+weak+compare%2Fexchange+only+while+the+candidate+ID+is+smaller.+Use+relaxed+accesses%3A+each+traversal+joins+before+the+next+consumes+the+map%2C+and+the+atomic+value+does+not+publish+another+payload.+The+selected+edge+and+floating-point+accumulation+order+stay+unchanged.%0A%0A%23%23+Validation%0A%0A-+Release+sequential+build%3A+358+relevant+native+tests+passed%3B+Python+bindings+146+passed%2C+1+skipped.%0A-+Release+oneTBB+build%3A+372+relevant+native+tests+passed%3B+Python+bindings+146+passed%2C+1+skipped.%0A-+Complete+vertex+positions%2C+vertex%2Fface+normals%2C+public+mesh+exports+and+downstream+Boolean+subtraction+exports+are+byte-identical+to+the+base+in+12+states%2C+each+with+eight+repeated+normal+calculations%2C+across+sequential%2C+TBB+1-thread+and+TBB+4-thread+configurations.+Shapes+include+spheres%2C+a+high-valence+cone%2C+cube%2C+property-bearing+mesh+and+disconnected+components.%0A-+%60clang-format%60+and+%60git+diff+--check%60+passed.+The+final+explanatory+comment+rebuild+produced+exactly+the+same+two+shared-library+SHA-256+values+as+the+tested+builds.%0A%0A%23%23+Public-path+measurements%0A%0AGCC+14.2%2C+Linux%2C+Release%2C+debug%2Fassertions+disabled%3B+oneTBB+2022.1+where+enabled.+Thirteen+workloads+per+configuration%2C+five+fresh+alternating+process+pairs%2C+two+warmups+and+eleven+repetitions+per+process.+Input+generation%2C+validation+exports+and+hashing+are+outside+timing.+Wall+time+covers+the+complete+public+constructor+plus+%60Status%60%2C+or+nonlinear+%60WarpBatch%60+plus+%60Status%60.%0A%0ARepresentative+medians+%28base+-%3E+change%29%3A%0A%0A%7C+Public+operation+%7C+Sequential+%7C+TBB+4+threads+%7C%0A%7C+---+%7C+---%3A+%7C+---%3A+%7C%0A%7C+Import+32%2C768-triangle+sphere+%7C+19.514+-%3E+18.329+ms+%7C+11.390+-%3E+11.400+ms+%7C%0A%7C+Warp+32%2C768-triangle+sphere+%7C+11.863+-%3E+11.339+ms+%7C+7.246+-%3E+6.845+ms+%7C%0A%7C+Warp+131%2C072-triangle+sphere+%7C+53.848+-%3E+51.083+ms+%7C+27.003+-%3E+24.809+ms+%7C%0A%0AThis+is+not+a+uniform+speedup%3A+the+sequential+2%2C048-triangle+warp+is+2.17%25+slower%2C+and+the+resolved-export+negative+control+is+2.20%25+slower+in+the+TBB+4-thread+measurement.+All+13+workloads+and+TBB+1-thread+results+are+retained.+Calling-thread+CPU+samples+exclude+worker+CPU+and+are+not+presented+as+total+parallel+CPU+cost.+An+initial+TBB+4-thread+group+overlapped+another+process%3B+it+was+excluded+and+repeated+after+that+process+stopped.+Its+text+log%2Fmedians+survive%2C+but+its+per-process+samples+were+overwritten%3B+all+final+samples+are+retained.%0A%0ASource%3A+%60126fd8a4278a9c9167a3710c23529df4cbabc378%60%2C+independently+based+on+%60a945474eafae5e64c47d3a809d52be556985c607%60.%0AReproduction+scripts%2C+full+output+checks%2C+raw+measurements+and+historical+audit%3A+https%3A%2F%2Fgithub.com%2FAfloat16%2Fmanifold%2Ftree%2Fverification%2Fcore-improvements-20261130b%2Fverification%2F20261130b%2Fvertex-normal-minimum%0A"
+}

@@ -1,0 +1,371 @@
+{
+  "scenarios": {
+    "seq": [
+      {
+        "name": "small_sphere_import",
+        "normal_repetitions": 8,
+        "vertices": 1026,
+        "triangles": 2048,
+        "boolean_triangles": 2060,
+        "serialized_bytes": 246866,
+        "sha256": "90adea6923a0aa5ee23fbb3d856c61ae9b1a072a728e4a36535172a4fe7c0e6e",
+        "byte_identical": true
+      },
+      {
+        "name": "small_sphere_warp",
+        "normal_repetitions": 8,
+        "vertices": 1026,
+        "triangles": 2048,
+        "boolean_triangles": 2092,
+        "serialized_bytes": 247922,
+        "sha256": "0c2915b5559d5e004d09ad298ed2d35d4da167fec1d5bf69a5e737ac0e205687",
+        "byte_identical": true
+      },
+      {
+        "name": "large_sphere_import",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32780,
+        "serialized_bytes": 3933266,
+        "sha256": "fc4551aad544d7a7c666d30f59eec5a03b9bb29d537078cf77200dd754650d78",
+        "byte_identical": true
+      },
+      {
+        "name": "large_sphere_warp",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32824,
+        "serialized_bytes": 3934754,
+        "sha256": "e9409d234716dc327f631427581916abf05643a4dc93ff42c55d63a9c1d5a104",
+        "byte_identical": true
+      },
+      {
+        "name": "high_valence_cone_import",
+        "normal_repetitions": 8,
+        "vertices": 4097,
+        "triangles": 8190,
+        "boolean_triangles": 20918,
+        "serialized_bytes": 1441586,
+        "sha256": "079d7e368c4538b979a5d7c81bcbe90468f6badf617954407720dcd1b32408aa",
+        "byte_identical": true
+      },
+      {
+        "name": "high_valence_cone_warp",
+        "normal_repetitions": 8,
+        "vertices": 4097,
+        "triangles": 8190,
+        "boolean_triangles": 20906,
+        "serialized_bytes": 1441154,
+        "sha256": "5a133832c9601e8a76b3ed17982c1953a890c4ddb03bd6d435615d2d96d9cd88",
+        "byte_identical": true
+      },
+      {
+        "name": "cube_import",
+        "normal_repetitions": 8,
+        "vertices": 8,
+        "triangles": 12,
+        "boolean_triangles": 40,
+        "serialized_bytes": 3218,
+        "sha256": "ca934b778a5fee2a3bbd6868dccfdc0b4a49416dfd19d6b2fdb8a753b805dd75",
+        "byte_identical": true
+      },
+      {
+        "name": "cube_warp",
+        "normal_repetitions": 8,
+        "vertices": 8,
+        "triangles": 12,
+        "boolean_triangles": 48,
+        "serialized_bytes": 3410,
+        "sha256": "dd5f208ead51384f8ff3799e177cf03b257cf947cf290667f55905e0a281f505",
+        "byte_identical": true
+      },
+      {
+        "name": "property_sphere_import",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32780,
+        "serialized_bytes": 4720095,
+        "sha256": "d98695ed82f1e16103dc009885cc20f1da3814bb1cf01a597405219d0d5587ca",
+        "byte_identical": true
+      },
+      {
+        "name": "property_sphere_warp",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32824,
+        "serialized_bytes": 4723423,
+        "sha256": "8bf5434631e512ca37e3a2c3ce5c55e9f310dcf683481b7e54eaaa12af92276b",
+        "byte_identical": true
+      },
+      {
+        "name": "two_spheres_import",
+        "normal_repetitions": 8,
+        "vertices": 32772,
+        "triangles": 65536,
+        "boolean_triangles": 65548,
+        "serialized_bytes": 14157074,
+        "sha256": "c5d5d96a3c409d3f8e2eb25aab265833c1e581a924261d34481606d85487d17f",
+        "byte_identical": true
+      },
+      {
+        "name": "two_spheres_warp",
+        "normal_repetitions": 8,
+        "vertices": 32772,
+        "triangles": 65536,
+        "boolean_triangles": 65592,
+        "serialized_bytes": 14158562,
+        "sha256": "e4bbd4df6e61a91cc349ea66beba2a317ee6ff21bbffe8182fabc7f4629194b3",
+        "byte_identical": true
+      }
+    ],
+    "tbb1": [
+      {
+        "name": "small_sphere_import",
+        "normal_repetitions": 8,
+        "vertices": 1026,
+        "triangles": 2048,
+        "boolean_triangles": 2060,
+        "serialized_bytes": 246866,
+        "sha256": "90adea6923a0aa5ee23fbb3d856c61ae9b1a072a728e4a36535172a4fe7c0e6e",
+        "byte_identical": true
+      },
+      {
+        "name": "small_sphere_warp",
+        "normal_repetitions": 8,
+        "vertices": 1026,
+        "triangles": 2048,
+        "boolean_triangles": 2092,
+        "serialized_bytes": 247922,
+        "sha256": "0c2915b5559d5e004d09ad298ed2d35d4da167fec1d5bf69a5e737ac0e205687",
+        "byte_identical": true
+      },
+      {
+        "name": "large_sphere_import",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32780,
+        "serialized_bytes": 3933266,
+        "sha256": "fc4551aad544d7a7c666d30f59eec5a03b9bb29d537078cf77200dd754650d78",
+        "byte_identical": true
+      },
+      {
+        "name": "large_sphere_warp",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32824,
+        "serialized_bytes": 3934754,
+        "sha256": "e9409d234716dc327f631427581916abf05643a4dc93ff42c55d63a9c1d5a104",
+        "byte_identical": true
+      },
+      {
+        "name": "high_valence_cone_import",
+        "normal_repetitions": 8,
+        "vertices": 4097,
+        "triangles": 8190,
+        "boolean_triangles": 20918,
+        "serialized_bytes": 1441586,
+        "sha256": "079d7e368c4538b979a5d7c81bcbe90468f6badf617954407720dcd1b32408aa",
+        "byte_identical": true
+      },
+      {
+        "name": "high_valence_cone_warp",
+        "normal_repetitions": 8,
+        "vertices": 4097,
+        "triangles": 8190,
+        "boolean_triangles": 20906,
+        "serialized_bytes": 1441154,
+        "sha256": "5a133832c9601e8a76b3ed17982c1953a890c4ddb03bd6d435615d2d96d9cd88",
+        "byte_identical": true
+      },
+      {
+        "name": "cube_import",
+        "normal_repetitions": 8,
+        "vertices": 8,
+        "triangles": 12,
+        "boolean_triangles": 40,
+        "serialized_bytes": 3218,
+        "sha256": "ca934b778a5fee2a3bbd6868dccfdc0b4a49416dfd19d6b2fdb8a753b805dd75",
+        "byte_identical": true
+      },
+      {
+        "name": "cube_warp",
+        "normal_repetitions": 8,
+        "vertices": 8,
+        "triangles": 12,
+        "boolean_triangles": 48,
+        "serialized_bytes": 3410,
+        "sha256": "dd5f208ead51384f8ff3799e177cf03b257cf947cf290667f55905e0a281f505",
+        "byte_identical": true
+      },
+      {
+        "name": "property_sphere_import",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32780,
+        "serialized_bytes": 4720095,
+        "sha256": "d98695ed82f1e16103dc009885cc20f1da3814bb1cf01a597405219d0d5587ca",
+        "byte_identical": true
+      },
+      {
+        "name": "property_sphere_warp",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32824,
+        "serialized_bytes": 4723423,
+        "sha256": "8bf5434631e512ca37e3a2c3ce5c55e9f310dcf683481b7e54eaaa12af92276b",
+        "byte_identical": true
+      },
+      {
+        "name": "two_spheres_import",
+        "normal_repetitions": 8,
+        "vertices": 32772,
+        "triangles": 65536,
+        "boolean_triangles": 65548,
+        "serialized_bytes": 14157074,
+        "sha256": "c5d5d96a3c409d3f8e2eb25aab265833c1e581a924261d34481606d85487d17f",
+        "byte_identical": true
+      },
+      {
+        "name": "two_spheres_warp",
+        "normal_repetitions": 8,
+        "vertices": 32772,
+        "triangles": 65536,
+        "boolean_triangles": 65592,
+        "serialized_bytes": 14158562,
+        "sha256": "e4bbd4df6e61a91cc349ea66beba2a317ee6ff21bbffe8182fabc7f4629194b3",
+        "byte_identical": true
+      }
+    ],
+    "tbb4": [
+      {
+        "name": "small_sphere_import",
+        "normal_repetitions": 8,
+        "vertices": 1026,
+        "triangles": 2048,
+        "boolean_triangles": 2060,
+        "serialized_bytes": 246866,
+        "sha256": "90adea6923a0aa5ee23fbb3d856c61ae9b1a072a728e4a36535172a4fe7c0e6e",
+        "byte_identical": true
+      },
+      {
+        "name": "small_sphere_warp",
+        "normal_repetitions": 8,
+        "vertices": 1026,
+        "triangles": 2048,
+        "boolean_triangles": 2092,
+        "serialized_bytes": 247922,
+        "sha256": "0c2915b5559d5e004d09ad298ed2d35d4da167fec1d5bf69a5e737ac0e205687",
+        "byte_identical": true
+      },
+      {
+        "name": "large_sphere_import",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32780,
+        "serialized_bytes": 3933266,
+        "sha256": "fc4551aad544d7a7c666d30f59eec5a03b9bb29d537078cf77200dd754650d78",
+        "byte_identical": true
+      },
+      {
+        "name": "large_sphere_warp",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32824,
+        "serialized_bytes": 3934754,
+        "sha256": "e9409d234716dc327f631427581916abf05643a4dc93ff42c55d63a9c1d5a104",
+        "byte_identical": true
+      },
+      {
+        "name": "high_valence_cone_import",
+        "normal_repetitions": 8,
+        "vertices": 4097,
+        "triangles": 8190,
+        "boolean_triangles": 20918,
+        "serialized_bytes": 1441586,
+        "sha256": "079d7e368c4538b979a5d7c81bcbe90468f6badf617954407720dcd1b32408aa",
+        "byte_identical": true
+      },
+      {
+        "name": "high_valence_cone_warp",
+        "normal_repetitions": 8,
+        "vertices": 4097,
+        "triangles": 8190,
+        "boolean_triangles": 20906,
+        "serialized_bytes": 1441154,
+        "sha256": "5a133832c9601e8a76b3ed17982c1953a890c4ddb03bd6d435615d2d96d9cd88",
+        "byte_identical": true
+      },
+      {
+        "name": "cube_import",
+        "normal_repetitions": 8,
+        "vertices": 8,
+        "triangles": 12,
+        "boolean_triangles": 40,
+        "serialized_bytes": 3218,
+        "sha256": "ca934b778a5fee2a3bbd6868dccfdc0b4a49416dfd19d6b2fdb8a753b805dd75",
+        "byte_identical": true
+      },
+      {
+        "name": "cube_warp",
+        "normal_repetitions": 8,
+        "vertices": 8,
+        "triangles": 12,
+        "boolean_triangles": 48,
+        "serialized_bytes": 3410,
+        "sha256": "dd5f208ead51384f8ff3799e177cf03b257cf947cf290667f55905e0a281f505",
+        "byte_identical": true
+      },
+      {
+        "name": "property_sphere_import",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32780,
+        "serialized_bytes": 4720095,
+        "sha256": "d98695ed82f1e16103dc009885cc20f1da3814bb1cf01a597405219d0d5587ca",
+        "byte_identical": true
+      },
+      {
+        "name": "property_sphere_warp",
+        "normal_repetitions": 8,
+        "vertices": 16386,
+        "triangles": 32768,
+        "boolean_triangles": 32824,
+        "serialized_bytes": 4723423,
+        "sha256": "8bf5434631e512ca37e3a2c3ce5c55e9f310dcf683481b7e54eaaa12af92276b",
+        "byte_identical": true
+      },
+      {
+        "name": "two_spheres_import",
+        "normal_repetitions": 8,
+        "vertices": 32772,
+        "triangles": 65536,
+        "boolean_triangles": 65548,
+        "serialized_bytes": 14157074,
+        "sha256": "c5d5d96a3c409d3f8e2eb25aab265833c1e581a924261d34481606d85487d17f",
+        "byte_identical": true
+      },
+      {
+        "name": "two_spheres_warp",
+        "normal_repetitions": 8,
+        "vertices": 32772,
+        "triangles": 65536,
+        "boolean_triangles": 65592,
+        "serialized_bytes": 14158562,
+        "sha256": "e4bbd4df6e61a91cc349ea66beba2a317ee6ff21bbffe8182fabc7f4629194b3",
+        "byte_identical": true
+      }
+    ]
+  },
+  "scope": "Production internal MeshGL64 constructor and WarpBatch expose complete position/vertex-normal/face-normal buffers; 8 repetitions each must be byte identical. Then complete public export and an actual public Boolean subtraction/export are appended. Full serialized state is compared byte-for-byte between baseline and candidate; SHA256 and byte count retained, temporary binaries removed."
+}

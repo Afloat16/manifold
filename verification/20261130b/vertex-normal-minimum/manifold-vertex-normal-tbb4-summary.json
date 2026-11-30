@@ -1,0 +1,374 @@
+{
+  "scenario": "tbb4",
+  "config": {
+    "threads": 4,
+    "affinity": "4-7",
+    "binary": "benchmark_manifold_vertex_normals_tbb",
+    "baseline": "manifold-vertex-normal-tbb-base",
+    "candidate": "manifold/build-tbb/src"
+  },
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "fresh_process_pairs": 5,
+  "warmups": 2,
+  "repetitions": 11,
+  "all_full_mesh_hashes_identical": true,
+  "timed_scope": "Complete public MeshGL64 constructor plus Status, nonlinear WarpBatch plus Status, or resolved GetMeshGL64 export control. Input generation, exports used for verification, and hashing outside timing.",
+  "timing_note": "Wall time is the primary measure. Raw calling-thread CPU times intentionally exclude TBB worker CPU and must not be interpreted as total parallel CPU cost.",
+  "library_sha256": {
+    "baseline": "a2398856ac3cbc6926568a32d36332325418290425b67424e98eea6a0d4c71e4",
+    "candidate": "9cdc50802063d456703ecc76a83b6c21653ded507a19a88b5460b80372b8a568"
+  },
+  "workloads": [
+    {
+      "name": "import_sphere_64",
+      "threads": 4,
+      "triangles": 2048,
+      "vertices": 1026,
+      "input_hash": "5507642642066174402",
+      "output_hash": "14457848519183795609",
+      "median_us": {
+        "baseline": [
+          1507.785,
+          1505.688,
+          1514.109,
+          1532.879,
+          1491.692
+        ],
+        "candidate": [
+          1443.177,
+          1470.152,
+          1363.627,
+          1418.591,
+          1417.372
+        ]
+      },
+      "baseline_us": 1507.785,
+      "candidate_us": 1418.591,
+      "speedup": 1.0628750640600428
+    },
+    {
+      "name": "import_sphere_128",
+      "threads": 4,
+      "triangles": 8192,
+      "vertices": 4098,
+      "input_hash": "486791534452639567",
+      "output_hash": "11321855895073931212",
+      "median_us": {
+        "baseline": [
+          4518.94,
+          4417.996,
+          3976.456,
+          4205.796,
+          4317.436
+        ],
+        "candidate": [
+          4232.2,
+          3978.261,
+          3830.327,
+          4149.561,
+          4098.04
+        ]
+      },
+      "baseline_us": 4317.436,
+      "candidate_us": 4098.04,
+      "speedup": 1.0535368127202271
+    },
+    {
+      "name": "import_sphere_256",
+      "threads": 4,
+      "triangles": 32768,
+      "vertices": 16386,
+      "input_hash": "9979225844825021770",
+      "output_hash": "13986215847422217057",
+      "median_us": {
+        "baseline": [
+          11370.954,
+          12601.08,
+          11425.128,
+          10965.674,
+          11390.356
+        ],
+        "candidate": [
+          11400.419,
+          11774.788,
+          10613.383,
+          11773.476,
+          11127.179
+        ]
+      },
+      "baseline_us": 11390.356,
+      "candidate_us": 11400.419,
+      "speedup": 0.9991173131443678
+    },
+    {
+      "name": "import_sphere_512",
+      "threads": 4,
+      "triangles": 131072,
+      "vertices": 65538,
+      "input_hash": "1956440191859670395",
+      "output_hash": "805624126497980440",
+      "median_us": {
+        "baseline": [
+          40932.891,
+          42385.066,
+          38108.582,
+          38763.934,
+          40148.954
+        ],
+        "candidate": [
+          38017.627,
+          38665.252,
+          39647.283,
+          40499.102,
+          37511.419
+        ]
+      },
+      "baseline_us": 40148.954,
+      "candidate_us": 38665.252,
+      "speedup": 1.0383730073710626
+    },
+    {
+      "name": "warp_sphere_64",
+      "threads": 4,
+      "triangles": 2048,
+      "vertices": 1026,
+      "input_hash": "5507642642066174402",
+      "output_hash": "4785717495281507822",
+      "median_us": {
+        "baseline": [
+          957.42,
+          718.467,
+          748.523,
+          778.26,
+          804.51
+        ],
+        "candidate": [
+          733.286,
+          686.615,
+          795.328,
+          689.41,
+          752.652
+        ]
+      },
+      "baseline_us": 778.26,
+      "candidate_us": 733.286,
+      "speedup": 1.0613321405290705
+    },
+    {
+      "name": "warp_sphere_128",
+      "threads": 4,
+      "triangles": 8192,
+      "vertices": 4098,
+      "input_hash": "486791534452639567",
+      "output_hash": "14660728698010384827",
+      "median_us": {
+        "baseline": [
+          3466.475,
+          3577.734,
+          3238.619,
+          3312.245,
+          3365.043
+        ],
+        "candidate": [
+          3028.627,
+          3184.353,
+          3073.107,
+          4392.39,
+          3149.122
+        ]
+      },
+      "baseline_us": 3365.043,
+      "candidate_us": 3149.122,
+      "speedup": 1.068565460468029
+    },
+    {
+      "name": "warp_sphere_256",
+      "threads": 4,
+      "triangles": 32768,
+      "vertices": 16386,
+      "input_hash": "9979225844825021770",
+      "output_hash": "9177257968658845547",
+      "median_us": {
+        "baseline": [
+          7673.142,
+          7371.246,
+          7245.751,
+          6933.298,
+          7173.747
+        ],
+        "candidate": [
+          6860.158,
+          7121.891,
+          6807.703,
+          6833.34,
+          6845.486
+        ]
+      },
+      "baseline_us": 7245.751,
+      "candidate_us": 6845.486,
+      "speedup": 1.0584713780730834
+    },
+    {
+      "name": "warp_sphere_512",
+      "threads": 4,
+      "triangles": 131072,
+      "vertices": 65538,
+      "input_hash": "1956440191859670395",
+      "output_hash": "13910607499227587795",
+      "median_us": {
+        "baseline": [
+          27828.499,
+          27002.95,
+          29270.262,
+          25861.516,
+          26749.875
+        ],
+        "candidate": [
+          27446.378,
+          24251.071,
+          24808.829,
+          24120.874,
+          26283.49
+        ]
+      },
+      "baseline_us": 27002.95,
+      "candidate_us": 24808.829,
+      "speedup": 1.088441135210372
+    },
+    {
+      "name": "import_cube",
+      "threads": 4,
+      "triangles": 12,
+      "vertices": 8,
+      "input_hash": "11373329939232687742",
+      "output_hash": "11044937971979808597",
+      "median_us": {
+        "baseline": [
+          5.411,
+          5.375,
+          5.32,
+          5.505,
+          5.385
+        ],
+        "candidate": [
+          5.019,
+          5.134,
+          5.074,
+          5.173,
+          5.219
+        ]
+      },
+      "baseline_us": 5.385,
+      "candidate_us": 5.134,
+      "speedup": 1.0488897545773275
+    },
+    {
+      "name": "warp_cube",
+      "threads": 4,
+      "triangles": 12,
+      "vertices": 8,
+      "input_hash": "11373329939232687742",
+      "output_hash": "827159128875272215",
+      "median_us": {
+        "baseline": [
+          3.705,
+          3.676,
+          3.66,
+          3.878,
+          3.674
+        ],
+        "candidate": [
+          3.462,
+          3.445,
+          3.653,
+          3.536,
+          3.45
+        ]
+      },
+      "baseline_us": 3.676,
+      "candidate_us": 3.462,
+      "speedup": 1.0618139803581745
+    },
+    {
+      "name": "export_sphere_128_control",
+      "threads": 4,
+      "triangles": 8192,
+      "vertices": 4098,
+      "input_hash": "486791534452639567",
+      "output_hash": "486791534452639567",
+      "median_us": {
+        "baseline": [
+          37.943,
+          37.884,
+          37.089,
+          36.934,
+          38.213
+        ],
+        "candidate": [
+          38.717,
+          36.833,
+          37.627,
+          39.36,
+          38.79
+        ]
+      },
+      "baseline_us": 37.884,
+      "candidate_us": 38.717,
+      "speedup": 0.9784849032724643
+    },
+    {
+      "name": "import_cone_4096",
+      "threads": 4,
+      "triangles": 8190,
+      "vertices": 4097,
+      "input_hash": "12932370727409431658",
+      "output_hash": "15768070675302232193",
+      "median_us": {
+        "baseline": [
+          4411.621,
+          4616.761,
+          4439.723,
+          4437.178,
+          4394.577
+        ],
+        "candidate": [
+          4214.802,
+          4557.394,
+          4183.926,
+          4159.962,
+          4453.053
+        ]
+      },
+      "baseline_us": 4437.178,
+      "candidate_us": 4214.802,
+      "speedup": 1.0527607228050095
+    },
+    {
+      "name": "warp_cone_4096",
+      "threads": 4,
+      "triangles": 8190,
+      "vertices": 4097,
+      "input_hash": "12932370727409431658",
+      "output_hash": "6725383260769670137",
+      "median_us": {
+        "baseline": [
+          3212.198,
+          3116.428,
+          3126.928,
+          3112.582,
+          3162.355
+        ],
+        "candidate": [
+          2805.584,
+          2762.334,
+          2886.689,
+          2818.482,
+          2965.878
+        ]
+      },
+      "baseline_us": 3126.928,
+      "candidate_us": 2818.482,
+      "speedup": 1.1094369238476598
+    }
+  ]
+}

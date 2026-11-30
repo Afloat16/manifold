@@ -1,0 +1,109 @@
+{
+  "sha": "126fd8a4278a9c9167a3710c23529df4cbabc378",
+  "node_id": "C_kwDOVX_B5NoAKDEyNmZkOGE0Mjc4YTljOTE2N2EzNzEwYzIzNTI5ZGY0Y2JhYmMzNzg",
+  "commit": {
+    "author": {
+      "name": "Afloat",
+      "email": "ShuffleMonkey@163.com",
+      "date": "2026-11-30T06:28:30Z"
+    },
+    "committer": {
+      "name": "Afloat",
+      "email": "ShuffleMonkey@163.com",
+      "date": "2026-11-30T06:28:30Z"
+    },
+    "message": "perf: avoid redundant atomic writes for vertex normal starts",
+    "tree": {
+      "sha": "c9f1ffdf0ac31a926de6333daa2e1b8b9d7fd22c",
+      "url": "https://api.github.com/repos/Afloat16/manifold/git/trees/c9f1ffdf0ac31a926de6333daa2e1b8b9d7fd22c"
+    },
+    "url": "https://api.github.com/repos/Afloat16/manifold/git/commits/126fd8a4278a9c9167a3710c23529df4cbabc378",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/Afloat16/manifold/commits/126fd8a4278a9c9167a3710c23529df4cbabc378",
+  "html_url": "https://github.com/Afloat16/manifold/commit/126fd8a4278a9c9167a3710c23529df4cbabc378",
+  "comments_url": "https://api.github.com/repos/Afloat16/manifold/commits/126fd8a4278a9c9167a3710c23529df4cbabc378/comments",
+  "author": {
+    "login": "Afloat16",
+    "id": 132809511,
+    "node_id": "U_kgDOB-qDJw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Afloat16",
+    "html_url": "https://github.com/Afloat16",
+    "followers_url": "https://api.github.com/users/Afloat16/followers",
+    "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+    "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+    "repos_url": "https://api.github.com/users/Afloat16/repos",
+    "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "Afloat16",
+    "id": 132809511,
+    "node_id": "U_kgDOB-qDJw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Afloat16",
+    "html_url": "https://github.com/Afloat16",
+    "followers_url": "https://api.github.com/users/Afloat16/followers",
+    "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+    "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+    "repos_url": "https://api.github.com/users/Afloat16/repos",
+    "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "a945474eafae5e64c47d3a809d52be556985c607",
+      "url": "https://api.github.com/repos/Afloat16/manifold/commits/a945474eafae5e64c47d3a809d52be556985c607",
+      "html_url": "https://github.com/Afloat16/manifold/commit/a945474eafae5e64c47d3a809d52be556985c607"
+    }
+  ],
+  "stats": {
+    "total": 15,
+    "additions": 10,
+    "deletions": 5
+  },
+  "files": [
+    {
+      "sha": "44b2413ff9df16cbe0a85d89856bade25720572e",
+      "filename": "src/impl.cpp",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 5,
+      "changes": 15,
+      "blob_url": "https://github.com/Afloat16/manifold/blob/126fd8a4278a9c9167a3710c23529df4cbabc378/src%2Fimpl.cpp",
+      "raw_url": "https://github.com/Afloat16/manifold/raw/126fd8a4278a9c9167a3710c23529df4cbabc378/src%2Fimpl.cpp",
+      "contents_url": "https://api.github.com/repos/Afloat16/manifold/contents/src%2Fimpl.cpp?ref=126fd8a4278a9c9167a3710c23529df4cbabc378",
+      "patch": "@@ -660,21 +660,26 @@ void Manifold::Impl::CalculateVertNormals() {\n \n   std::vector<std::atomic<int>> vertHalfedgeMap(NumVert());\n   for_each_n(policy, countAt(0), NumVert(), [&](const size_t vert) {\n-    vertHalfedgeMap[vert] = std::numeric_limits<int>::max();\n+    vertHalfedgeMap[vert].store(std::numeric_limits<int>::max(),\n+                                std::memory_order_relaxed);\n   });\n \n+  // Each pass joins before the next uses its results. Relaxed atomics suffice,\n+  // and only a smaller edge ID needs a read-modify-write on the minimum.\n   auto atomicMin = [&vertHalfedgeMap](int value, int vert) {\n     if (vert < 0) return;\n-    int old = std::numeric_limits<int>::max();\n-    while (!vertHalfedgeMap[vert].compare_exchange_strong(old, value))\n-      if (old < value) break;\n+    auto& minimum = vertHalfedgeMap[vert];\n+    int old = minimum.load(std::memory_order_relaxed);\n+    while (value < old && !minimum.compare_exchange_weak(\n+                              old, value, std::memory_order_relaxed)) {\n+    }\n   };\n \n   for_each_n(policy, countAt(0), halfedge_.size(),\n              [&](const int i) { atomicMin(i, halfedge_.Start(i)); });\n \n   for_each_n(policy, countAt(0), NumVert(), [&](const size_t vert) {\n-    int firstEdge = vertHalfedgeMap[vert].load();\n+    int firstEdge = vertHalfedgeMap[vert].load(std::memory_order_relaxed);\n     // not referenced\n     if (firstEdge == std::numeric_limits<int>::max()) {\n       vertNormal_[vert] = vec3(0.0);"
+    }
+  ],
+  "local_tested_sha": "831664cd49c1742c7f42394ba212712d28e630e3",
+  "local_tree_sha": "c9f1ffdf0ac31a926de6333daa2e1b8b9d7fd22c",
+  "source_tree_matches_local": true,
+  "comment_rebuild_binary_identical": true,
+  "library_sha256": {
+    "seq": "3b2328120e5123b77f4844f7993f3f0bd79e3a384021e4804001ba98a709ef0d",
+    "tbb": "9cdc50802063d456703ecc76a83b6c21653ded507a19a88b5460b80372b8a568"
+  }
+}
