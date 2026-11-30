@@ -1,0 +1,2393 @@
+{
+  "repository": "elalish/manifold",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "author": "Afloat16",
+  "author_open_prs": [
+    {
+      "number": 2123,
+      "title": "perf: buffer OBJ rows until the completed mesh is flushed",
+      "url": "https://github.com/elalish/manifold/pull/2123"
+    },
+    {
+      "number": 2119,
+      "title": "fix: stop OBJ imports after input stream failures",
+      "url": "https://github.com/elalish/manifold/pull/2119"
+    },
+    {
+      "number": 2113,
+      "title": "fix: keep Gaussian curvature finite for nearly collinear edges",
+      "url": "https://github.com/elalish/manifold/pull/2113"
+    }
+  ],
+  "author_total_prs": 83,
+  "author_history_complete": true,
+  "author_history": [
+    {
+      "number": 2123,
+      "title": "perf: buffer OBJ rows until the completed mesh is flushed",
+      "state": "open",
+      "url": "https://github.com/elalish/manifold/pull/2123"
+    },
+    {
+      "number": 2122,
+      "title": "fix: retain obtuse dihedral angles in mean curvature",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2122"
+    },
+    {
+      "number": 2121,
+      "title": "fix: preserve face distances across model unit scales",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2121"
+    },
+    {
+      "number": 2120,
+      "title": "fix: resolve relative OBJ face indices when importing meshes",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2120"
+    },
+    {
+      "number": 2119,
+      "title": "fix: stop OBJ imports after input stream failures",
+      "state": "open",
+      "url": "https://github.com/elalish/manifold/pull/2119"
+    },
+    {
+      "number": 2113,
+      "title": "fix: keep Gaussian curvature finite for nearly collinear edges",
+      "state": "open",
+      "url": "https://github.com/elalish/manifold/pull/2113"
+    },
+    {
+      "number": 2112,
+      "title": "fix: preserve full double precision through OBJ round trips",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2112"
+    },
+    {
+      "number": 2111,
+      "title": "fix: report OBJ write and flush failures",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2111"
+    },
+    {
+      "number": 2110,
+      "title": "fix: keep mirrors independent of finite normal magnitude",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2110"
+    },
+    {
+      "number": 2109,
+      "title": "fix: preserve signed volume after large translations",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2109"
+    },
+    {
+      "number": 2108,
+      "title": "fix: preserve relative precision in small inverse-sine angles",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2108"
+    },
+    {
+      "number": 2073,
+      "title": "fix(cad): resolve virtual imports relative to their source module",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2073"
+    },
+    {
+      "number": 2072,
+      "title": "fix(cad): preserve morph geometry across properties and material runs",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2072"
+    },
+    {
+      "number": 2071,
+      "title": "perf: skip Boolean work for plane cuts outside mesh bounds",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2071"
+    },
+    {
+      "number": 2070,
+      "title": "fix: keep nonfinite relative precision from corrupting geometry",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2070"
+    },
+    {
+      "number": 2069,
+      "title": "fix(3mf): preserve affine transforms without distorting geometry",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2069"
+    },
+    {
+      "number": 2068,
+      "title": "fix(wasm): release native resources after mutation callback errors",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2068"
+    },
+    {
+      "number": 2067,
+      "title": "fix: avoid overflowing cylinder radius ratios",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2067"
+    },
+    {
+      "number": 2066,
+      "title": "fix(3mf): reject mesh records that would alter imported topology",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2066"
+    },
+    {
+      "number": 2065,
+      "title": "fix(cad): collect native geometry returned by instance methods",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2065"
+    },
+    {
+      "number": 2056,
+      "title": "perf: stop batch cross-section intersections once empty",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2056"
+    },
+    {
+      "number": 2055,
+      "title": "fix(io): preserve coordinates when importing Z-up meshes",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2055"
+    },
+    {
+      "number": 2054,
+      "title": "fix: return no components when decomposing an empty cross-section",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2054"
+    },
+    {
+      "number": 2053,
+      "title": "perf(3mf): sort component dependencies in linear time",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2053"
+    },
+    {
+      "number": 2052,
+      "title": "feat(3mf): preserve core base materials on imported meshes",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2052"
+    },
+    {
+      "number": 2051,
+      "title": "fix(3mf): read namespace-prefixed core elements",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2051"
+    },
+    {
+      "number": 2050,
+      "title": "fix(3mf): resolve the model from package relationships",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2050"
+    },
+    {
+      "number": 2049,
+      "title": "fix(wasm): share in-flight module initialization",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2049"
+    },
+    {
+      "number": 2048,
+      "title": "fix(io): infer model formats from URL paths",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2048"
+    },
+    {
+      "number": 2047,
+      "title": "fix(python): accept read-only Mesh input arrays",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2047"
+    },
+    {
+      "number": 2046,
+      "title": "feat(gltf): import triangle strips, fans and non-indexed surfaces",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2046"
+    },
+    {
+      "number": 2045,
+      "title": "fix(gltf): convert single-root translations and rotations in world space",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2045"
+    },
+    {
+      "number": 2044,
+      "title": "fix(gltf): retain the source node for each imported mesh instance",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2044"
+    },
+    {
+      "number": 2043,
+      "title": "fix(gltf): import meshes with the implicit default material",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2043"
+    },
+    {
+      "number": 2042,
+      "title": "fix(gltf): preserve shared accessors when disposing a mesh",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2042"
+    },
+    {
+      "number": 2041,
+      "title": "fix(gltf): write default positions for unmapped mesh runs",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2041"
+    },
+    {
+      "number": 2040,
+      "title": "fix(gltf): honor the width of skipped property channels",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2040"
+    },
+    {
+      "number": 2039,
+      "title": "fix(io): consolidate mesh import and export correctness",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2039"
+    },
+    {
+      "number": 2038,
+      "title": "fix(gltf): zero-fill missing vertex property channels",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2038"
+    },
+    {
+      "number": 2037,
+      "title": "fix(gltf): widen indices before applying primitive offsets",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2037"
+    },
+    {
+      "number": 2034,
+      "title": "Avoid unused normal buffers in geometry queries",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2034"
+    },
+    {
+      "number": 2033,
+      "title": "Keep coarse LevelSet samples finite",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2033"
+    },
+    {
+      "number": 2032,
+      "title": "Query the smaller mesh when measuring minimum gaps",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2032"
+    },
+    {
+      "number": 2031,
+      "title": "Reuse per-worker angle buffers when smoothing tangents",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2031"
+    },
+    {
+      "number": 2030,
+      "title": "Reject non-finite primitive dimensions",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2030"
+    },
+    {
+      "number": 2029,
+      "title": "Avoid duplicate input storage in raw-contour convex hulls",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2029"
+    },
+    {
+      "number": 2028,
+      "title": "Handle single-leaf collision trees",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2028"
+    },
+    {
+      "number": 2027,
+      "title": "Avoid unused input copies during mesh refinement",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2027"
+    },
+    {
+      "number": 2026,
+      "title": "Stabilize minimum gaps between nearly parallel edges",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2026"
+    },
+    {
+      "number": 2023,
+      "title": "Expose getters for circular quality constraints",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2023"
+    },
+    {
+      "number": 2022,
+      "title": "Avoid copying read-only properties in MeshGL Merge",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2022"
+    },
+    {
+      "number": 2018,
+      "title": "Avoid duplicate snapshots of replaced vertex properties",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2018"
+    },
+    {
+      "number": 2016,
+      "title": "Avoid repeated component scans in Decompose",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2016"
+    },
+    {
+      "number": 2015,
+      "title": "Classify projection silhouette faces once per triangle",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2015"
+    },
+    {
+      "number": 2012,
+      "title": "Fill enclosed volumes in non-convex Minkowski erosion",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2012"
+    },
+    {
+      "number": 2011,
+      "title": "Skip clipped vertices in triangulation tree queries",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2011"
+    },
+    {
+      "number": 2010,
+      "title": "Guard partial revolution slice-count overflow",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2010"
+    },
+    {
+      "number": 2009,
+      "title": "Reduce temporary storage in CrossSection simplification",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2009"
+    },
+    {
+      "number": 2008,
+      "title": "Reduce allocation and copying in C polygon transfers",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2008"
+    },
+    {
+      "number": 2007,
+      "title": "Avoid transient vertex copies in Circle and Hull factories",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2007"
+    },
+    {
+      "number": 2006,
+      "title": "perf: avoid flattened vertex storage in scalar CrossSection warp",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2006"
+    },
+    {
+      "number": 2003,
+      "title": "Propagate non-finite pending transforms through batch unions",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2003"
+    },
+    {
+      "number": 2002,
+      "title": "Keep empty bases empty in MinkowskiDifference",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2002"
+    },
+    {
+      "number": 2001,
+      "title": "Keep CrossSection information queries lazy",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2001"
+    },
+    {
+      "number": 2000,
+      "title": "Reduce projection scratch allocation for finely tessellated meshes",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2000"
+    },
+    {
+      "number": 1999,
+      "title": "Avoid a redundant copy in Python vector exports",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1999"
+    },
+    {
+      "number": 1998,
+      "title": "Prune RayCast BVH traversal with conservative segment bounds",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1998"
+    },
+    {
+      "number": 1997,
+      "title": "Skip MinGap face traversal beyond the search limit",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1997"
+    },
+    {
+      "number": 1996,
+      "title": "Preserve sharp normals across vertex property seams",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1996"
+    },
+    {
+      "number": 1995,
+      "title": "Keep mirrored CSG evaluation deferred for cancellation and progress",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1995"
+    },
+    {
+      "number": 1994,
+      "title": "Preserve ordered bounds when scaling boxes and rectangles",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1994"
+    },
+    {
+      "number": 1981,
+      "title": "Skip unrequested curvature channels",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1981"
+    },
+    {
+      "number": 1979,
+      "title": "Share topology buffers when copy-constructing SharedVec",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1979"
+    },
+    {
+      "number": 1978,
+      "title": "Preserve non-finite errors from warp callbacks",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1978"
+    },
+    {
+      "number": 1975,
+      "title": "Store exported property-vertex bins in contiguous arrays",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1975"
+    },
+    {
+      "number": 1974,
+      "title": "Keep exported tangents aligned with sorted triangle runs",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1974"
+    },
+    {
+      "number": 1972,
+      "title": "Elide redundant MeshGL copies in C exports",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1972"
+    },
+    {
+      "number": 1971,
+      "title": "Preserve operand order when computing Minkowski differences",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1971"
+    },
+    {
+      "number": 1969,
+      "title": "Fix Minkowski sum seeds for translated and disconnected operands",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1969"
+    },
+    {
+      "number": 1948,
+      "title": "Fix cosine range reduction for large rotation angles",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1948"
+    },
+    {
+      "number": 1929,
+      "title": "Exclude skipped Google Tests from weekly benchmark timings",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1929"
+    },
+    {
+      "number": 1927,
+      "title": "Parse scientific notation in perfTest timings",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1927"
+    },
+    {
+      "number": 1905,
+      "title": "Ignore attached input contexts in static Hull",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1905"
+    }
+  ],
+  "fork_branch_count": 133,
+  "fork_head_count": 131,
+  "ccw_variants": [
+    "inline int CCW(vec2 p0, vec2 p1, vec2 p2, double tol) {\n  vec2 v1 = p1 - p0;\n  vec2 v2 = p2 - p0;\n  double area = v1.x * v2.y - v1.y * v2.x;\n  double base2 = la::max(la::dot(v1, v1), la::dot(v2, v2));\n  if (area * area * 4 <= base2 * tol * tol)\n    return 0;\n  else\n    return area > 0 ? 1 : -1;\n}\n\n"
+  ],
+  "fork_head_audit": [
+    {
+      "sha": "b15b7f1a39712b04f634117b7be417d9ee7da54c",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=b15b7f1a39712b04f634117b7be417d9ee7da54c",
+      "branches": [
+        "Afloat16/assimp-preserve-z-up-imports-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "bcba6acbb2c299018adfbaafde83f75409de9968",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=bcba6acbb2c299018adfbaafde83f75409de9968",
+      "branches": [
+        "Afloat16/cross-section-empty-intersection-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "a394e3f799a5b5029a8546b240df17869115d538",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=a394e3f799a5b5029a8546b240df17869115d538",
+      "branches": [
+        "Afloat16/empty-cross-section-components-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "c57e76e695493b5f1713c08c3a2be33a82adb2b6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=c57e76e695493b5f1713c08c3a2be33a82adb2b6",
+      "branches": [
+        "Afloat16/gltf-default-position-export-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "83e857d3eb51e189a1b84bc923b192ee17003197",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=83e857d3eb51e189a1b84bc923b192ee17003197",
+      "branches": [
+        "Afloat16/gltf-implicit-default-material-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "9abfdb26482fe168d3021c530f1957580d3dafd6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=9abfdb26482fe168d3021c530f1957580d3dafd6",
+      "branches": [
+        "Afloat16/gltf-index-offset-width-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "794a1ebb2dfb70e0faef7459eba3c996c1aee2a6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=794a1ebb2dfb70e0faef7459eba3c996c1aee2a6",
+      "branches": [
+        "Afloat16/gltf-missing-property-padding-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "a9582e62c3b91c86a2fe741de797b6b87c8e44fb",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=a9582e62c3b91c86a2fe741de797b6b87c8e44fb",
+      "branches": [
+        "Afloat16/gltf-normalized-attributes-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "023b2ace99cc3f73263d15ffc631ce9f07a75782",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=023b2ace99cc3f73263d15ffc631ce9f07a75782",
+      "branches": [
+        "Afloat16/gltf-repeat-import-transforms-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "2e4d65f4d8fdd92b4eefa56add2eb9cb6a1032b5",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=2e4d65f4d8fdd92b4eefa56add2eb9cb6a1032b5",
+      "branches": [
+        "Afloat16/gltf-root-coordinate-conversion-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "0bb298969018df72a8eaf6fae81259af56292322",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=0bb298969018df72a8eaf6fae81259af56292322",
+      "branches": [
+        "Afloat16/gltf-shared-accessor-lifetime-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "68be879034b6c141241d76a145e6b12b4b8b3423",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=68be879034b6c141241d76a145e6b12b4b8b3423",
+      "branches": [
+        "Afloat16/gltf-skipped-channel-width-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "208679e5a4676adac277e347b92c17e3d5862494",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=208679e5a4676adac277e347b92c17e3d5862494",
+      "branches": [
+        "Afloat16/gltf-triangle-topologies-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "84ec2c170a24c165da050b8fd33f5cc61cca4cff",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=84ec2c170a24c165da050b8fd33f5cc61cca4cff",
+      "branches": [
+        "Afloat16/model-url-extension-resolution-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "0f42a81b52e925ba28068fbefa290bb269c987ea",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=0f42a81b52e925ba28068fbefa290bb269c987ea",
+      "branches": [
+        "Afloat16/python-readonly-mesh-inputs-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "c80ef03ee0ba4b1f4a1b8e4659756d2ecb951382",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=c80ef03ee0ba4b1f4a1b8e4659756d2ecb951382",
+      "branches": [
+        "Afloat16/three-mf-base-materials-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "f1b237b9a472670c453077ed372a02b99e663fda",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=f1b237b9a472670c453077ed372a02b99e663fda",
+      "branches": [
+        "Afloat16/three-mf-core-namespace-prefix-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "3c44333f64b28fe4b0f293da7d360d75c7fb7431",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=3c44333f64b28fe4b0f293da7d360d75c7fb7431",
+      "branches": [
+        "Afloat16/three-mf-linear-toposort-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "130bfa9853c62f7b6711d08721ecff3a02f4bb21",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=130bfa9853c62f7b6711d08721ecff3a02f4bb21",
+      "branches": [
+        "Afloat16/three-mf-start-part-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "8515bde7e4eee4786d57d1d68262abdefdffdf3f",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=8515bde7e4eee4786d57d1d68262abdefdffdf3f",
+      "branches": [
+        "Afloat16/wasm-single-inflight-initialization-20261121"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "c09c5b3b28a7e880f17e2ca644d78a81972f493d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=c09c5b3b28a7e880f17e2ca644d78a81972f493d",
+      "branches": [
+        "afloat16/capi-mesh-export-copies-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "395023a8a3f6442cf87bb2dceea4fc8e61f9b266",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=395023a8a3f6442cf87bb2dceea4fc8e61f9b266",
+      "branches": [
+        "afloat16/curvature-requested-channels-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "2009ea8c75d844569faeb07caacddc5586b90f89",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=2009ea8c75d844569faeb07caacddc5586b90f89",
+      "branches": [
+        "afloat16/export-property-bins-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "7956d427fe0efa3d02bfa1ef0354477b11ffcf40",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=7956d427fe0efa3d02bfa1ef0354477b11ffcf40",
+      "branches": [
+        "afloat16/export-tangent-order-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "a2e56909af490fb54c7cf2e9c9e292ec14d53ac4",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=a2e56909af490fb54c7cf2e9c9e292ec14d53ac4",
+      "branches": [
+        "afloat16/levelset-callback-references-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "784c68b3889659e746d5ecad4514ea2771c8e4d9",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=784c68b3889659e746d5ecad4514ea2771c8e4d9",
+      "branches": [
+        "afloat16/levelset-lazy-callback-copies-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "0d7775e1339b6f5cc06a4b40d7b33148e0a2ef00",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=0d7775e1339b6f5cc06a4b40d7b33148e0a2ef00",
+      "branches": [
+        "afloat16/minkowski-difference-order-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "4a782fc0d1f2bdb9f4792dccdd560ef075de56d8",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=4a782fc0d1f2bdb9f4792dccdd560ef075de56d8",
+      "branches": [
+        "afloat16/minkowski-translated-base-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "3801821f652e2a7e5f988c63f911c70620be17f0",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=3801821f652e2a7e5f988c63f911c70620be17f0",
+      "branches": [
+        "afloat16/sharedvec-copy-sharing-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "27a6591e0d36272183ef5599862fd96b1d078622",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=27a6591e0d36272183ef5599862fd96b1d078622",
+      "branches": [
+        "afloat16/warp-finite-status-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "2b062a9ba61124d67ac385bb13dd72d36d0615c3",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=2b062a9ba61124d67ac385bb13dd72d36d0615c3",
+      "branches": [
+        "feat/quality-circular-getters-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "52bc0868586f759bfe8dce210289402fe86b8523",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=52bc0868586f759bfe8dce210289402fe86b8523",
+      "branches": [
+        "fix/asin-small-angle-precision-20261127"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "ce3137a6a199a18c123a06342270e6a1dfaaa256",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=ce3137a6a199a18c123a06342270e6a1dfaaa256",
+      "branches": [
+        "fix/bound-circular-angle-segments-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "6b356e322dda2fbe7b25cd8ab006590bfe5a3404",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=6b356e322dda2fbe7b25cd8ab006590bfe5a3404",
+      "branches": [
+        "fix/cad-morph-vertex-layout-20261122"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "e85e1b89d71d31af164335e85c049ba47accd001",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=e85e1b89d71d31af164335e85c049ba47accd001",
+      "branches": [
+        "fix/cad-native-geometry-cleanup-20261122"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "685611e0f7c3ae2aad964b207dc3533b6b4978a1",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=685611e0f7c3ae2aad964b207dc3533b6b4978a1",
+      "branches": [
+        "fix/cad-virtual-relative-imports-20261122"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "b94421e1d95be0f0b06869de4258ff7ca89b0bdb",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=b94421e1d95be0f0b06869de4258ff7ca89b0bdb",
+      "branches": [
+        "fix/csg-pending-transform-status-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "529aaab0051e2399c1890ea57dcb005944c39d06",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=529aaab0051e2399c1890ea57dcb005944c39d06",
+      "branches": [
+        "fix/cylinder-extreme-radius-ratios-20261122"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "71b5277ec117b43eef10bea1e5475504acf835ce",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=71b5277ec117b43eef10bea1e5475504acf835ce",
+      "branches": [
+        "fix/defer-mirror-csg-evaluation-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "15bf412c570e67f2c78dc2d75b7b16d92a57b8c8",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=15bf412c570e67f2c78dc2d75b7b16d92a57b8c8",
+      "branches": [
+        "fix/ember-benchmark-case-identity"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "74484ab100d38d68f7a3e30e7ee5ef762378bebb",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=74484ab100d38d68f7a3e30e7ee5ef762378bebb",
+      "branches": [
+        "fix/finite-relative-precision-20261122"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "af953e7c01ea2801c0bad30583d73b6f2c915dc5",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=af953e7c01ea2801c0bad30583d73b6f2c915dc5",
+      "branches": [
+        "fix/finite-surface-area-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "18c4e0bd0fc90ea0b0ed445d366b40ba52683e16",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=18c4e0bd0fc90ea0b0ed445d366b40ba52683e16",
+      "branches": [
+        "fix/gaussian-curvature-angle-domain-20261127"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "8e2a88f757fe6b2d096016642400086c4680f2d0",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=8e2a88f757fe6b2d096016642400086c4680f2d0",
+      "branches": [
+        "fix/gcc-atomic-coverage-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "50dd5bcb84094fbd99a657a33a8d6eec4260d376",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=50dd5bcb84094fbd99a657a33a8d6eec4260d376",
+      "branches": [
+        "fix/import-mesh-coordinate-order-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "14494f01dbf5d98fa7ab164e02f5f4fba51a5322",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=14494f01dbf5d98fa7ab164e02f5f4fba51a5322",
+      "branches": [
+        "fix/large-angle-cosine-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "5936c0dee507937ca44819c92999d7f1556d108d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=5936c0dee507937ca44819c92999d7f1556d108d",
+      "branches": [
+        "fix/levelset-coarse-grid-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "e355ccf2a4af20579fe776475c87c42eebe0b561",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=e355ccf2a4af20579fe776475c87c42eebe0b561",
+      "branches": [
+        "fix/mean-curvature-obtuse-dihedrals-20261129"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "9a8a02a230de014c069c4ed9ed7dfc3a832fac69",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=9a8a02a230de014c069c4ed9ed7dfc3a832fac69",
+      "branches": [
+        "fix/min-gap-face-scale-20261129"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "2d2b2be74edbe8dfeb6d9653e2d3cabfe2ce9777",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=2d2b2be74edbe8dfeb6d9653e2d3cabfe2ce9777",
+      "branches": [
+        "fix/mingap-squared-bound-review-20261119",
+        "perf/min-gap-bound-rejection-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "da2c723b252b9c6712349bd1b2ec6445f39b28a1",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=da2c723b252b9c6712349bd1b2ec6445f39b28a1",
+      "branches": [
+        "fix/minkowski-empty-base-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "3a821be41dfb2a3e276f249eff8ee3fafcb99d0f",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=3a821be41dfb2a3e276f249eff8ee3fafcb99d0f",
+      "branches": [
+        "fix/mirror-normal-magnitude-20261127"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "2475284766f4ac1d13286123df934462c3323da3",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=2475284766f4ac1d13286123df934462c3323da3",
+      "branches": [
+        "fix/near-parallel-edge-gap-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "a87a29d56c4f5d79412d1097bd81f586d90b5fe6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=a87a29d56c4f5d79412d1097bd81f586d90b5fe6",
+      "branches": [
+        "fix/negative-bound-scaling-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "2cd820f6fa6ffa48350290bb5684c23a449c9533",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=2cd820f6fa6ffa48350290bb5684c23a449c9533",
+      "branches": [
+        "fix/nonfinite-primitive-parameters-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "14bad20526aa474226b87800e9dd4ae7859d7784",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=14bad20526aa474226b87800e9dd4ae7859d7784",
+      "branches": [
+        "fix/normal-property-seams-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "ca8ff2fb862f8bee597cbf295bcd146ffde73b01",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=ca8ff2fb862f8bee597cbf295bcd146ffde73b01",
+      "branches": [
+        "fix/obj-final-line-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "44950d733180398c15e554f7361e20842db3d685",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=44950d733180398c15e554f7361e20842db3d685",
+      "branches": [
+        "fix/obj-full-precision-20261127"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "44c23ecf6a41ce4aa70e91c0ef5b3d75ec4d59ed",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=44c23ecf6a41ce4aa70e91c0ef5b3d75ec4d59ed",
+      "branches": [
+        "fix/obj-read-failure-20261129"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "3aee376c1efa89cf15d2f6187ffa3ad27b942422",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=3aee376c1efa89cf15d2f6187ffa3ad27b942422",
+      "branches": [
+        "fix/obj-relative-indices-20261129"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "ab2834753370d8c0cc1d2482580e97b5815b0063",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=ab2834753370d8c0cc1d2482580e97b5815b0063",
+      "branches": [
+        "fix/obj-stream-errors-20261127"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "edf6449cb34506ff531f2e637f5ffe9de80185e7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=edf6449cb34506ff531f2e637f5ffe9de80185e7",
+      "branches": [
+        "fix/obtuse-dihedral-curvature-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "281ca97d3d2f82d0e39278292a5b419ee81e2284",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=281ca97d3d2f82d0e39278292a5b419ee81e2284",
+      "branches": [
+        "fix/preserve-empty-plane-trims-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "d152d90eb8dcbcf4ade50795ea8cdabad70e114d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=d152d90eb8dcbcf4ade50795ea8cdabad70e114d",
+      "branches": [
+        "fix/refinement-zero-nan-targets-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "c02e1ef095f588270967767163234903386e52bf",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=c02e1ef095f588270967767163234903386e52bf",
+      "branches": [
+        "fix/reject-partial-vertex-records-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "2633cc9f75e3691cb8404c12544dff6aa06c83a7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=2633cc9f75e3691cb8404c12544dff6aa06c83a7",
+      "branches": [
+        "fix/resolve-input-merge-relations-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "536a6df31a7cdd3ad881e910af2c364cf2b3f4c7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=536a6df31a7cdd3ad881e910af2c364cf2b3f4c7",
+      "branches": [
+        "fix/scaled-normal-directions-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "e12592cb76c0a8a30d759b44abd3f39ad7fdab74",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=e12592cb76c0a8a30d759b44abd3f39ad7fdab74",
+      "branches": [
+        "fix/signed-bounds-scale-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "744700b6d59007b34f70c813f8691768a3c50fc3",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=744700b6d59007b34f70c813f8691768a3c50fc3",
+      "branches": [
+        "fix/single-leaf-collider-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "5ac517e2a9e5f0515c189069ca881ad7aef316c6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=5ac517e2a9e5f0515c189069ca881ad7aef316c6",
+      "branches": [
+        "fix/small-triangle-gap-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "fd9469cca9a57b7c9999552048d6e9c6454e7b7c",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=fd9469cca9a57b7c9999552048d6e9c6454e7b7c",
+      "branches": [
+        "fix/translation-stable-volume-20261112"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "17db027b95ce7c91a9c5f8976efc24a0a432174e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=17db027b95ce7c91a9c5f8976efc24a0a432174e",
+      "branches": [
+        "fix/volume-translation-precision-20261127"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "251513cc6bce60b55a1468cb6eaa52266b6bbde7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=251513cc6bce60b55a1468cb6eaa52266b6bbde7",
+      "branches": [
+        "fix/wasm-callback-exception-cleanup-20261122"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "9283e74e108667012c10737c6041019d32b554fa",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=9283e74e108667012c10737c6041019d32b554fa",
+      "branches": [
+        "fix/3mf-affine-transform-preservation-20261122"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "e5fef753cd0b7aaa026bb97dd43eb8855f39ba47",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=e5fef753cd0b7aaa026bb97dd43eb8855f39ba47",
+      "branches": [
+        "fix/3mf-mesh-record-validation-20261122"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "bdcb1af3ea1c8ac0989e30a3886c452a2dad8980",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=bdcb1af3ea1c8ac0989e30a3886c452a2dad8980",
+      "branches": [
+        "fix-nonconvex-erosion-component-seeds-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "5101c46f74c5c2a39789e64c32d9ce8468a0cc87",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=5101c46f74c5c2a39789e64c32d9ce8468a0cc87",
+      "branches": [
+        "fix-perf-guard-sample-alignment"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "a03fde659967d4cbe77b3ff69b4bcd019d4572b0",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=a03fde659967d4cbe77b3ff69b4bcd019d4572b0",
+      "branches": [
+        "fix-revolve-topology-size-overflow-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "bbd68d1880e4bc44682b4129235ea27ba434cf58",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=bbd68d1880e4bc44682b4129235ea27ba434cf58",
+      "branches": [
+        "fix-static-hull-input-context-20261026"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "d056b8fb70de8c8e6d6bee2e639b71c20aa08d01",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=d056b8fb70de8c8e6d6bee2e639b71c20aa08d01",
+      "branches": [
+        "master"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "0e8bc3d071d1ba3827935ae7f9b247e0835651f7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=0e8bc3d071d1ba3827935ae7f9b247e0835651f7",
+      "branches": [
+        "perf/avoid-redundant-property-compaction-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "b9883cc293f30311efe0e7eee25812adf3984004",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=b9883cc293f30311efe0e7eee25812adf3984004",
+      "branches": [
+        "perf/convex-containment-boxes-20261130b"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "6ba73bdd7c0dab4d3807a156dd6a60a2c9b8b28e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=6ba73bdd7c0dab4d3807a156dd6a60a2c9b8b28e",
+      "branches": [
+        "perf/cross-section-lazy-metadata-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "c4c6f7b35d153cc33a6b8c3d9bc74072701c0b2a",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=c4c6f7b35d153cc33a6b8c3d9bc74072701c0b2a",
+      "branches": [
+        "perf/cross-section-scalar-warp-storage-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "e451b29123406d46ec93500b29de8a583afad4df",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=e451b29123406d46ec93500b29de8a583afad4df",
+      "branches": [
+        "perf/cross-section-separated-bounds-20261130b"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "e7a60e2a393c4f587951a339a0b3a3ed824309e5",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=e7a60e2a393c4f587951a339a0b3a3ed824309e5",
+      "branches": [
+        "perf/group-decomposition-components-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "b146624f623cc96b1e17894a2b14b184febccf2e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=b146624f623cc96b1e17894a2b14b184febccf2e",
+      "branches": [
+        "perf/group-decomposition-components-validated-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "5e942b194a3b18dac92e4ac061076129d1037fcd",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=5e942b194a3b18dac92e4ac061076129d1037fcd",
+      "branches": [
+        "perf/hull-contour-input-storage-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "b6fb7ce7836a2c8d88b00ec8b2cec006bc546ed3",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=b6fb7ce7836a2c8d88b00ec8b2cec006bc546ed3",
+      "branches": [
+        "perf/merge-readonly-properties-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "ac41dab6060eae5d36cb8e3c010d4a931db4eb61",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=ac41dab6060eae5d36cb8e3c010d4a931db4eb61",
+      "branches": [
+        "perf/min-gap-smaller-query-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "75b41610361b68084fc0b23ba08d746a08d22986",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=75b41610361b68084fc0b23ba08d746a08d22986",
+      "branches": [
+        "perf/obj-buffered-output-20261129-r2"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "23e65a597c88665b6ecb5f04f1d91c4e1111e7cb",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=23e65a597c88665b6ecb5f04f1d91c4e1111e7cb",
+      "branches": [
+        "perf/plane-cuts-outside-bounds-20261122",
+        "validation/plane-cut-candidate-20261127"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "dd2c153258b5798894b4b1b927d3e7934b1762f1",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=dd2c153258b5798894b4b1b927d3e7934b1762f1",
+      "branches": [
+        "perf/projection-cusp-storage-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "d91306a05beb0b330b0000db3fc09466ba61d33f",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=d91306a05beb0b330b0000db3fc09466ba61d33f",
+      "branches": [
+        "perf/property-replacement-snapshots-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "8a4249fd5b038c6e0f94670618fa6e27bee29804",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=8a4249fd5b038c6e0f94670618fa6e27bee29804",
+      "branches": [
+        "perf/python-vector-export-copy-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "ddc9ec5a2f1aed841fb5c45b1257e3757991c6dc",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=ddc9ec5a2f1aed841fb5c45b1257e3757991c6dc",
+      "branches": [
+        "perf/query-normal-storage-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "26cd7255ca2149b0eacc4d2312ab016521391ed7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=26cd7255ca2149b0eacc4d2312ab016521391ed7",
+      "branches": [
+        "perf/raycast-segment-bvh-20261118"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "724164ed8080a862a70c9edc2932d9d8089ce926",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=724164ed8080a862a70c9edc2932d9d8089ce926",
+      "branches": [
+        "perf/refine-topology-replacement-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "55819ed04841ac8dbc3f9d46dfd028e723fdd496",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=55819ed04841ac8dbc3f9d46dfd028e723fdd496",
+      "branches": [
+        "perf/reuse-gap-query-bounds-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "eda641d1180a236daec4fa6b2495bfb364dd3594",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=eda641d1180a236daec4fa6b2495bfb364dd3594",
+      "branches": [
+        "perf/short-circuit-empty-intersections-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "786a097f183bd3a67e78256cfb4156b0816614af",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=786a097f183bd3a67e78256cfb4156b0816614af",
+      "branches": [
+        "perf/simplify-retained-rings-20261130b"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "cf295686b1e278d42e55ddfd83de1c6d6ff09b26",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=cf295686b1e278d42e55ddfd83de1c6d6ff09b26",
+      "branches": [
+        "perf/slice-triangle-tracking-20261130b"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "b7bea53819e449f1e1ce9e63c997f932885c3702",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=b7bea53819e449f1e1ce9e63c997f932885c3702",
+      "branches": [
+        "perf/tangent-angle-scratch-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "75d52fd94113ecd5aabeaa71cefa10b730b05375",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=75d52fd94113ecd5aabeaa71cefa10b730b05375",
+      "branches": [
+        "perf/visit-property-vertices-once-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "60dae9716545b04a95b9a290b9c5dd1855a5cf35",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=60dae9716545b04a95b9a290b9c5dd1855a5cf35",
+      "branches": [
+        "perf-c-polygon-container-transfers-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "54ae12bd7b148849b035b6d76db136249560eaff",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=54ae12bd7b148849b035b6d76db136249560eaff",
+      "branches": [
+        "perf-disable-clipped-tree-points-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "69b514c9a6ce62f3e8ecfc917b271a5f3d4c6751",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=69b514c9a6ce62f3e8ecfc917b271a5f3d4c6751",
+      "branches": [
+        "perf-projection-face-classification-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "05f32a7cef219b59a83d766fffabdc4f78e9ae1e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=05f32a7cef219b59a83d766fffabdc4f78e9ae1e",
+      "branches": [
+        "perf-simplify-readonly-contours-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "7fad7c964fa423f65a164baadf6e150637483c6d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=7fad7c964fa423f65a164baadf6e150637483c6d",
+      "branches": [
+        "perf-single-contour-factory-transfers-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "f85bf18dfa3834f46dfc351e9daa71a1bca4122d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=f85bf18dfa3834f46dfc351e9daa71a1bca4122d",
+      "branches": [
+        "submission/forms-20261113-tools"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "c7efbb2245fb592702ce7cadbb76ee274a881419",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=c7efbb2245fb592702ce7cadbb76ee274a881419",
+      "branches": [
+        "validation/capi-export-copy-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "2f45abde5399f28b42847264d3998523a0b7cd83",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=2f45abde5399f28b42847264d3998523a0b7cd83",
+      "branches": [
+        "validation/curvature-requested-channels-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "6052a2f6cd5d81f2925e737577c51c8a9306c3e0",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=6052a2f6cd5d81f2925e737577c51c8a9306c3e0",
+      "branches": [
+        "validation/export-property-bins-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "b807a0640c89a46ff038bc24ec039398e70c5489",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=b807a0640c89a46ff038bc24ec039398e70c5489",
+      "branches": [
+        "validation/hull-contours-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "9a9a0efbae71c792b44d66fc381b8151a370d82a",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=9a9a0efbae71c792b44d66fc381b8151a370d82a",
+      "branches": [
+        "validation/levelset-callback-references-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "6f5fea49d9296d43d73f5d63585d8ba72b2352c1",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=6f5fea49d9296d43d73f5d63585d8ba72b2352c1",
+      "branches": [
+        "validation/levelset-coarse-grid-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "3c3bd700e8906731a75324965b1d35a63c0f3895",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=3c3bd700e8906731a75324965b1d35a63c0f3895",
+      "branches": [
+        "validation/levelset-lazy-callback-copies-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "c655c94b76df7127e25ddf30bc41420947834150",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=c655c94b76df7127e25ddf30bc41420947834150",
+      "branches": [
+        "validation/levelset-mutable-baseline-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "ffb335a76e65ac651eea3f48e0c49c4cd6f72084",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=ffb335a76e65ac651eea3f48e0c49c4cd6f72084",
+      "branches": [
+        "validation/min-gap-smaller-query-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "1d46d5dbf3166eceb4d7a4264286278da928f06e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=1d46d5dbf3166eceb4d7a4264286278da928f06e",
+      "branches": [
+        "validation/nonfinite-revolve-coordinates-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "17ea04bd6cb68ceab335501d738a8383d9ba5cee",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=17ea04bd6cb68ceab335501d738a8383d9ba5cee",
+      "branches": [
+        "validation/obj-stream-fixtures-20261129"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "e3bebebc49eb6c005b9e86443e68b3e776ea3229",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=e3bebebc49eb6c005b9e86443e68b3e776ea3229",
+      "branches": [
+        "validation/plane-cut-merge-20261127"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "7ef1c0b095b2945db99849ab018b754a92512e58",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=7ef1c0b095b2945db99849ab018b754a92512e58",
+      "branches": [
+        "validation/query-normal-storage-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "65ff3daeedf4632e8c7a755d0385c2dc2211f1f8",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=65ff3daeedf4632e8c7a755d0385c2dc2211f1f8",
+      "branches": [
+        "validation/refine-input-copies-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "ad02755518243c7108419624b217ef78bb99e673",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=ad02755518243c7108419624b217ef78bb99e673",
+      "branches": [
+        "validation/sharedvec-copy-sharing-20261116"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "5abcc3e1f3b472faf03a80466f1811e674df6891",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=5abcc3e1f3b472faf03a80466f1811e674df6891",
+      "branches": [
+        "validation/tangent-angle-scratch-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "06dbc47f8d0d676a5fcc205d5c84c17eddb260d4",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=06dbc47f8d0d676a5fcc205d5c84c17eddb260d4",
+      "branches": [
+        "validation-clipped-tree-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "023d362616f8d598889478210f0eb62a68d3c1f7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=023d362616f8d598889478210f0eb62a68d3c1f7",
+      "branches": [
+        "validation-merge-property-view-20261120"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "dd22417913d8161d92e466bd71987fe039498987",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=dd22417913d8161d92e466bd71987fe039498987",
+      "branches": [
+        "validation-projection-base-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "058eb6dbd93f8a256da296f21e85f4c461e1752a",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=058eb6dbd93f8a256da296f21e85f4c461e1752a",
+      "branches": [
+        "validation-projection-face-classification-20261119"
+      ],
+      "found": true,
+      "error": false
+    },
+    {
+      "sha": "c76b73829b48cec8226428ca19326bf299a0fb64",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/utils.h?ref=c76b73829b48cec8226428ca19326bf299a0fb64",
+      "branches": [
+        "verification/core-improvements-20261130b"
+      ],
+      "found": true,
+      "error": false
+    }
+  ],
+  "upstream_patch_audit": [
+    {
+      "number": 2092,
+      "title": "Check Boolean triangle orientation after cleanup instead of in Face2Tri",
+      "url": "https://github.com/elalish/manifold/pull/2092",
+      "file_count": 8,
+      "relevant_files": [
+        "src/face_op.cpp",
+        "src/polygon.cpp",
+        "src/polygon_internal.h",
+        "src/properties.cpp"
+      ]
+    },
+    {
+      "number": 1727,
+      "title": "Add Fillet 2D",
+      "url": "https://github.com/elalish/manifold/pull/1727",
+      "file_count": 308,
+      "relevant_files": []
+    },
+    {
+      "number": 2061,
+      "title": "Remove degenerate triangles left by Booleans at float precision",
+      "url": "https://github.com/elalish/manifold/pull/2061",
+      "file_count": 4,
+      "relevant_files": [
+        "src/properties.cpp",
+        "test/boolean_complex_test.cpp"
+      ]
+    },
+    {
+      "number": 2078,
+      "title": "Default relative precision to float for MeshGL and built shapes",
+      "url": "https://github.com/elalish/manifold/pull/2078",
+      "file_count": 46,
+      "relevant_files": [
+        "bindings/wasm/manifold-encapsulated-types.d.ts",
+        "src/utils.h",
+        "test/boolean_complex_test.cpp"
+      ]
+    },
+    {
+      "number": 1921,
+      "title": "Read the winding sweep's events from the finished arrangement",
+      "url": "https://github.com/elalish/manifold/pull/1921",
+      "file_count": 1,
+      "relevant_files": []
+    },
+    {
+      "number": 1920,
+      "title": "Make MergeVerts candidate scan near-linear on shared x",
+      "url": "https://github.com/elalish/manifold/pull/1920",
+      "file_count": 3,
+      "relevant_files": []
+    },
+    {
+      "number": 2075,
+      "title": "Make relative precision a per-Manifold value",
+      "url": "https://github.com/elalish/manifold/pull/2075",
+      "file_count": 50,
+      "relevant_files": [
+        "src/utils.h",
+        "test/boolean_complex_test.cpp"
+      ]
+    },
+    {
+      "number": 1755,
+      "title": "Add boolean2 and CrossSection regression and corpus tests",
+      "url": "https://github.com/elalish/manifold/pull/1755",
+      "file_count": 11,
+      "relevant_files": [
+        "src/boolean2_offset.cpp",
+        "test/boolean2_test.cpp",
+        "test/cross_section_test.cpp"
+      ]
+    },
+    {
+      "number": 1749,
+      "title": "Add boolean2 polygon offset and containment decompose",
+      "url": "https://github.com/elalish/manifold/pull/1749",
+      "file_count": 7,
+      "relevant_files": [
+        "src/cross_section/boolean2/containment.cpp",
+        "src/cross_section/boolean2/offset.cpp"
+      ]
+    },
+    {
+      "number": 1877,
+      "title": "Consistent booleaning with coincident faces",
+      "url": "https://github.com/elalish/manifold/pull/1877",
+      "file_count": 4,
+      "relevant_files": []
+    },
+    {
+      "number": 1910,
+      "title": "Optimize Boolean2 sweep scans",
+      "url": "https://github.com/elalish/manifold/pull/1910",
+      "file_count": 4,
+      "relevant_files": []
+    },
+    {
+      "number": 1790,
+      "title": "Optional ID tracking and no degenerates",
+      "url": "https://github.com/elalish/manifold/pull/1790",
+      "file_count": 30,
+      "relevant_files": [
+        "include/manifold/common.h",
+        "src/edge_op.cpp",
+        "src/properties.cpp"
+      ]
+    },
+    {
+      "number": 1720,
+      "title": "Fix seam-vert normals in SetNormals (fixes #1719)",
+      "url": "https://github.com/elalish/manifold/pull/1720",
+      "file_count": 2,
+      "relevant_files": []
+    },
+    {
+      "number": 1722,
+      "title": "Add boolean2 core implementation",
+      "url": "https://github.com/elalish/manifold/pull/1722",
+      "file_count": 27,
+      "relevant_files": [
+        "docs/Boolean2.md",
+        "src/cross_section/boolean2/boolean2.cpp",
+        "src/cross_section/boolean2/winding_filter.cpp"
+      ]
+    },
+    {
+      "number": 1294,
+      "title": "Add fillet 2d",
+      "url": "https://github.com/elalish/manifold/pull/1294",
+      "file_count": 8,
+      "relevant_files": [
+        "src/cross_section/fillet2d.cpp",
+        "test/polygon_test.cpp"
+      ]
+    },
+    {
+      "number": 666,
+      "title": "Add MinkowskiSum and MinkowskiDifference",
+      "url": "https://github.com/elalish/manifold/pull/666",
+      "file_count": 14,
+      "relevant_files": []
+    },
+    {
+      "number": 1310,
+      "title": "fix CheckHalfedges()",
+      "url": "https://github.com/elalish/manifold/pull/1310",
+      "file_count": 1,
+      "relevant_files": []
+    },
+    {
+      "number": 1186,
+      "title": "avoid sparse indices",
+      "url": "https://github.com/elalish/manifold/pull/1186",
+      "file_count": 19,
+      "relevant_files": []
+    },
+    {
+      "number": 1162,
+      "title": "Misc changes",
+      "url": "https://github.com/elalish/manifold/pull/1162",
+      "file_count": 6,
+      "relevant_files": []
+    },
+    {
+      "number": 1104,
+      "title": "boolean debugging",
+      "url": "https://github.com/elalish/manifold/pull/1104",
+      "file_count": 12,
+      "relevant_files": [
+        "src/properties.cpp"
+      ]
+    },
+    {
+      "number": 171,
+      "title": "re-enabled reordering",
+      "url": "https://github.com/elalish/manifold/pull/171",
+      "file_count": 3,
+      "relevant_files": []
+    },
+    {
+      "number": 659,
+      "title": "use double instead of floats (#542)",
+      "url": "https://github.com/elalish/manifold/pull/659",
+      "file_count": 66,
+      "relevant_files": [
+        "extras/minimize_testcase.cpp",
+        "src/manifold/include/manifold.h",
+        "src/manifold/src/edge_op.cpp",
+        "src/manifold/src/face_op.cpp",
+        "src/manifold/src/properties.cpp",
+        "src/polygon/src/polygon.cpp",
+        "src/utilities/include/public.h"
+      ]
+    },
+    {
+      "number": 642,
+      "title": "change extrude behavior",
+      "url": "https://github.com/elalish/manifold/pull/642",
+      "file_count": 1,
+      "relevant_files": []
+    },
+    {
+      "number": 895,
+      "title": "Double precision",
+      "url": "https://github.com/elalish/manifold/pull/895",
+      "file_count": 84,
+      "relevant_files": [
+        "extras/minimize_testcase.cpp",
+        "src/cross_section/src/cross_section.cpp",
+        "src/manifold/src/edge_op.cpp",
+        "src/manifold/src/face_op.cpp",
+        "src/manifold/src/properties.cpp",
+        "src/polygon/src/polygon.cpp",
+        "src/utilities/include/public.h",
+        "src/utilities/include/utils.h"
+      ]
+    },
+    {
+      "number": 904,
+      "title": "Cleaning Hull Algorithm Code",
+      "url": "https://github.com/elalish/manifold/pull/904",
+      "file_count": 3,
+      "relevant_files": [
+        "src/manifold/src/quickhull.cpp",
+        "src/manifold/src/quickhull.h"
+      ]
+    },
+    {
+      "number": 997,
+      "title": "Add tolerance value",
+      "url": "https://github.com/elalish/manifold/pull/997",
+      "file_count": 24,
+      "relevant_files": [
+        "include/manifold/manifold.h",
+        "src/edge_op.cpp",
+        "src/face_op.cpp",
+        "src/polygon.cpp",
+        "src/properties.cpp"
+      ]
+    },
+    {
+      "number": 893,
+      "title": "Using Inbuilt Datastructures",
+      "url": "https://github.com/elalish/manifold/pull/893",
+      "file_count": 8,
+      "relevant_files": [
+        "src/manifold/src/quickhull.cpp",
+        "src/manifold/src/quickhull.h",
+        "src/utilities/include/public.h"
+      ]
+    },
+    {
+      "number": 829,
+      "title": "added convex polygon triangulation fast path",
+      "url": "https://github.com/elalish/manifold/pull/829",
+      "file_count": 3,
+      "relevant_files": []
+    },
+    {
+      "number": 791,
+      "title": "Add failing polygon test",
+      "url": "https://github.com/elalish/manifold/pull/791",
+      "file_count": 1,
+      "relevant_files": []
+    },
+    {
+      "number": 730,
+      "title": "Fix to 2D HullImpl problem.",
+      "url": "https://github.com/elalish/manifold/pull/730",
+      "file_count": 1,
+      "relevant_files": [
+        "src/cross_section/src/cross_section.cpp"
+      ]
+    },
+    {
+      "number": 633,
+      "title": "added fuzzer cases",
+      "url": "https://github.com/elalish/manifold/pull/633",
+      "file_count": 2,
+      "relevant_files": []
+    },
+    {
+      "number": 508,
+      "title": "tighten CCW",
+      "url": "https://github.com/elalish/manifold/pull/508",
+      "file_count": 2,
+      "relevant_files": [
+        "src/utilities/include/public.h"
+      ]
+    },
+    {
+      "number": 564,
+      "title": "Earclip",
+      "url": "https://github.com/elalish/manifold/pull/564",
+      "file_count": 14,
+      "relevant_files": [
+        "src/polygon/src/polygon.cpp",
+        "src/utilities/include/public.h"
+      ]
+    },
+    {
+      "number": 516,
+      "title": "more triangulator check",
+      "url": "https://github.com/elalish/manifold/pull/516",
+      "file_count": 6,
+      "relevant_files": [
+        "extras/minimize_testcase.cpp",
+        "src/utilities/include/utils.h"
+      ]
+    },
+    {
+      "number": 515,
+      "title": "polygon test case simplification helper",
+      "url": "https://github.com/elalish/manifold/pull/515",
+      "file_count": 2,
+      "relevant_files": []
+    },
+    {
+      "number": 528,
+      "title": "Triangulator: shift on merge",
+      "url": "https://github.com/elalish/manifold/pull/528",
+      "file_count": 2,
+      "relevant_files": [
+        "src/polygon/src/polygon.cpp"
+      ]
+    },
+    {
+      "number": 501,
+      "title": "Preventing crash with self intersection",
+      "url": "https://github.com/elalish/manifold/pull/501",
+      "file_count": 5,
+      "relevant_files": [
+        "src/manifold/src/edge_op.cpp"
+      ]
+    },
+    {
+      "number": 393,
+      "title": "Add JS bindings for triangulation",
+      "url": "https://github.com/elalish/manifold/pull/393",
+      "file_count": 10,
+      "relevant_files": [
+        "bindings/wasm/manifold-encapsulated-types.d.ts",
+        "src/polygon/src/polygon.cpp"
+      ]
+    },
+    {
+      "number": 341,
+      "title": "2d-operations via Clipper2",
+      "url": "https://github.com/elalish/manifold/pull/341",
+      "file_count": 23,
+      "relevant_files": [
+        "src/utilities/include/public.h"
+      ]
+    }
+  ],
+  "review_references": {
+    "hull_486": [
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258980121",
+        "body": "Doesn't GLM have some of these utilities already?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258981475",
+        "body": "Instead of this input, should we just have a `Compose` method for `CrossSection` like we do for `Manifold`? I bet we'll eventually want `Decompose` too."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258982141",
+        "body": "No need, since you've written the signature to make a copy of the input anyway (no &). "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258987484",
+        "body": "I think I've forgotten to mention this, but we're (mostly) following the Google style guide, so would you mind sticking to those naming conventions in terms of casing? Basically `TheseAreFunctions()` and `theseAreVariables`. "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258989245",
+        "body": "That's a pretty slick little convex hull! How hard is it to extend that approach to 3D? "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258989900",
+        "body": "Can you skip the `sqrt`s by squaring both sides? "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258992113",
+        "body": "If this isn't part of the test, you can move it into the export define."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258993168",
+        "body": "Where does the 2.5 come from?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258994897",
+        "body": "If you have a bunch of points that are colinear within precision with their neighbors, but slowly curve convex or concave, which one will get incorrect results? What's the worst case?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1258999076",
+        "body": "Ah it does look like they have distance actually, but cross is for `vec3`, so I think I'll keep mine to spare constructing the extra vecs."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259000205",
+        "body": "We do have `Decompose` for `CrossSection`, and `Compose` is just an alias for a batch union (to make sure that the output is still a valid `CrossSection`). Allowing a set of `CrossSections` to be hulled like here is nice since then a needless clipping operation is avoided."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259000588",
+        "body": "Ah right, I'll drop the line then :+1:. Wasn't thinking of that."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259000874",
+        "body": "Ok, I'll try to fix my snake habit."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259001694",
+        "body": "The 3d hull algorithm I'm using in OCADml does have some similarity to this yea. Next up is porting it over like I did this 2d one."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259001961",
+        "body": "Ahh good idea."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259002591",
+        "body": "The hull triangle cuts a quarter out of the circle on the origin, and an eight out of the other two."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259004980",
+        "body": "I'm not totally sure, but this is the more strict version that doesn't include collinear points in the solution, `lhs <= rhs` is supposed to keep them (going by the note in my docs, which was probably based off of BOSL2 since that is what I followed when implementing it in OCaml). The more lax conditional might be more robust to the case that you describe."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259006299",
+        "body": "Oh right, the reason why I did it is that I actually get an error because the parameter is const and I'm passing it to the internal `hull` which is not `const` (because it needs to sort)."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259012633",
+        "body": "I tried and didn't get it to work, not sure if I'm missing something. I've switch to `glm::distance` anyway, which works and lets me drop the helper."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259016479",
+        "body": "No need to call it const when it's not taken by reference :). "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259017228",
+        "body": "Maybe because you lose the sign of the cross? Could try `cross * abs(cross)`."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259017974",
+        "body": "ah, as in 3 - 0.5 = 2.5 - I get it now, thanks. "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259019487",
+        "body": "Anyway, might make for a good test. We had the bug earlier on a high-res sphere where my decimator epic-failed. A high-res circle might be good here, though using doubles will make it pretty hard - maybe just a secant. "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259020765",
+        "body": "I guess, but they can already make a vector of polygons pretty easily. I'd like to keep our API small where possible. "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259021381",
+        "body": "Right, of course. Tests are passing with this:\r\n```cpp\r\ndouble SquaredDistance(glm::vec2 a, glm::vec2 b) {\r\n  auto d = a - b;\r\n  return d.x * d.x + d.y * d.y;\r\n}\r\n\r\nbool IsCw(glm::vec2 a, glm::vec2 b, glm::vec2 c) {\r\n  double lhs = Cross(a - c, b - c);\r\n  double rhs = 1e-18 * SquaredDistance(a, c) * SquaredDistance(b, c);\r\n  return lhs * std::abs(lhs) <= rhs;\r\n}\r\n```"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259021598",
+        "body": "Nice job on `Decompose` by the way - I'd totally forgotten you already put that in. 💯 "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259026052",
+        "body": "Got it to fail (a little) for `circularSegments=1e6` (`1e5` was fine).\r\n```\r\n/home/geoff/git/manifold/test/cross_section_test.cpp:189: Failure\r\nExpected equality of these values:\r\n  circ_area\r\n    Which is: 314.15927\r\n  (circ - circ.Scale({0.8, 0.8})).Hull().Area()\r\n    Which is: 314.15906\r\n```"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259029139",
+        "body": "> I guess, but they can already make a vector of polygons pretty easily. I'd like to keep our API small where possible.\r\n\r\nI think this ones worth having. A lot of basic use case for 2d hull is making rounding thing to extrude, and being able to do that directly with some Circles is pretty nice."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259037308",
+        "body": "glm::dot(d, d) works too."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/486#discussion_r1259051821",
+        "body": "🤦‍♂️ "
+      }
+    ],
+    "hull_730": [
+      {
+        "url": "https://github.com/elalish/manifold/pull/730#discussion_r1474955991",
+        "body": "I didn't notice in the previous version that it had it's own `IsCw` function, which I see you've modified here. Manifold has a single, central `CCW` function that is pretty careful about rounding errors. Can you please use that instead?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/730#discussion_r1474966505",
+        "body": "I think I prefer the previous approach of using a function to avoid some duplication here. Is there a reason it needs to be this way instead?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/730#discussion_r1475151938",
+        "body": "glm::vec2 is two floats, so they're not usually precise down to 1e-18. Since you aren't making use of the colinear case, I think it's safe to just set the tolerance to 0 here."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/730#discussion_r1475170928",
+        "body": "@elalish The precision value came from the previous code that was there. I have no idea what it should be.\r\nHowever, the code IS making use of the colinear case as both colinear and CW points are dropped.\r\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/730#discussion_r1475493852",
+        "body": "@elalish I need a hint here... is it OK to just use the zero, or should I use something else.\r\nThe code really is making use of the colinear case."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/730#discussion_r1475572954",
+        "body": "It's really not - at 1e-18, the collinear case is either never being hit, or if it is, it's garbage. Agreed the same error was in the previous code. Changing it to zero shouldn't make any difference, but will make the code less confusing to read. "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/730#discussion_r1475580728",
+        "body": "Oh, I see where 1e-18 came from now: he squared both sides, so he was really using a tolerance of 1e-9. I'm still not really sure what that tolerance does, since there's no third case for collinear in the algorithm. You might try a test with a bunch of collinear points to see what difference it makes. I would guess even if you switched from `<= 0` to `< 0` it wouldn't matter much. Probably a *very* slightly concave and convex line of points would be a good test."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/730#discussion_r1476874612",
+        "body": "@elalish OK, after looking at numerous implementations of both Graham and Andrew/Monotone algorithms, I only found one that bothered with it at all. Looking strictly at how the algorithm works, you might actually break things if you don't use 0. So I used zero and  pushed."
+      }
+    ],
+    "corpus_1755": [
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407780240",
+        "body": "We must already have this function and the next somewhere, right? Can we reuse?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407782330",
+        "body": "`la::length(size)`?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407790497",
+        "body": "Could we tighten this further to say an outset has more area than the input and an inset less? In fact, can we also say the join types are always ordered by area? Seems like Miter should be the largest area, followed by Round, then Square and Bevel, though not quite sure what order those are in - can never remember the distinction. Makes me wonder if we should have both in our API..."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407795567",
+        "body": "If these functions are only called once, let's just inline them."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407798759",
+        "body": "Where do these various near tolerance values come from? If you're really just testing for the presence/absence of a feature, would a bounding box check be more precise?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407800751",
+        "body": "Based on the comment, perhaps we should also check that NumVert is a different value before Simplify?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407802023",
+        "body": "We're removing these fill rules from the public API right? I suppose that can happen in a separate PR if you want, but just checking. "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407804746",
+        "body": "Seems a little loose? Unless I misunderstand this test. Also, I don't think you need to check for finite, since NaN should trip this expect anyway."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407814361",
+        "body": "Can you show an image of the problem here? I'm curious what the \"correct\" answer should be here. I'm also curious if the Area calculations are introducing too much error of their own to be reliable tests here. And from your comment it sounds like you expect the intersection to be empty, so we might EXPECT that as well? And where does 1e-3 come from? Does it relate to the eps values of the inputs somehow?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407814922",
+        "body": "Ditto here."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407821735",
+        "body": "What about when a and b are less than eps apart and p is distant from them? That's why CCW is built how it is - I believe this function will sometimes say they are not collinear. Unless you restrict the kind of input you give this function?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407826522",
+        "body": "This looks pretty complicated - can we have a description of what it's doing? Also, I subscribe to the philosophy that simple testing is preferable, since otherwise there is uncertainty when a test fails as to whether the bug is in the algorithm or the test itself. However, you've been using these for awhile, so you probably know better than I what this has been useful in catching. "
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407827475",
+        "body": "Some description here would be nice too."
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3407829348",
+        "body": "What is edge balance?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408140742",
+        "body": "Extracted a shared `ReadPolygonCorpus` into `test/polygon_corpus.h`; offset_corpus and polygon_test now use it (with a guard so a missing corpus still fails loudly rather than silently registering no tests). polygon_fuzz keeps its own copy (separate fuzz harness, doesn't pull the gtest test infra) - can adopt it in a follow-up.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408140797",
+        "body": "Done - and while here I did a broader `la::` pass across the boolean2 tests and source (length/cross/isfinite/maxelem, vector add/sub); an earlier review pass had missed a bunch of these.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408140835",
+        "body": "Tightened - asserted outset >= input >= inset per join type, plus the outset join-type ordering, which the corpus confirms is Miter >= Square >= Round >= Bevel (not what I'd have guessed either). The Square-vs-Bevel API question is fair but out of scope here.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408140874",
+        "body": "Right - `ExpectBooleanInvariants` and `ExpectDistributesOverUnion` were each single-use; inlined both. `AreaTol` stays (used across ~10 tests).\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408140961",
+        "body": "The tolerances are area-relative (`scale = 1+|a|+|b|`): `1e-3` for the inclusion-exclusion identity (generous - it's a sub-eps near-coincidence) and `1e-5` for parity between the binary `a + b` and building one CrossSection from both polygon sets at once (same arrangement, so tighter). A bbox check wouldn't discriminate here - the tiny polygon sits right at the big one's corner, so dropping it barely moves the union's bbox; the lost area is what catches it.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408141034",
+        "body": "Added `EXPECT_GT(offset.NumVert(), 4)` before the Simplify check, so it's explicit that Simplify is what reduces to 4.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408141088",
+        "body": "Good to confirm - yes, my understanding is the same (dropping to Positive-only). I've kept the tests using it here so that API change can land separately.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408141123",
+        "body": "Dropped the finite checks (NaN trips the bound anyway), and tightened to `1.0 + 1e-6` - the rhombi are on the unit circle, so the union is too; it's a no-blowup guard.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408141158",
+        "body": "Good questions - in order:\n\nThe two pieces are genuinely disjoint. The tiny piece's nearest vertex sits ~1e-9 from one of the big piece's vertices but doesn't cross it, so the correct union is just the two added together and the intersection is empty. The bug drops one of the two whole pieces (here the ~30107-area big one), so the failure is a huge area swing, not Area-calculation noise - which is also why a loose bound is fine here.\n\nAdded the explicit `EXPECT_NEAR(inter.Area(), 0, tol)` you suggested.\n\n1e-3 isn't eps-derived - it's just a loose area-relative bound (`1e-3 * (1 + areas)`), generous on purpose since the bug blows right past it. I'm still researching the underlying winding issue, so these stay DISABLED_ for now; I'll try to get a trace-viewer link up soon so the drop is actually visible.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408141227",
+        "body": "Same answers as above. This one's the offset-sweep variant: it passes at the origin and only drops the piece once everything's shifted out to a large coordinate, which is why it sweeps {0, 1024, 4096} - same winding instability, surfaced by absolute-coordinate magnitude rather than the merge details. Same loose bound and explicit intersect-empty EXPECT; stays DISABLED_ while I'm still digging into the winding issue.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408141276",
+        "body": "Good catch - you're right it'd call them non-collinear in that case. It's saved by the input: these oracle predicates only run on retained output, where the validator has already dropped any eps-zero edge, so |b - a| > eps. I added a note making that precondition explicit - it's not meant as a general collinearity test.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408141318",
+        "body": "Added a contract. The aim is an independent oracle - predicates not reused from the engine - that's caught missed splits, dropped/stacked verts and sign errors area checks miss. Happy to trim anything murky.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408141368",
+        "body": "Added one - a determinism/idempotence check (arrangements equal up to eps-quantization).\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408141429",
+        "body": "Signed sum of incident edge multiplicities at a vertex (out minus in); a valid arrangement conserves it. Defined in the comment, and fixed the stale wording - the test asserts the balance holds.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3408889243",
+        "body": "Revising my earlier reply here - I've made the area check independent of the engine since.\n\nThe bbox answer still holds: the small polygon sits at the big one's corner, so dropping it barely moves the union's bbox; the lost area is what catches it. But I was measuring that area with inclusion-exclusion, every term from the same engine - self-referential, so a uniform collapse passes `0 == 0 + 0 - 0` vacuously. I added an independent floor: the union must retain at least the raw shoelace area of the larger input, computed from the input coordinates with no engine call (`ExpectUnionRetainsArea`). That catches both a dropped polygon and a full collapse.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3412769412",
+        "body": "I'm confused - the comment says there's a problem, but the test appears to be passing. Did this get fixed? If so, perhaps update the comment?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3412797345",
+        "body": "What is the distinction between `cross_section_test` and `boolean2_test`, particularly if this test is here?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3412813313",
+        "body": "Can we update all these comments to their resolution?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3412824641",
+        "body": "Can we use `a ^ b` instead?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3412835706",
+        "body": "Why does this branch test fewer things? Do they fail?"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3417490156",
+        "body": "Fixed - passes on the boolean2 backend this is built on. I didn't bisect which commit closed it, so I left the attribution out of the comment and just rewrote it to past tense.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3417490309",
+        "body": "Good call - trimmed each to the distinguishing geometry plus the past-tense outcome, dropped the speculative root-cause notes. All green now.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3417490435",
+        "body": "Done in the subtract-invariant tests (here and `SubtractInvariantsEmptyIntersectionDrop`). There are other `Boolean(.., Intersect)` sites in the file if you'd like the whole thing converted - happy to, just kept this focused.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3417490568",
+        "body": "They hold - tested it (subtract residuals ~1e-14 against a ~3e-6 tol). Inclusion-exclusion was just the identity that originally broke for this seed, so its standalone test only checked that one. Unified the loop to run all three for every seed and dropped the `SubtractKind` split.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3417490731",
+        "body": "Good point - moved the one direct-engine test (the `Boolean2D` non-finite check) to `boolean2_test` in a separate commit, so this file is now just the `CrossSection` public API while `boolean2_test` keeps the engine internals. This seed's a public-API algebraic identity, so it stays here.\n"
+      },
+      {
+        "url": "https://github.com/elalish/manifold/pull/1755#discussion_r3418933400",
+        "body": "Yes, I generally prefer to update all related code at once, simply so it's not forgotten. Not a big deal though."
+      }
+    ]
+  },
+  "full_audit_archive_path": "audit/manifold-orientation-dedup.json",
+  "conclusion": "No submitted zero-tolerance CCW sign shortcut found in all author fork heads, author PRs, the 39 CCW-related upstream PR patch sets, and relevant review discussions. Existing 2D Hull PRs use the general CCW predicate but do not specialize its zero-tolerance path."
+}

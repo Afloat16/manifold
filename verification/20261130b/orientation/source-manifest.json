@@ -1,0 +1,10 @@
+{
+  "repository": "elalish/manifold",
+  "title": "perf: streamline zero-tolerance orientation tests",
+  "source_sha": "70713069947e93ef829e329f007cb109fb53d756",
+  "source_tree": "fa7b38d92a0c4132b2b08439dfa19889af41dbfd",
+  "local_tested_commit": "be273e70c9ae72c6558c2215d6248b1ab8d6fbbb",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "branch": "perf/zero-tolerance-orientation-20261130b",
+  "source_url": "https://github.com/Afloat16/manifold/commit/70713069947e93ef829e329f007cb109fb53d756"
+}

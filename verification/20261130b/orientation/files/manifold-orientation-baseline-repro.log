@@ -1,0 +1,53 @@
+Note: Google Test filter = CrossSection.HullRetainsSmallNonzeroTurns
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CrossSection
+[ RUN      ] CrossSection.HullRetainsSmallNonzeroTurns
+/workspace/scratch/bca8d20cf45d/numeric_new/manifold/test/cross_section_test.cpp:3290: Failure
+Expected equality of these values:
+  hull.ToPolygons()
+    Which is: {}
+  expected
+    Which is: { { 16-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00>, 16-byte object <6F-0E 99-84 D9-4B 40-2D 00-00 00-00 00-00 00-00>, 16-byte object <6F-0E 99-84 D9-4B 40-2D 6F-0E 99-84 D9-4B 40-2D>, 16-byte object <00-00 00-00 00-00 00-00 6F-0E 99-84 D9-4B 40-2D> } }
+Google Test trace:
+/workspace/scratch/bca8d20cf45d/numeric_new/manifold/test/cross_section_test.cpp:3282: 9.9999999999999999e-91
+
+/workspace/scratch/bca8d20cf45d/numeric_new/manifold/test/cross_section_test.cpp:3291: Failure
+Expected equality of these values:
+  hull.Hull().ToPolygons()
+    Which is: {}
+  expected
+    Which is: { { 16-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00>, 16-byte object <6F-0E 99-84 D9-4B 40-2D 00-00 00-00 00-00 00-00>, 16-byte object <6F-0E 99-84 D9-4B 40-2D 6F-0E 99-84 D9-4B 40-2D>, 16-byte object <00-00 00-00 00-00 00-00 6F-0E 99-84 D9-4B 40-2D> } }
+Google Test trace:
+/workspace/scratch/bca8d20cf45d/numeric_new/manifold/test/cross_section_test.cpp:3282: 9.9999999999999999e-91
+
+/workspace/scratch/bca8d20cf45d/numeric_new/manifold/test/cross_section_test.cpp:3292: Failure
+Expected equality of these values:
+  CrossSection::Hull(Polygons{points}).ToPolygons()
+    Which is: {}
+  expected
+    Which is: { { 16-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00>, 16-byte object <6F-0E 99-84 D9-4B 40-2D 00-00 00-00 00-00 00-00>, 16-byte object <6F-0E 99-84 D9-4B 40-2D 6F-0E 99-84 D9-4B 40-2D>, 16-byte object <00-00 00-00 00-00 00-00 6F-0E 99-84 D9-4B 40-2D> } }
+Google Test trace:
+/workspace/scratch/bca8d20cf45d/numeric_new/manifold/test/cross_section_test.cpp:3282: 9.9999999999999999e-91
+
+/workspace/scratch/bca8d20cf45d/numeric_new/manifold/test/cross_section_test.cpp:3293: Failure
+Expected equality of these values:
+  CrossSection::Hull(std::vector<CrossSection>{hull}).ToPolygons()
+    Which is: {}
+  expected
+    Which is: { { 16-byte object <00-00 00-00 00-00 00-00 00-00 00-00 00-00 00-00>, 16-byte object <6F-0E 99-84 D9-4B 40-2D 00-00 00-00 00-00 00-00>, 16-byte object <6F-0E 99-84 D9-4B 40-2D 6F-0E 99-84 D9-4B 40-2D>, 16-byte object <00-00 00-00 00-00 00-00 6F-0E 99-84 D9-4B 40-2D> } }
+Google Test trace:
+/workspace/scratch/bca8d20cf45d/numeric_new/manifold/test/cross_section_test.cpp:3282: 9.9999999999999999e-91
+
+[  FAILED  ] CrossSection.HullRetainsSmallNonzeroTurns (0 ms)
+[----------] 1 test from CrossSection (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CrossSection.HullRetainsSmallNonzeroTurns
+
+ 1 FAILED TEST
+
+Exit code: 1

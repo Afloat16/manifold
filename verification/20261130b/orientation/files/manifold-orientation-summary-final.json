@@ -1,0 +1,954 @@
+{
+  "fresh_process_pairs": 5,
+  "warmups": 2,
+  "repetitions_per_process": 11,
+  "affinity": [
+    8
+  ],
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "build": "GCC 14.2.0 Release MANIFOLD_PAR=OFF",
+  "complete_output_coordinate_hashes_identical": true,
+  "input_hashes_unchanged": true,
+  "library_sha256": {
+    "baseline": "7accda78a084c08314fb66c749577cec8098457d43f9c161e31541929382b43d",
+    "candidate": "48cb995d40c511e60cbfbcd0813f1f169406370d016a76581157860ed9dcac20"
+  },
+  "workloads": [
+    {
+      "name": "raw_circle_256",
+      "input_hash": "5438156895360321150",
+      "section_input_hash": "5187598658539770339",
+      "contours": 1,
+      "vertices": 256,
+      "area": 31412.772509327744,
+      "output_hash": "10941189414995565094",
+      "median_us": {
+        "baseline": [
+          6.948,
+          6.849,
+          6.988,
+          6.959,
+          7.1
+        ],
+        "candidate": [
+          5.637,
+          5.578,
+          5.55,
+          5.579,
+          5.591
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          7.165,
+          7.082,
+          7.204,
+          7.175,
+          7.322
+        ],
+        "candidate": [
+          6.07,
+          5.795,
+          5.771,
+          5.791,
+          5.806
+        ]
+      },
+      "baseline_us": 6.959,
+      "candidate_us": 5.579,
+      "baseline_cpu_us": 7.175,
+      "candidate_cpu_us": 5.795,
+      "speedup": 1.2473561570173866,
+      "cpu_speedup": 1.2381363244176014
+    },
+    {
+      "name": "section_circle_256",
+      "input_hash": "5438156895360321150",
+      "section_input_hash": "10941189414995565094",
+      "contours": 1,
+      "vertices": 256,
+      "area": 31412.772509327744,
+      "output_hash": "10941189414995565094",
+      "median_us": {
+        "baseline": [
+          7.115,
+          6.991,
+          7.232,
+          6.995,
+          7.068
+        ],
+        "candidate": [
+          6.059,
+          5.562,
+          5.687,
+          5.637,
+          5.834
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          7.324,
+          7.24,
+          7.443,
+          7.21,
+          7.282
+        ],
+        "candidate": [
+          6.299,
+          5.776,
+          5.905,
+          5.866,
+          6.053
+        ]
+      },
+      "baseline_us": 7.068,
+      "candidate_us": 5.687,
+      "baseline_cpu_us": 7.282,
+      "candidate_cpu_us": 5.905,
+      "speedup": 1.2428345349041672,
+      "cpu_speedup": 1.2331922099915325
+    },
+    {
+      "name": "raw_circle_8192",
+      "input_hash": "5863972301638834288",
+      "section_input_hash": "5187598658539770339",
+      "contours": 1,
+      "vertices": 8192,
+      "area": 31415.923455701162,
+      "output_hash": "18147247132517746044",
+      "median_us": {
+        "baseline": [
+          271.532,
+          258.702,
+          235.611,
+          237.153,
+          271.763
+        ],
+        "candidate": [
+          196.639,
+          201.911,
+          200.448,
+          201.819,
+          208.197
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          272.013,
+          259.088,
+          235.871,
+          237.451,
+          273.051
+        ],
+        "candidate": [
+          196.896,
+          202.316,
+          200.74,
+          202.244,
+          208.504
+        ]
+      },
+      "baseline_us": 258.702,
+      "candidate_us": 201.819,
+      "baseline_cpu_us": 259.088,
+      "candidate_cpu_us": 202.244,
+      "speedup": 1.281851560061243,
+      "cpu_speedup": 1.2810664346037461
+    },
+    {
+      "name": "section_circle_8192",
+      "input_hash": "5863972301638834288",
+      "section_input_hash": "18147247132517746044",
+      "contours": 1,
+      "vertices": 8192,
+      "area": 31415.923455701162,
+      "output_hash": "18147247132517746044",
+      "median_us": {
+        "baseline": [
+          246.404,
+          236.006,
+          263.578,
+          237.163,
+          296.108
+        ],
+        "candidate": [
+          196.605,
+          215.701,
+          201.716,
+          199.295,
+          223.247
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          246.697,
+          236.798,
+          264.176,
+          237.428,
+          297.277
+        ],
+        "candidate": [
+          196.866,
+          216.063,
+          201.989,
+          199.61,
+          223.811
+        ]
+      },
+      "baseline_us": 246.404,
+      "candidate_us": 201.716,
+      "baseline_cpu_us": 246.697,
+      "candidate_cpu_us": 201.989,
+      "speedup": 1.2215391937179003,
+      "cpu_speedup": 1.221338785775463
+    },
+    {
+      "name": "raw_circle_65536",
+      "input_hash": "13244999594936374099",
+      "section_input_hash": "5187598658539770339",
+      "contours": 1,
+      "vertices": 65536,
+      "area": 31415.926487769782,
+      "output_hash": "5680793264359585191",
+      "median_us": {
+        "baseline": [
+          2783.704,
+          2563.432,
+          3276.737,
+          2777.244,
+          2719.365
+        ],
+        "candidate": [
+          2648.499,
+          2743.478,
+          2636.974,
+          2608.938,
+          2577.61
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          2786.359,
+          2525.719,
+          3279.461,
+          2778.838,
+          2721.319
+        ],
+        "candidate": [
+          2650.504,
+          2745.756,
+          2639.033,
+          2611.211,
+          2579.645
+        ]
+      },
+      "baseline_us": 2777.244,
+      "candidate_us": 2636.974,
+      "baseline_cpu_us": 2778.838,
+      "candidate_cpu_us": 2639.033,
+      "speedup": 1.0531935468457405,
+      "cpu_speedup": 1.0529758438033932
+    },
+    {
+      "name": "section_circle_65536",
+      "input_hash": "13244999594936374099",
+      "section_input_hash": "5680793264359585191",
+      "contours": 1,
+      "vertices": 65536,
+      "area": 31415.926487769782,
+      "output_hash": "5680793264359585191",
+      "median_us": {
+        "baseline": [
+          2748.019,
+          2776.64,
+          2774.207,
+          2754.097,
+          2485.982
+        ],
+        "candidate": [
+          2393.373,
+          2443.641,
+          2482.396,
+          2527.444,
+          2358.733
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          2749.97,
+          2778.315,
+          2776.438,
+          2755.89,
+          2488.149
+        ],
+        "candidate": [
+          2395.554,
+          2446.27,
+          2484.582,
+          2529.165,
+          2360.489
+        ]
+      },
+      "baseline_us": 2754.097,
+      "candidate_us": 2443.641,
+      "baseline_cpu_us": 2755.89,
+      "candidate_cpu_us": 2446.27,
+      "speedup": 1.1270464851424575,
+      "cpu_speedup": 1.1265682038368618
+    },
+    {
+      "name": "scaled_raw_circle_0.000001",
+      "input_hash": "12674834393848774207",
+      "section_input_hash": "5187598658539770339",
+      "contours": 1,
+      "vertices": 8192,
+      "area": 3.1415923455701177e-12,
+      "output_hash": "4508104290954144327",
+      "median_us": {
+        "baseline": [
+          237.083,
+          239.854,
+          234.967,
+          239.061,
+          243.315
+        ],
+        "candidate": [
+          199.548,
+          197.726,
+          199.019,
+          204.098,
+          203.395
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          237.362,
+          240.159,
+          235.229,
+          240.163,
+          244.082
+        ],
+        "candidate": [
+          201.208,
+          197.99,
+          200.505,
+          204.361,
+          203.697
+        ]
+      },
+      "baseline_us": 239.061,
+      "candidate_us": 199.548,
+      "baseline_cpu_us": 240.159,
+      "candidate_cpu_us": 201.208,
+      "speedup": 1.1980125082686872,
+      "cpu_speedup": 1.1935857421176097
+    },
+    {
+      "name": "scaled_section_circle_0.000001",
+      "input_hash": "12674834393848774207",
+      "section_input_hash": "4508104290954144327",
+      "contours": 1,
+      "vertices": 8192,
+      "area": 3.1415923455701177e-12,
+      "output_hash": "4508104290954144327",
+      "median_us": {
+        "baseline": [
+          273.537,
+          259.727,
+          315.407,
+          242.673,
+          296.81
+        ],
+        "candidate": [
+          200.616,
+          206.055,
+          257.248,
+          202.043,
+          197.243
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          273.97,
+          261.492,
+          316.645,
+          243.026,
+          297.52
+        ],
+        "candidate": [
+          200.901,
+          206.31,
+          258.031,
+          203.909,
+          197.496
+        ]
+      },
+      "baseline_us": 273.537,
+      "candidate_us": 202.043,
+      "baseline_cpu_us": 273.97,
+      "candidate_cpu_us": 203.909,
+      "speedup": 1.3538553674217864,
+      "cpu_speedup": 1.3435895423939113
+    },
+    {
+      "name": "scaled_raw_circle_1000000.000000",
+      "input_hash": "3860977719051012975",
+      "section_input_hash": "5187598658539770339",
+      "contours": 1,
+      "vertices": 8192,
+      "area": 3141592345570.126,
+      "output_hash": "7578853106536848875",
+      "median_us": {
+        "baseline": [
+          237.558,
+          240.411,
+          252.981,
+          235.71,
+          316.671
+        ],
+        "candidate": [
+          197.994,
+          221.482,
+          264.957,
+          196.501,
+          200.165
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          237.818,
+          240.701,
+          253.299,
+          236.009,
+          317.4
+        ],
+        "candidate": [
+          198.276,
+          260.032,
+          266.621,
+          196.758,
+          200.631
+        ]
+      },
+      "baseline_us": 240.411,
+      "candidate_us": 200.165,
+      "baseline_cpu_us": 240.701,
+      "candidate_cpu_us": 200.631,
+      "speedup": 1.2010641220992682,
+      "cpu_speedup": 1.199719883766716
+    },
+    {
+      "name": "scaled_section_circle_1000000.000000",
+      "input_hash": "3860977719051012975",
+      "section_input_hash": "7578853106536848875",
+      "contours": 1,
+      "vertices": 8192,
+      "area": 3141592345570.126,
+      "output_hash": "7578853106536848875",
+      "median_us": {
+        "baseline": [
+          243.233,
+          239.726,
+          236.533,
+          237.561,
+          238.329
+        ],
+        "candidate": [
+          202.36,
+          200.554,
+          288.7,
+          201.615,
+          201.02
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          244.92,
+          241.194,
+          236.802,
+          237.821,
+          238.58
+        ],
+        "candidate": [
+          202.66,
+          200.805,
+          289.512,
+          201.885,
+          201.309
+        ]
+      },
+      "baseline_us": 238.329,
+      "candidate_us": 201.615,
+      "baseline_cpu_us": 238.58,
+      "candidate_cpu_us": 201.885,
+      "speedup": 1.18209954616472,
+      "cpu_speedup": 1.1817618941476584
+    },
+    {
+      "name": "annulus_16384",
+      "input_hash": "7565083052118421469",
+      "section_input_hash": "11815248484054597705",
+      "contours": 1,
+      "vertices": 8192,
+      "area": 31415.923455701162,
+      "output_hash": "18147247132517746044",
+      "median_us": {
+        "baseline": [
+          643.223,
+          563.016,
+          736.261,
+          630.368,
+          581.86
+        ],
+        "candidate": [
+          479.637,
+          632.479,
+          758.493,
+          547.408,
+          464.733
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          644.323,
+          564.856,
+          737.999,
+          631.914,
+          573.208
+        ],
+        "candidate": [
+          480.292,
+          633.99,
+          759.383,
+          548.141,
+          465.213
+        ]
+      },
+      "baseline_us": 630.368,
+      "candidate_us": 547.408,
+      "baseline_cpu_us": 631.914,
+      "candidate_cpu_us": 548.141,
+      "speedup": 1.1515505801888173,
+      "cpu_speedup": 1.1528311146219679
+    },
+    {
+      "name": "cloud_8192",
+      "input_hash": "16830435937885533304",
+      "section_input_hash": "5187598658539770339",
+      "contours": 1,
+      "vertices": 22,
+      "area": 39897.52868301003,
+      "output_hash": "14539836323124536227",
+      "median_us": {
+        "baseline": [
+          1060.258,
+          1240.461,
+          1070.764,
+          1018.847,
+          1021.367
+        ],
+        "candidate": [
+          916.978,
+          989.405,
+          1050.815,
+          971.964,
+          1125.174
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          1061.146,
+          1088.076,
+          1071.345,
+          1019.621,
+          1022.309
+        ],
+        "candidate": [
+          919.15,
+          990.273,
+          1051.522,
+          972.789,
+          1126.17
+        ]
+      },
+      "baseline_us": 1060.258,
+      "candidate_us": 989.405,
+      "baseline_cpu_us": 1061.146,
+      "candidate_cpu_us": 990.273,
+      "speedup": 1.0716117262395077,
+      "cpu_speedup": 1.0715691531527165
+    },
+    {
+      "name": "cloud_65536",
+      "input_hash": "9050994074766192993",
+      "section_input_hash": "5187598658539770339",
+      "contours": 1,
+      "vertices": 27,
+      "area": 39979.91040989894,
+      "output_hash": "11147969796571405973",
+      "median_us": {
+        "baseline": [
+          10168.19,
+          10281.824,
+          10166.125,
+          10061.325,
+          10616.453
+        ],
+        "candidate": [
+          12158.71,
+          10255.736,
+          10295.962,
+          9959.421,
+          10795.527
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          10132.102,
+          10258.112,
+          10169.092,
+          10063.916,
+          10619.451
+        ],
+        "candidate": [
+          12163.201,
+          10235.219,
+          10298.501,
+          9941.396,
+          10778.161
+        ]
+      },
+      "baseline_us": 10168.19,
+      "candidate_us": 10295.962,
+      "baseline_cpu_us": 10169.092,
+      "candidate_cpu_us": 10298.501,
+      "speedup": 0.9875900862881973,
+      "cpu_speedup": 0.987434190665224
+    },
+    {
+      "name": "tile_grid_12800",
+      "input_hash": "2869942781496837939",
+      "section_input_hash": "17705782014465416607",
+      "contours": 1,
+      "vertices": 132,
+      "area": 95.90245298511276,
+      "output_hash": "5887269975751005011",
+      "median_us": {
+        "baseline": [
+          516.874,
+          517.731,
+          552.647,
+          460.281,
+          582.267
+        ],
+        "candidate": [
+          379.049,
+          490.375,
+          369.562,
+          360.011,
+          367.115
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          517.427,
+          518.291,
+          553.27,
+          460.619,
+          583.006
+        ],
+        "candidate": [
+          379.358,
+          491.544,
+          371.473,
+          360.275,
+          368.264
+        ]
+      },
+      "baseline_us": 517.731,
+      "candidate_us": 369.562,
+      "baseline_cpu_us": 518.291,
+      "candidate_cpu_us": 371.473,
+      "speedup": 1.4009313728143045,
+      "cpu_speedup": 1.3952319549469276
+    },
+    {
+      "name": "square",
+      "input_hash": "13734041785132212358",
+      "section_input_hash": "12401965664926457990",
+      "contours": 1,
+      "vertices": 4,
+      "area": 100,
+      "output_hash": "13734041785132212358",
+      "median_us": {
+        "baseline": [
+          0.34,
+          0.335,
+          0.326,
+          0.341,
+          0.357
+        ],
+        "candidate": [
+          0.318,
+          0.327,
+          0.332,
+          0.333,
+          0.337
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          0.544,
+          0.552,
+          0.539,
+          0.546,
+          0.572
+        ],
+        "candidate": [
+          0.536,
+          0.535,
+          0.543,
+          0.55,
+          0.542
+        ]
+      },
+      "baseline_us": 0.34,
+      "candidate_us": 0.332,
+      "baseline_cpu_us": 0.546,
+      "candidate_cpu_us": 0.542,
+      "speedup": 1.0240963855421688,
+      "cpu_speedup": 1.007380073800738
+    },
+    {
+      "name": "empty",
+      "input_hash": "5187598658539770339",
+      "section_input_hash": "5187598658539770339",
+      "contours": 0,
+      "vertices": 0,
+      "area": 0,
+      "output_hash": "5187598658539770339",
+      "median_us": {
+        "baseline": [
+          0.06,
+          0.06,
+          0.07,
+          0.068,
+          0.059
+        ],
+        "candidate": [
+          0.061,
+          0.061,
+          0.07,
+          0.084,
+          0.058
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          0.266,
+          0.27,
+          0.281,
+          0.29,
+          0.265
+        ],
+        "candidate": [
+          0.268,
+          0.268,
+          0.278,
+          0.296,
+          0.265
+        ]
+      },
+      "baseline_us": 0.06,
+      "candidate_us": 0.061,
+      "baseline_cpu_us": 0.27,
+      "candidate_cpu_us": 0.268,
+      "speedup": 0.9836065573770492,
+      "cpu_speedup": 1.007462686567164
+    },
+    {
+      "name": "triangulate_annulus_512",
+      "input_hash": "13117564396628777743",
+      "contours": 2,
+      "triangles": 512,
+      "output_triangle_hash": "2631342102675503759",
+      "tolerance": 1e-06,
+      "median_us": {
+        "baseline": [
+          774.921,
+          754.784,
+          816.499,
+          810.377,
+          806.25
+        ],
+        "candidate": [
+          825.602,
+          938.245,
+          694.31,
+          845.38,
+          802.912
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          775.951,
+          755.507,
+          817.075,
+          811.274,
+          807.193
+        ],
+        "candidate": [
+          826.154,
+          939.285,
+          694.704,
+          846.275,
+          803.993
+        ]
+      },
+      "baseline_us": 806.25,
+      "candidate_us": 825.602,
+      "baseline_cpu_us": 807.193,
+      "candidate_cpu_us": 826.154,
+      "speedup": 0.9765601343020003,
+      "cpu_speedup": 0.9770490731752192
+    },
+    {
+      "name": "triangulate_star_256",
+      "input_hash": "15190171234688133721",
+      "contours": 1,
+      "triangles": 254,
+      "output_triangle_hash": "13629646307712633127",
+      "tolerance": 1e-06,
+      "median_us": {
+        "baseline": [
+          335.328,
+          276.899,
+          284.673,
+          319.323,
+          341.342
+        ],
+        "candidate": [
+          277.61,
+          308.375,
+          366.554,
+          321.15,
+          360.128
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          335.854,
+          277.226,
+          284.989,
+          320.027,
+          341.935
+        ],
+        "candidate": [
+          277.886,
+          308.757,
+          367.038,
+          321.975,
+          360.995
+        ]
+      },
+      "baseline_us": 319.323,
+      "candidate_us": 321.15,
+      "baseline_cpu_us": 320.027,
+      "candidate_cpu_us": 321.975,
+      "speedup": 0.9943110695936478,
+      "cpu_speedup": 0.993949840826151
+    },
+    {
+      "name": "triangulate_annulus_16384",
+      "input_hash": "7565083052118421469",
+      "contours": 2,
+      "triangles": 16384,
+      "output_triangle_hash": "3596188384104388828",
+      "tolerance": 1e-06,
+      "median_us": {
+        "baseline": [
+          72317.214,
+          71446.921,
+          70275.138,
+          70966.894,
+          70211.808
+        ],
+        "candidate": [
+          71090.274,
+          71202.687,
+          70553.692,
+          73340.082,
+          70487.986
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          71995.5,
+          71435.667,
+          70218.623,
+          70910.668,
+          70180.493
+        ],
+        "candidate": [
+          70960.782,
+          71136.026,
+          70559.753,
+          72863.913,
+          70482.66
+        ]
+      },
+      "baseline_us": 70966.894,
+      "candidate_us": 71090.274,
+      "baseline_cpu_us": 70910.668,
+      "candidate_cpu_us": 70960.782,
+      "speedup": 0.9982644601988733,
+      "cpu_speedup": 0.9992937789214329
+    },
+    {
+      "name": "triangulate_star_8192",
+      "input_hash": "9343822017773558693",
+      "contours": 1,
+      "triangles": 8190,
+      "output_triangle_hash": "13140597623588428309",
+      "tolerance": 1e-06,
+      "median_us": {
+        "baseline": [
+          12837.506,
+          12584.045,
+          11944.399,
+          12804.399,
+          12016.437
+        ],
+        "candidate": [
+          12557.41,
+          12408.409,
+          12294.198,
+          12517.872,
+          12369.795
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          12840.782,
+          12551.775,
+          11949.397,
+          12807.484,
+          12019.314
+        ],
+        "candidate": [
+          12520.606,
+          12411.108,
+          12297.454,
+          12403.213,
+          12330.184
+        ]
+      },
+      "baseline_us": 12584.045,
+      "candidate_us": 12408.409,
+      "baseline_cpu_us": 12551.775,
+      "candidate_cpu_us": 12403.213,
+      "speedup": 1.0141545946784958,
+      "cpu_speedup": 1.0119777028742472
+    }
+  ]
+}

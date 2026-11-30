@@ -1,0 +1,94 @@
+{
+  "repository": "elalish/manifold",
+  "category": "Latest verified top-30 contributor positions",
+  "title": "perf: streamline zero-tolerance orientation tests",
+  "branch": "perf/zero-tolerance-orientation-20261130b",
+  "source_sha": "70713069947e93ef829e329f007cb109fb53d756",
+  "source_tree": "fa7b38d92a0c4132b2b08439dfa19889af41dbfd",
+  "local_tested_commit": "be273e70c9ae72c6558c2215d6248b1ab8d6fbbb",
+  "base_branch": "master",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com",
+    "date": "2026-11-30T04:32:04Z"
+  },
+  "open_author_prs": 3,
+  "cap": 20,
+  "reserved_this_round": 5,
+  "source_url": "https://github.com/Afloat16/manifold/commit/70713069947e93ef829e329f007cb109fb53d756",
+  "compare_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/zero-tolerance-orientation-20261130b",
+  "prefill_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/zero-tolerance-orientation-20261130b?expand=1&title=perf%3A%20streamline%20zero-tolerance%20orientation%20tests&body=%23%23%20Problem%20and%20change%0A%0AThe%202D%20convex-hull%20scan%20calls%20%60CCW(...%2C%200)%60%20for%20every%20turn.%20The%20general%20tolerance%20calculation%20still%20squares%20the%20determinant%20and%20computes%20both%20squared%20edge%20lengths%2C%20although%20a%20zero%20tolerance%20only%20needs%20the%20determinant's%20sign.%0A%0AReturn%20that%20sign%20directly%20for%20positive%20or%20negative%20zero%20tolerance.%20Keep%20the%20existing%20length-dependent%20formula%20for%20every%20nonzero%20tolerance.%20The%20shared%20predicate%20remains%20the%20only%20orientation%20implementation%20used%20by%20the%20hull%20scan.%0A%0AThis%20also%20corrects%20a%20numerical%20edge%20case%3A%20a%20finite%2C%20nonzero%20determinant%20can%20survive%20while%20its%20square%20underflows%20to%20zero.%20For%20example%2C%20a%20square%20with%20side%20%601e-90%60%20currently%20produces%20an%20empty%20raw-point%20hull%3B%20the%20new%20path%20retains%20its%20four%20corners.%20Exactly%20collinear%20finite%20points%20with%20overflowing%20squared%20edge%20lengths%20also%20return%20zero.%20This%20is%20an%20intentional%20correction%20to%20zero-tolerance%20behavior%2C%20so%20the%20change%20is%20not%20bit-for-bit%20equivalent%20at%20every%20floating-point%20scale.%20It%20does%20not%20make%20determinant%20evaluation%20exact%20or%20remove%20overflow%2Funderflow%20in%20the%20determinant%20itself.%20Hull%20input%20containing%20NaN%20or%20infinity%20is%20still%20rejected%20before%20the%20scan.%0A%0A%23%23%20Validation%0A%0A-%20412%20native%20tests%20passed%2C%20including%20all%20CrossSection%2C%20polygon%2Ftriangulation%2C%20Boolean%20and%20BooleanComplex%20tests%2C%20plus%20the%20new%20predicate%20test%3A%0A%20%20%60build%2Ftest%2Fmanifold_test%20--gtest_filter%3D'CrossSection*%3A*Triangulat*%3A*Polygon*%3AUtils.CCWZeroTolerance%3ABoolean.*%3ABooleanComplex.*'%60%0A-%20Python%20bindings%3A%20146%20passed%2C%201%20skipped.%0A-%20The%20new%20public%20%60HullRetainsSmallNonzeroTurns%60%20regression%20fails%20against%20the%20base%20shared%20library%20and%20passes%20after%20this%20change.%0A-%20Regression%20coverage%20includes%20all%20four%20Hull%20entry%20points%2C%20unchanged%20input%20coordinates%2C%20scales%20from%20%601e-90%60%20through%20%601e90%60%2C%20signed%20zeros%2C%20repeated%2Fcollinear%20points%2C%20and%20the%20existing%20nonzero-tolerance%20classification.%0A-%20Formatting%20and%20%60git%20diff%20--check%60%20passed.%0A%0A%23%23%20Public%20API%20CPU%20measurements%0A%0AGCC%2014.2.0%2C%20Release%2C%20%60MANIFOLD_PAR%3DOFF%60%2C%20one%20process%20pinned%20to%20CPU%208.%20Five%20fresh%20baseline%2Fcandidate%20process%20pairs%2C%20alternating%20order%3B%20two%20warmups%20and%20eleven%20timed%20calls%20per%20case.%20Values%20below%20are%20medians%20of%20the%20five%20per-process%20medians.%20Inputs%20are%20constructed%20outside%20the%20timed%20region.%0A%0A%7C%20Public%20call%20%2F%20input%20%7C%20Base%20%7C%20Change%20%7C%0A%7C%20---%20%7C%20---%3A%20%7C%20---%3A%20%7C%0A%7C%20Raw-point%20Hull%2C%208192-point%20circle%20%7C%20258.702%20us%20%7C%20201.819%20us%20%7C%0A%7C%20Instance%20Hull%2C%208192-point%20circle%20%7C%20246.404%20us%20%7C%20201.716%20us%20%7C%0A%7C%20Instance%20Hull%2C%2016384-point%20annulus%20%7C%20630.368%20us%20%7C%20547.408%20us%20%7C%0A%7C%20Instance%20Hull%2C%20grid%20of%20100%20circles%20%2F%2012800%20vertices%20%7C%20517.731%20us%20%7C%20369.562%20us%20%7C%0A%7C%20Raw-point%20Hull%2C%2065536%20random%20points%20%7C%2010168.190%20us%20%7C%2010295.962%20us%20%7C%0A%7C%20Triangulate%2C%20512-point%20annulus%2C%20tolerance%201e-6%20%7C%20806.250%20us%20%7C%20825.602%20us%20%7C%0A%7C%20Triangulate%2C%2016384-point%20annulus%2C%20tolerance%201e-6%20%7C%2070966.894%20us%20%7C%2071090.274%20us%20%7C%0A%0AAcross%20all%2020%20measured%20cases%2C%20hashes%20of%20every%20output%20coordinate%20in%20order%20(or%20every%20triangle%20index)%2C%20output%20counts%2C%20hull%20areas%2C%20and%20unchanged%20inputs%20matched%20the%20base.%20The%20measurements%20include%20circles%20scaled%20to%20radii%20%601e-6%60%20and%20%601e6%60%2C%20point%20clouds%2C%20empty%2Fsquare%20controls%2C%20and%20four%20nonzero-tolerance%20triangulation%20controls.%20The%20tiny-scale%20regression%20above%20is%20tested%20separately%20because%20its%20output%20intentionally%20changes.%0A%0AThe%20large%20point-cloud%20and%20small%20triangulation%20controls%20were%20about%201.3%25%20and%202.4%25%20slower%20respectively%3B%20this%20is%20not%20a%20general%20triangulation%20speedup.%20Parallel%20and%20WebAssembly%20performance%20were%20not%20measured.%0A",
+  "pr_created": false,
+  "pr_error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
+  "merged": false,
+  "files": [
+    "src/utils.h",
+    "test/cross_section_test.cpp",
+    "test/utils_test.cpp"
+  ],
+  "tests": {
+    "native_related": {
+      "passed": 412,
+      "failed": 0,
+      "filter": "CrossSection*:*Triangulat*:*Polygon*:Utils.CCWZeroTolerance:Boolean.*:BooleanComplex.*",
+      "log": "numeric_new/manifold-orientation-native-final.log"
+    },
+    "python_bindings": {
+      "passed": 146,
+      "skipped": 1,
+      "log": "numeric_new/manifold-orientation-python-final.log"
+    },
+    "baseline_public_regression": {
+      "failed": 1,
+      "expected_failure": true,
+      "test": "CrossSection.HullRetainsSmallNonzeroTurns",
+      "reason": "At side 1e-90 the old squared-area test erases all turns, yielding an empty hull.",
+      "log": "numeric_new/manifold-orientation-baseline-repro.log"
+    },
+    "format": "clang-format 20.1.8; git diff --check clean",
+    "benchmark": {
+      "workloads": 20,
+      "fresh_pairs": 5,
+      "warmups": 2,
+      "repeats": 11,
+      "affinity": [
+        8
+      ],
+      "complete_coordinate_or_triangle_hashes_identical": true,
+      "counts_and_hull_areas_identical": true,
+      "input_hashes_unchanged": true,
+      "wall_and_thread_cpu_times": true,
+      "final_library_identical_to_benchmarked_binary": true,
+      "final_library_sha256": "48cb995d40c511e60cbfbcd0813f1f169406370d016a76581157860ed9dcac20",
+      "summary_file": "numeric_new/manifold-orientation-summary-final.json",
+      "scripts": [
+        "numeric_new/benchmark_manifold_orientation.cpp",
+        "numeric_new/run_manifold_orientation.py"
+      ]
+    }
+  },
+  "benefit": {
+    "raw_8192_circle": {
+      "baseline_us": 258.702,
+      "candidate_us": 201.819,
+      "speedup": 1.281851560061243
+    },
+    "circle_grid_12800": {
+      "baseline_us": 517.731,
+      "candidate_us": 369.562,
+      "speedup": 1.4009313728143045
+    },
+    "numerical": "Preserves nonzero zero-tolerance orientation when squaring the determinant would underflow; retains exact collinearity when squared edge lengths overflow."
+  },
+  "limitations": [
+    "Intentional behavior correction at extreme finite scales: the zero-tolerance path is not bit-for-bit equivalent for every finite coordinate.",
+    "Does not make determinant arithmetic exact or solve determinant overflow/underflow itself; nonzero tolerance keeps the original formula.",
+    "65536 random-point Hull was about 1.3% slower; 512-point annulus Triangulate with nonzero tolerance about 2.4% slower.",
+    "CPU serial measurements only; parallel backend and Wasm performance not measured."
+  ],
+  "policy": "CONTRIBUTING.md requires ordinary PR review and community guidelines; no mandatory attribution or stricter author-open limit found.",
+  "dedup_file": "numeric_new/manifold-orientation-dedup.json",
+  "dedup_summary": "All 83 authored PRs and 133 fork branches/131 distinct heads audited; all CCW source variants were identical to base. Reviewed 39 CCW-related upstream PR patch sets (including all 308 files of #1727), plus #508/#730/#1755 discussions; no prior zero-tolerance sign shortcut found.",
+  "body_file": "numeric_new/manifold-orientation-pr-body.md"
+}

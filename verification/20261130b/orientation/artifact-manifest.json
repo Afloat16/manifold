@@ -1,0 +1,194 @@
+{
+  "archive": {
+    "path": "raw-results.tar.xz",
+    "bytes": 309892,
+    "sha256": "e34792e8d15a465050dbf80462a0f66c080bdcb5ac9d967304d09700fef1bda6"
+  },
+  "files": [
+    {
+      "path": "files/benchmark_manifold_orientation.cpp",
+      "bytes": 8214,
+      "sha256": "b2b8fee9bb275ba544182fa20ac651f8b39c008da8be94dd884677a0157c91e6"
+    },
+    {
+      "path": "files/run_manifold_orientation.py",
+      "bytes": 2505,
+      "sha256": "24528770103f3aab802495350aba8bea1682aceb6365f766e2bf38db37f8a024"
+    },
+    {
+      "path": "files/manifold-orientation-summary-final.json",
+      "bytes": 21164,
+      "sha256": "91d9ce30117696aac1a46c225e33ad74878d3d5fe81a96cd70a325b0bbf8cafd"
+    },
+    {
+      "path": "files/manifold-orientation-summary-before-scale.json",
+      "bytes": 16919,
+      "sha256": "c0e367f6f2ff53f2adb58ac20f7d81bf65dd80c70cdd4981e970e7b4d9850e90"
+    },
+    {
+      "path": "files/manifold-orientation-native-final.log",
+      "bytes": 42983,
+      "sha256": "893be0f0b2ddf743557c06e02d464f8daca2c7ceeb1d904023206bb7f9f3a791"
+    },
+    {
+      "path": "files/manifold-orientation-python-final.log",
+      "bytes": 271,
+      "sha256": "96d0b7402e23dc62fd6d143bdc23ff33028a28d99c565b0c2ab6870b7227fc3c"
+    },
+    {
+      "path": "files/manifold-orientation-baseline-repro.log",
+      "bytes": 3071,
+      "sha256": "4ddb6b3a2523642452f72f21037f8297dc3ce5c1bc9994e622fc62da8b702c6b"
+    },
+    {
+      "path": "files/manifold-orientation-final-build.log",
+      "bytes": 3329,
+      "sha256": "16d8fff2a14cec084ba4ddb7fcaa0d72250bca983a87f727f7c76bd70b9c40cb"
+    },
+    {
+      "path": "files/manifold-orientation-final-benchmark.log",
+      "bytes": 1707,
+      "sha256": "5e6291c8d09c2c01dc42d6cfcf10ba630412caea4fc9ef1b668eff76ac32eff2"
+    },
+    {
+      "path": "files/manifold-orientation-prototype-benchmark.log",
+      "bytes": 1015,
+      "sha256": "7425cd7d3720cc752ba39ed88133f436e4d25a93f0c4a146a4b84812486d437d"
+    },
+    {
+      "path": "files/manifold-orientation-pr-body.md",
+      "bytes": 3346,
+      "sha256": "a17f7a83a20b3d144e25e6d7408888b3e8a4efaa6938ea76ea6acda4de2cc859"
+    },
+    {
+      "path": "files/manifold-orientation-new.json",
+      "bytes": 9105,
+      "sha256": "025bfdce4e8ae5e44ca43728d9ce13e7df077f2db86055bf168923d4c7aecb3f"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-baseline-0.json",
+      "bytes": 10545,
+      "sha256": "cb073d741444c19b26b918e99f37d1e07e20a7ae27675106123fbaa29718e4d7"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-baseline-1.json",
+      "bytes": 10571,
+      "sha256": "48a5c1a734c306238d8bd8121d00cf784a565e2e4007d76810c1b434495f8e63"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-baseline-2.json",
+      "bytes": 10487,
+      "sha256": "9e970d95f7ca52e7417ac73240c81115fcef6170f4ec043677fc2485260caa64"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-baseline-3.json",
+      "bytes": 10371,
+      "sha256": "865ef4231adfaa1f43c9e07c7741c611a89ed89247d0d1268ebde980b42b8003"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-baseline-4.json",
+      "bytes": 10436,
+      "sha256": "fa81267968967e2ca314e65117b4b5d9ac54af831d3f777a605b1cf0a90dcc2d"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-candidate-0.json",
+      "bytes": 10638,
+      "sha256": "8201aef24c6be82df8081ea183eb339ac96050e6d405849975e1c5f4ae0067cf"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-candidate-1.json",
+      "bytes": 10500,
+      "sha256": "5eb72f5ee8f322a2955acd76782ae460645f904843d005cdf7e4af5c1256a66e"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-candidate-2.json",
+      "bytes": 10438,
+      "sha256": "bbd6d36ec43f8971180d9bb77d9ac93a57d5785797a4733096e4a633db535cfc"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-candidate-3.json",
+      "bytes": 10475,
+      "sha256": "4fece763b9199b08dc6ff525f5d966356f157de07109078a30df02076567698f"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-before-scale-candidate-4.json",
+      "bytes": 10490,
+      "sha256": "03b2b291568f8ef852b2e4984e04650c9fa74d9171725ca603e8be5042dd1382"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-baseline-0.json",
+      "bytes": 13053,
+      "sha256": "81efdbdbcfe7bbafc9f9025611a06f084e0e804fbddf3c35f8f36da8638600a7"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-baseline-1.json",
+      "bytes": 13090,
+      "sha256": "0b29ea2c5f1acd49d0d9d58412689d2dfd9a84cd04e9b2d33681cc320f0e1502"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-baseline-2.json",
+      "bytes": 13410,
+      "sha256": "784c324c578f8df180b8a00e0dc7ce2ea10e9670a6c49a56161d0817af8a0742"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-baseline-3.json",
+      "bytes": 13258,
+      "sha256": "e21b842598571b92faa0a5ae2d7980a01b93c6a29bce0d8ae63f77937ad94af9"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-baseline-4.json",
+      "bytes": 13020,
+      "sha256": "60aa30ce5a099d99ba32296a831721ccc0ef8f8fb9179b640d0a21b40b82de7a"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-candidate-0.json",
+      "bytes": 12991,
+      "sha256": "beea3118b22a82932076427643a31343de6e3faadac633802ee875e88d21ec56"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-candidate-1.json",
+      "bytes": 12931,
+      "sha256": "863066ba5ef3fc191fbe09a96988ad6e36571a5d0ad24da3ef77b98666023247"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-candidate-2.json",
+      "bytes": 13140,
+      "sha256": "a652c8a7ca8ce48cd3a3759df928d4d809c76d32125e3694be243463e8eb8af2"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-candidate-3.json",
+      "bytes": 13155,
+      "sha256": "c28e42f021bbfca2621c7f04e067653429f6b145ae49c9a8a1a9e6756eadf612"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-final-candidate-4.json",
+      "bytes": 12975,
+      "sha256": "f770aff9e3ff3eac94ac73e32b3052375408f90371b983a22e1cf8563de3a8d6"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-proto-baseline.json",
+      "bytes": 8093,
+      "sha256": "146c828a2b1208ac5ee73eca773dbb0ca85e1fe337ed7fcf5e4f8c691a565cb5"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-proto-candidate.json",
+      "bytes": 7776,
+      "sha256": "386cdba5412b3d1efa7ae11bbc3491820530c4e62122fee6ddcb4c1539b30d9e"
+    },
+    {
+      "archive_path": "raw/manifold-orientation-tri-proto-baseline.json",
+      "bytes": 6224,
+      "sha256": "9f58895e3a0bb222c527c7865be6273b1ddd1def0e8a84e8c6ba2ab44442b3b4"
+    },
+    {
+      "path": "files/manifold-orientation-dedup-summary.json",
+      "bytes": 94016,
+      "sha256": "27c00c55dd5c47635603fd28c674d215170cc11e9d2df7cf610395836b7ea2f6"
+    },
+    {
+      "archive_path": "audit/manifold-orientation-dedup.json",
+      "bytes": 1787954,
+      "sha256": "d8d3b2961fe3ffe6b215b8c28f052d6601bbe60bc43544218490265138a837e8"
+    }
+  ]
+}
