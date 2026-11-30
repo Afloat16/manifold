@@ -525,7 +525,7 @@ void BuildEdgeGeometry(const std::vector<EdgeM>& edges,
 
 void RecordEdgeVertHit(const std::vector<EdgeM>& edges,
                        const std::vector<vec2>& verts,
-                       const std::vector<EdgeGeom>& edgeG, double eps2, int v,
+                       const std::vector<EdgeGeom>& edgeG, double eps, int v,
                        int e, std::vector<EdgeVertHit>& hits) {
   if (v == edges[e].v0 || v == edges[e].v1) return;
   const auto& g = edgeG[e];
@@ -536,8 +536,16 @@ void RecordEdgeVertHit(const std::vector<EdgeM>& edges,
   if (dotAB <= 0 || dotAB >= g.abLen2) return;
   const double cross = la::cross(ap, g.ab);
   const double cross2 = cross * cross;
-  const double eps2_abLen2 = eps2 * g.abLen2;
-  if (cross2 > eps2_abLen2) return;
+  const double eps2_abLen2 = (eps * eps) * g.abLen2;
+  // The squared comparison has fourth-power units. At extreme scales its
+  // intermediates can underflow or overflow while the distance is finite.
+  // Keep the original arithmetic where representable, including its ties.
+  if (std::isfinite(cross2) && std::isfinite(eps2_abLen2) &&
+      eps2_abLen2 >= std::numeric_limits<double>::min()) {
+    if (cross2 > eps2_abLen2) return;
+  } else if (std::fabs(cross) / std::sqrt(g.abLen2) > eps) {
+    return;
+  }
   hits.push_back({e, dotAB / g.abLen2, v});
 }
 
@@ -799,14 +807,13 @@ std::vector<std::vector<int>> BuildIncidenceLists(
   const double margin = 64 * kU * scale;
   std::vector<EdgeGeom> edgeG;
   BuildEdgeGeometry(edges, verts, edgeG);
-  const double eps2 = eps * eps;
 
   auto queryVert = [&](int v, std::vector<EdgeVertHit>& hits) {
     if (incident.Bucket(v).empty()) return;
     const Box2 query(verts[v] - vec2(margin), verts[v] + vec2(margin));
     auto record = [&](int e) {
       const size_t before = hits.size();
-      RecordEdgeVertHit(edges, verts, edgeG, eps2, v, e, hits);
+      RecordEdgeVertHit(edges, verts, edgeG, eps, v, e, hits);
       if (hits.size() == before) return;
       for (const int i : incident.Bucket(v)) {
         if (i != e && edgeBoxes[i].DoesOverlap(edgeBoxes[e]) &&

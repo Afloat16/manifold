@@ -637,7 +637,7 @@ namespace {
 // or clearly off it; only the first three kinds belong on its list, in order
 // along the edge. With `farSquare`, a small square far away puts nearly every
 // edge in one grid cell, so the lists come from the tree fallback instead.
-void ExpectIncidenceAlongLongEdge(bool farSquare) {
+void ExpectIncidenceAlongLongEdge(bool farSquare, double scale = 1.0) {
   const double eps = 1e-6;
   std::vector<vec2> verts = {{0, 0}, {1000, 0}, {1000, -1}, {0, -1}};
   std::vector<EdgeM> edges = {{0, 1, 1}, {1, 2, 1}, {2, 3, 1}, {3, 0, 1}};
@@ -661,7 +661,8 @@ void ExpectIncidenceAlongLongEdge(bool farSquare) {
       verts.push_back(p);
     for (int k = 0; k < 4; ++k) edges.push_back({s + k, s + (k + 1) % 4, 1});
   }
-  const auto lists = BuildIncidenceLists(edges, verts, eps);
+  for (vec2& vertex : verts) vertex *= scale;
+  const auto lists = BuildIncidenceLists(edges, verts, eps * scale);
   EXPECT_EQ(lists[0], expected);
   for (size_t e = 1; e < lists.size(); ++e) EXPECT_TRUE(lists[e].empty());
 }
@@ -673,6 +674,35 @@ TEST(CrossSectionComplex, IncidenceListsAlongLongEdge) {
 
 TEST(CrossSectionComplex, IncidenceListsAlongLongEdgeUnevenLayout) {
   ExpectIncidenceAlongLongEdge(true);
+}
+
+TEST(CrossSectionComplex, IncidenceListsRetainToleranceAcrossScales) {
+  for (double scale : {1e-150, 1e-90, 1e-80, 1.0, 1e80, 1e90, 1e150}) {
+    SCOPED_TRACE(scale);
+    ExpectIncidenceAlongLongEdge(false, scale);
+    ExpectIncidenceAlongLongEdge(true, scale);
+  }
+}
+
+TEST(CrossSectionComplex, BooleanIncidencesAcrossScales) {
+  const CrossSection unit = CrossSection::Circle(1.0, {32});
+  const CrossSection shifted = unit.Translate({0.8, 0.3});
+  for (OpType op : {OpType::Add, OpType::Subtract, OpType::Intersect}) {
+    const CrossSection reference = unit.Boolean(shifted, op);
+    for (double scale : {1e-150, 1e-90, 1e-80, 1.0, 1e80, 1e90, 1e150}) {
+      SCOPED_TRACE(scale);
+      const CrossSection a = CrossSection::Circle(scale, {32});
+      const CrossSection b = a.Translate({0.8 * scale, 0.3 * scale});
+      const auto originalA = a.ToPolygons();
+      const auto originalB = b.ToPolygons();
+      const CrossSection result = a.Boolean(b, op);
+      EXPECT_EQ(result.NumVert(), reference.NumVert());
+      EXPECT_EQ(result.NumContour(), reference.NumContour());
+      EXPECT_NEAR(result.Area() / scale / scale, reference.Area(), 1e-12);
+      EXPECT_EQ(a.ToPolygons(), originalA);
+      EXPECT_EQ(b.ToPolygons(), originalB);
+    }
+  }
 }
 
 TEST(CrossSectionComplex, IncidenceClusterInRandomOrder) {
