@@ -1,0 +1,113 @@
+{
+  "sha": "d91ea1cbbc1acc515a0adcc7f19615778f2cdba9",
+  "node_id": "C_kwDOVX_B5NoAKGQ5MWVhMWNiYmMxYWNjNTE1YTBhZGNjN2YxOTYxNTc3OGYyY2RiYTk",
+  "commit": {
+    "author": {
+      "name": "Afloat",
+      "email": "ShuffleMonkey@163.com",
+      "date": "2026-11-30T04:56:28Z"
+    },
+    "committer": {
+      "name": "Afloat",
+      "email": "ShuffleMonkey@163.com",
+      "date": "2026-11-30T04:56:28Z"
+    },
+    "message": "fix: preserve linear refinement when joining faceted meshes",
+    "tree": {
+      "sha": "fdd59009ddff22c9f2bc92606d08efbda4fe699a",
+      "url": "https://api.github.com/repos/Afloat16/manifold/git/trees/fdd59009ddff22c9f2bc92606d08efbda4fe699a"
+    },
+    "url": "https://api.github.com/repos/Afloat16/manifold/git/commits/d91ea1cbbc1acc515a0adcc7f19615778f2cdba9",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/Afloat16/manifold/commits/d91ea1cbbc1acc515a0adcc7f19615778f2cdba9",
+  "html_url": "https://github.com/Afloat16/manifold/commit/d91ea1cbbc1acc515a0adcc7f19615778f2cdba9",
+  "comments_url": "https://api.github.com/repos/Afloat16/manifold/commits/d91ea1cbbc1acc515a0adcc7f19615778f2cdba9/comments",
+  "author": {
+    "login": "Afloat16",
+    "id": 132809511,
+    "node_id": "U_kgDOB-qDJw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Afloat16",
+    "html_url": "https://github.com/Afloat16",
+    "followers_url": "https://api.github.com/users/Afloat16/followers",
+    "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+    "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+    "repos_url": "https://api.github.com/users/Afloat16/repos",
+    "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "Afloat16",
+    "id": 132809511,
+    "node_id": "U_kgDOB-qDJw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Afloat16",
+    "html_url": "https://github.com/Afloat16",
+    "followers_url": "https://api.github.com/users/Afloat16/followers",
+    "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+    "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+    "repos_url": "https://api.github.com/users/Afloat16/repos",
+    "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "a945474eafae5e64c47d3a809d52be556985c607",
+      "url": "https://api.github.com/repos/Afloat16/manifold/commits/a945474eafae5e64c47d3a809d52be556985c607",
+      "html_url": "https://github.com/Afloat16/manifold/commit/a945474eafae5e64c47d3a809d52be556985c607"
+    }
+  ],
+  "stats": {
+    "total": 78,
+    "additions": 74,
+    "deletions": 4
+  },
+  "files": [
+    {
+      "sha": "e0074bc1c47be1466fb8c983b89c5dcc445a012f",
+      "filename": "src/csg_tree.cpp",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 4,
+      "changes": 14,
+      "blob_url": "https://github.com/Afloat16/manifold/blob/d91ea1cbbc1acc515a0adcc7f19615778f2cdba9/src%2Fcsg_tree.cpp",
+      "raw_url": "https://github.com/Afloat16/manifold/raw/d91ea1cbbc1acc515a0adcc7f19615778f2cdba9/src%2Fcsg_tree.cpp",
+      "contents_url": "https://api.github.com/repos/Afloat16/manifold/contents/src%2Fcsg_tree.cpp?ref=d91ea1cbbc1acc515a0adcc7f19615778f2cdba9",
+      "patch": "@@ -255,6 +255,7 @@ std::shared_ptr<CsgLeafNode> CsgLeafNode::Compose(\n   std::vector<int> triIndices;\n   std::vector<int> propVertIndices;\n   int numPropOut = 0;\n+  bool hasTangents = false;\n   for (auto& node : nodes) {\n     if (node->pImpl_->status_ != Manifold::Error::NoError) {\n       Manifold::Impl impl;\n@@ -280,6 +281,7 @@ std::shared_ptr<CsgLeafNode> CsgLeafNode::Compose(\n     numPropOut = std::max(numPropOut, numProp);\n     numPropVert +=\n         numProp == 0 ? 1 : node->pImpl_->properties_.size() / numProp;\n+    hasTangents |= !node->pImpl_->halfedgeTangent_.empty();\n   }\n \n   Manifold::Impl combined;\n@@ -291,7 +293,9 @@ std::shared_ptr<CsgLeafNode> CsgLeafNode::Compose(\n   combined.vertNormal_.resize_nofill(numVert);\n   combined.halfedge_.resize_nofill(2 * numEdge);\n   combined.faceNormal_.resize_nofill(numTri);\n-  combined.halfedgeTangent_.resize(2 * numEdge);\n+  // An absent tangent array selects linear refinement. Do not introduce\n+  // zero-weight Bezier control points when none of the inputs are smoothed.\n+  if (hasTangents) combined.halfedgeTangent_.resize(2 * numEdge);\n   combined.meshRelation_.triRef.resize_nofill(numTri);\n   if (numPropOut > 0) {\n     combined.numProp_ = numPropOut;\n@@ -314,9 +318,11 @@ std::shared_ptr<CsgLeafNode> CsgLeafNode::Compose(\n       [&nodes, &vertIndices, &edgeIndices, &triIndices, &propVertIndices,\n        numPropOut, &combined, policy, meshIDCounterSnapshot](int i) {\n         auto& node = nodes[i];\n-        copy(node->pImpl_->halfedgeTangent_.begin(),\n-             node->pImpl_->halfedgeTangent_.end(),\n-             combined.halfedgeTangent_.begin() + edgeIndices[i]);\n+        if (!node->pImpl_->halfedgeTangent_.empty()) {\n+          copy(node->pImpl_->halfedgeTangent_.begin(),\n+               node->pImpl_->halfedgeTangent_.end(),\n+               combined.halfedgeTangent_.begin() + edgeIndices[i]);\n+        }\n         const int nextVert = vertIndices[i];\n         const int nextEdge = edgeIndices[i];\n         const int nextProp = propVertIndices[i];"
+    },
+    {
+      "sha": "e33e60db689938ece7b4e3ccfe56ccf4142814c9",
+      "filename": "test/smooth_test.cpp",
+      "status": "modified",
+      "additions": 64,
+      "deletions": 0,
+      "changes": 64,
+      "blob_url": "https://github.com/Afloat16/manifold/blob/d91ea1cbbc1acc515a0adcc7f19615778f2cdba9/test%2Fsmooth_test.cpp",
+      "raw_url": "https://github.com/Afloat16/manifold/raw/d91ea1cbbc1acc515a0adcc7f19615778f2cdba9/test%2Fsmooth_test.cpp",
+      "contents_url": "https://api.github.com/repos/Afloat16/manifold/contents/test%2Fsmooth_test.cpp?ref=d91ea1cbbc1acc515a0adcc7f19615778f2cdba9",
+      "patch": "@@ -416,6 +416,70 @@ TEST(Smooth, ExportTangentsFollowTriangleRuns) {\n   }\n }\n \n+TEST(Smooth, DisjointPlainMeshesRefineLinearly) {\n+  for (const Manifold& shape :\n+       {Manifold::Cube(vec3(1, 2, 3)),\n+        Manifold::Cube(vec3(1, 2, 3)).Rotate(12, 23, 34).Mirror({1, 0, 0}),\n+        Manifold::Tetrahedron()}) {\n+    const Manifold source =\n+        shape.SetProperties(3, [](double* prop, vec3 pos, const double*) {\n+          for (int axis : {0, 1, 2}) prop[axis] = pos[axis];\n+        });\n+    const auto original = source.GetMeshGL64();\n+    ASSERT_TRUE(original.halfedgeTangent.empty());\n+    for (bool evaluated : {false, true}) {\n+      for (int count : {2, 4}) {\n+        SCOPED_TRACE(testing::Message()\n+                     << count << \" inputs, evaluated=\" << evaluated);\n+        std::vector<Manifold> parts;\n+        for (int i = 0; i < count; ++i) {\n+          parts.push_back(source.Translate({10.0 * i, 0, 0}));\n+          if (evaluated) parts.back().GetMeshGL64();\n+        }\n+        parts.push_back(Manifold());\n+        const Manifold joined = Manifold::BatchBoolean(parts, OpType::Add);\n+        ASSERT_EQ(joined.Status(), Manifold::Error::NoError);\n+        EXPECT_TRUE(joined.GetMeshGL64().halfedgeTangent.empty());\n+        EXPECT_TRUE(joined.GetMeshGL().halfedgeTangent.empty());\n+        for (const Manifold& refined :\n+             {joined.Refine(3), joined.RefineToLength(0.3),\n+              joined.RefineToTolerance(0.01)}) {\n+          ASSERT_EQ(refined.Status(), Manifold::Error::NoError);\n+          const auto mesh = refined.GetMeshGL64();\n+          ASSERT_EQ(mesh.numProp, 6);\n+          double maxError = 0;\n+          for (size_t i = 0; i < mesh.NumVert(); ++i) {\n+            // The per-part translation changes x only. Linear interpolation\n+            // must keep y/z position properties aligned with the geometry.\n+            const double* prop = &mesh.vertProperties[i * mesh.numProp];\n+            maxError = std::max({maxError, std::abs(prop[1] - prop[4]),\n+                                 std::abs(prop[2] - prop[5])});\n+          }\n+          EXPECT_LT(maxError, 1e-12);\n+          EXPECT_NEAR(refined.Volume(), joined.Volume(), 1e-9);\n+          EXPECT_NEAR(refined.SurfaceArea(), joined.SurfaceArea(), 1e-9);\n+        }\n+      }\n+    }\n+    EXPECT_EQ(source.GetMeshGL64().vertProperties, original.vertProperties);\n+    EXPECT_TRUE(source.GetMeshGL64().halfedgeTangent.empty());\n+  }\n+}\n+\n+TEST(Smooth, ComposeKeepsExplicitZeroTangents) {\n+  MeshGL64 mesh = Manifold::Cube().GetMeshGL64();\n+  mesh.halfedgeTangent.resize(4 * mesh.triVerts.size(), 0.0);\n+  const Manifold explicitTangents(mesh);\n+  const auto joined = Manifold::BatchBoolean(\n+      {Manifold::Cube().Translate({-3, 0, 0}), explicitTangents,\n+       explicitTangents.Translate({3, 0, 0})},\n+      OpType::Add);\n+  ASSERT_EQ(joined.Status(), Manifold::Error::NoError);\n+  const auto result = joined.GetMeshGL64();\n+  ASSERT_EQ(result.halfedgeTangent.size(), 4 * result.triVerts.size());\n+  for (double value : result.halfedgeTangent) EXPECT_EQ(value, 0.0);\n+}\n+\n TEST(Smooth, InvalidTangents) {\n   Manifold cube = Manifold::Cube().CalculateNormals(180).SmoothByNormals();\n   MeshGL withTangents = cube.GetMeshGL();"
+    }
+  ]
+}

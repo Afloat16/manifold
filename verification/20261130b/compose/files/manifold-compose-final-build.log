@@ -1,0 +1,47 @@
+[1/40] Building CXX object src/CMakeFiles/manifold.dir/boolean2_offset.cpp.o
+[2/40] Building CXX object src/CMakeFiles/manifold.dir/boolean2_predicates.cpp.o
+[3/40] Building CXX object src/CMakeFiles/manifold.dir/boolean2.cpp.o
+[4/40] Building CXX object src/CMakeFiles/manifold.dir/boolean2_sweep.cpp.o
+[5/40] Building CXX object src/CMakeFiles/manifold.dir/boolean_result.cpp.o
+[6/40] Building CXX object src/CMakeFiles/manifold.dir/boolean3.cpp.o
+[7/40] Building CXX object src/CMakeFiles/manifold.dir/cross_section.cpp.o
+[8/40] Building CXX object src/CMakeFiles/manifold.dir/constructors.cpp.o
+[9/40] Building CXX object src/CMakeFiles/manifold.dir/edge_op.cpp.o
+[10/40] Building CXX object src/CMakeFiles/manifold.dir/csg_tree.cpp.o
+[11/40] Building CXX object src/CMakeFiles/manifold.dir/execution_impl.cpp.o
+[12/40] Building CXX object src/CMakeFiles/manifold.dir/face_op.cpp.o
+[13/40] Building CXX object src/CMakeFiles/manifold.dir/manifold.cpp.o
+[14/40] Building CXX object src/CMakeFiles/manifold.dir/minkowski.cpp.o
+[15/40] Building CXX object src/CMakeFiles/manifold.dir/impl.cpp.o
+[16/40] Building CXX object src/CMakeFiles/manifold.dir/polygon.cpp.o
+[17/40] Building CXX object src/CMakeFiles/manifold.dir/properties.cpp.o
+[18/40] Building CXX object src/CMakeFiles/manifold.dir/quickhull.cpp.o
+[19/40] Building CXX object src/CMakeFiles/manifold.dir/sdf.cpp.o
+[20/40] Building CXX object src/CMakeFiles/manifold.dir/smoothing.cpp.o
+[21/40] Building CXX object src/CMakeFiles/manifold.dir/subdivision.cpp.o
+[22/40] Building CXX object src/CMakeFiles/manifold.dir/sort.cpp.o
+[23/40] Linking CXX shared library src/libmanifold.so.3.5.1
+[24/40] Creating library symlink src/libmanifold.so.3 src/libmanifold.so
+[25/40] Linking CXX shared library bindings/c/libmanifoldc.so.3.5.1
+[26/40] Linking CXX shared module bindings/python/manifold3d.cpython-312-x86_64-linux-gnu.so
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+make: jobserver mkfifo: /tmp/GMfifo121: No such file or directory
+[27/40] Linking CXX shared library samples/libsamples.so.3.5.1
+[28/40] Creating library symlink bindings/c/libmanifoldc.so.3 bindings/c/libmanifoldc.so
+[29/40] Generating manifold3d.pyi
+[30/40] Creating library symlink samples/libsamples.so.3 samples/libsamples.so
+[31/40] Building CXX object test/CMakeFiles/manifold_test.dir/utils_test.cpp.o
+[32/40] Building CXX object test/CMakeFiles/manifold_test.dir/polygon_test.cpp.o
+[33/40] Building CXX object test/CMakeFiles/manifold_test.dir/properties_test.cpp.o
+[34/40] Building CXX object test/CMakeFiles/manifold_test.dir/smooth_test.cpp.o
+[35/40] Building CXX object test/CMakeFiles/manifold_test.dir/boolean_test.cpp.o
+[36/40] Running utility command for manifold3d_stub
+[37/40] Linking CXX executable extras/perfTest
+[38/40] Linking CXX executable extras/largeSceneTest
+[39/40] Building CXX object test/CMakeFiles/manifold_test.dir/cross_section_test.cpp.o
+[40/40] Linking CXX executable test/manifold_test
+[1/2] Building CXX object test/CMakeFiles/manifold_test.dir/smooth_test.cpp.o
+[2/2] Linking CXX executable test/manifold_test

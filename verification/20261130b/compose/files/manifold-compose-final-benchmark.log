@@ -1,0 +1,23 @@
+baseline 0 done
+candidate 0 done
+candidate 1 done
+baseline 1 done
+baseline 2 done
+candidate 2 done
+candidate 3 done
+baseline 3 done
+baseline 4 done
+candidate 4 done
+plain_two_spheres_32 172.72 180.313 0.9578898914665055
+plain_eight_spheres_64 4441.911 4122.667 1.0774362809317366
+plain_eight_spheres_128 21138.17 17603.044 1.2008246982737756
+plain_32_spheres_64 22092.517 17474.331 1.2642839946204523
+smooth_eight_spheres_64 4870.201 4792.307 1.0162539670350836
+mixed_eight_spheres_64 4553.918 4877.711 0.9336178383672177
+plain_four_cubes 9.943 8.88 1.119707207207207
+plain_128_cubes 343.924 288.586 1.1917556638229156
+overlapping_four_cubes 776.648 830.373 0.9353001602894121
+single_sphere_64 24.65 24.451 1.0081387264324566
+empty 0.21 0.222 0.9459459459459459
+MEMORY plain_eight_spheres_128 43956 32432
+MEMORY smooth_eight_spheres_64 15348 15344

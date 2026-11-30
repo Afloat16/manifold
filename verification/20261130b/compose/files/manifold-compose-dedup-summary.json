@@ -1,0 +1,2564 @@
+{
+  "repository": "elalish/manifold",
+  "checked_at": "2026-11-30T04:56:12.383Z",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "conclusion": "No previously submitted or fork-only implementation of conditional Compose tangent allocation was found in the audited history. Every inspected distinct fork head unconditionally allocates the full tangent array.",
+  "fork_branch_count": 134,
+  "distinct_heads": 132,
+  "source_variants": [
+    "CsgLeafNode::Compose(\n    const std::vector<std::shared_ptr<CsgLeafNode>>& nodes) {\n  ZoneScoped;\n  double epsilon = -1;\n  Box bbox;\n  int numVert = 0;\n  int numEdge = 0;\n  int numTri = 0;\n  int numPropVert = 0;\n  std::vector<int> vertIndices;\n  std::vector<int> edgeIndices;\n  std::vector<int> triIndices;\n  std::vector<int> propVertIndices;\n  int numPropOut = 0;\n  for (auto& node : nodes) {\n    if (node->pImpl_->status_ != Manifold::Error::NoError) {\n      Manifold::Impl impl;\n      impl.status_ = node->pImpl_->status_;\n      return ImplToLeaf(std::move(impl));\n    }\n    // Compose applies pending transforms directly, bypassing Impl::Transform.\n    if (!all(la::isfinite(node->transform_))) {\n      return ErrorLeaf(Manifold::Error::NonFiniteVertex);\n    }\n    bbox = bbox.Union(node->GetBoundingBox());\n\n    vertIndices.push_back(numVert);\n    edgeIndices.push_back(numEdge * 2);\n    triIndices.push_back(numTri);\n    propVertIndices.push_back(numPropVert);\n    numVert += node->pImpl_->NumVert();\n    numEdge += node->pImpl_->NumEdge();\n    numTri += node->pImpl_->NumTri();\n    const int numProp = node->pImpl_->NumProp();\n    numPropOut = std::max(numPropOut, numProp);\n    numPropVert +=\n        numProp == 0 ? 1 : node->pImpl_->properties_.size() / numProp;\n  }\n\n  Manifold::Impl combined;\n  combined.bBox_ = bbox;\n  combined.epsilon_ = Quality::GetRelativePrecision() * combined.bBox_.Scale();\n  combined.vertPos_.resize_nofill(numVert);\n  combined.vertNormal_.resize_nofill(numVert);\n  combined.halfedge_.resize_nofill(2 * numEdge);\n  combined.faceNormal_.resize_nofill(numTri);\n  combined.halfedgeTangent_.resize(2 * numEdge);\n  combined.meshRelation_.triRef.resize_nofill(numTri);\n  if (numPropOut > 0) {\n    combined.numProp_ = numPropOut;\n    combined.properties_.resize(numPropOut * numPropVert, 0);\n  }\n  auto policy = autoPolicy(numTri);\n\n  // if we are already parallelizing for each node, do not perform multithreaded\n  // copying as it will slightly hurt performance\n  if (nodes.size() > 1 && policy == ExecutionPolicy::Par)\n    policy = ExecutionPolicy::Seq;\n\n  // Snapshot once and reuse for both shifts; two reads can disagree under\n  // cross-thread CSG and leave triRef.meshID values not in meshIDtransform.\n  const uint32_t meshIDCounterSnapshot = Manifold::Impl::meshIDCounter_;\n\n  for_each_n(\n      nodes.size() > 1 ? ExecutionPolicy::Par : ExecutionPolicy::Seq,\n      countAt(0), nodes.size(),\n      [&nodes, &vertIndices, &edgeIndices, &triIndices, &propVertIndices,\n       numPropOut, &combined, policy, meshIDCounterSnapshot](int i) {\n        auto& node = nodes[i];\n        copy(node->pImpl_->halfedgeTangent_.begin(),\n             node->pImpl_->halfedgeTangent_.end(),\n             combined.halfedgeTangent_.begin() + edgeIndices[i]);\n        const int nextVert = vertIndices[i];\n        const int nextEdge = edgeIndices[i];\n        const int nextProp = propVertIndices[i];\n        const bool hasProp = node->pImpl_->NumProp() > 0;\n        for_each_n(\n            policy, countAt(0), node->pImpl_->halfedge_.size(), [&](int edge) {\n              const int newEdge = edgeIndices[i] + edge;\n              combined.halfedge_.SetStart(\n                  newEdge, node->pImpl_->halfedge_.Start(edge) + nextVert);\n              combined.halfedge_.SetPair(\n                  newEdge, node->pImpl_->halfedge_.Pair(edge) + nextEdge);\n              const int propVert =\n                  hasProp ? node->pImpl_->halfedge_.Prop(edge) + nextProp\n                          : nextProp;\n              combined.halfedge_.SetProp(newEdge, propVert);\n            });\n\n        if (node->pImpl_->NumProp() > 0) {\n          const int numProp = node->pImpl_->NumProp();\n          auto& oldProp = node->pImpl_->properties_;\n          auto& newProp = combined.properties_;\n          for (int p = 0; p < numProp; ++p) {\n            auto oldRange =\n                StridedRange(oldProp.cbegin() + p, oldProp.cend(), numProp);\n            auto newRange = StridedRange(\n                newProp.begin() + numPropOut * propVertIndices[i] + p,\n                newProp.end(), numPropOut);\n            copy(oldRange.begin(), oldRange.end(), newRange.begin());\n          }\n          // Properties copy above doesn't go through the on-the-fly transform\n          // applied to vertPos_/faceNormal_ below; eager-transform slot 0..2\n          // per-meshID so world-frame normals stay in sync. Covers mixed\n          // input nodes (some meshIDs with hasNormals, some without).\n          if (numProp >= 3 && node->transform_ != mat3x4(la::identity)) {\n            const mat3 normalTransform =\n                la::inverse(la::transpose(mat3(node->transform_)));\n            Manifold::Impl::EagerTransformPropNormals(\n                node->pImpl_->halfedge_, node->pImpl_->meshRelation_,\n                normalTransform, newProp, oldProp.size() / numProp, numPropOut,\n                propVertIndices[i]);\n          }\n        }\n\n        if (node->transform_ == mat3x4(la::identity)) {\n          copy(node->pImpl_->vertPos_.begin(), node->pImpl_->vertPos_.end(),\n               combined.vertPos_.begin() + vertIndices[i]);\n          copy(node->pImpl_->vertNormal_.begin(),\n               node->pImpl_->vertNormal_.end(),\n               combined.vertNormal_.begin() + vertIndices[i]);\n          copy(node->pImpl_->faceNormal_.begin(),\n               node->pImpl_->faceNormal_.end(),\n               combined.faceNormal_.begin() + triIndices[i]);\n        } else {\n          // no need to apply the transform to the node, just copy the vertices\n          // and face normals and apply transform on the fly\n          const mat3x4 transform = node->transform_;\n          auto vertPosBegin = TransformIterator(\n              node->pImpl_->vertPos_.begin(), [&transform](vec3 position) {\n                return transform * vec4(position, 1.0);\n              });\n          mat3 normalTransform =\n              la::inverse(la::transpose(mat3(node->transform_)));\n          auto vertNormalBegin =\n              TransformIterator(node->pImpl_->vertNormal_.begin(),\n                                TransformNormals({normalTransform}));\n          auto faceNormalBegin =\n              TransformIterator(node->pImpl_->faceNormal_.begin(),\n                                TransformNormals({normalTransform}));\n          copy_n(vertPosBegin, node->pImpl_->vertPos_.size(),\n                 combined.vertPos_.begin() + vertIndices[i]);\n          copy_n(vertNormalBegin, node->pImpl_->vertNormal_.size(),\n                 combined.vertNormal_.begin() + vertIndices[i]);\n          copy_n(faceNormalBegin, node->pImpl_->faceNormal_.size(),\n                 combined.faceNormal_.begin() + triIndices[i]);\n\n          const bool invert = la::determinant(mat3(node->transform_)) < 0;\n          for_each_n(policy, countAt(0), node->pImpl_->halfedgeTangent_.size(),\n                     TransformTangents{combined.halfedgeTangent_,\n                                       edgeIndices[i], mat3(node->transform_),\n                                       invert, node->pImpl_->halfedgeTangent_,\n                                       node->pImpl_->halfedge_});\n          if (invert)\n            for_each_n(policy, countAt(triIndices[i]), node->pImpl_->NumTri(),\n                       FlipTris{combined.halfedge_});\n        }\n        // Since the nodes may be copies containing the same meshIDs, it is\n        // important to add an offset so that each node instance gets\n        // unique meshIDs.\n        const int offset = i * meshIDCounterSnapshot;\n        transform(node->pImpl_->meshRelation_.triRef.begin(),\n                  node->pImpl_->meshRelation_.triRef.end(),\n                  combined.meshRelation_.triRef.begin() + triIndices[i],\n                  [offset](TriRef ref) {\n                    ref.meshID += offset;\n                    return ref;\n                  });\n      });\n\n  for (size_t i = 0; i < nodes.size(); i++) {\n    auto& node = nodes[i];\n    const int offset = i * meshIDCounterSnapshot;\n\n    for (const auto& pair : node->pImpl_->meshRelation_.meshIDtransform) {\n      Manifold::Impl::Relation rel = pair.second;\n      // Apply the node's transform to the mesh relation if not identity.\n      // This is necessary because we may not have called GetImpl() which would\n      // have applied the transform to the mesh relations.\n      if (node->transform_ != mat3x4(la::identity)) {\n        rel.transform = node->transform_ * Mat4(rel.transform);\n      }\n      combined.meshRelation_.meshIDtransform[pair.first + offset] = rel;\n    }\n  }\n\n  combined.SortGeometry();\n  combined.IncrementMeshIDs();\n  return ImplToLeaf(std::move(combined));\n}\n",
+    "CsgLeafNode::Compose(\n    const std::vector<std::shared_ptr<CsgLeafNode>>& nodes) {\n  ZoneScoped;\n  // The result keeps the finest precision among the non-empty nodes, or among\n  // all nodes when every node is empty.\n  double relPrecision = std::numeric_limits<double>::infinity();\n  double emptyPrecision = relPrecision;\n  Box bbox;\n  int numVert = 0;\n  int numEdge = 0;\n  int numTri = 0;\n  int numPropVert = 0;\n  std::vector<int> vertIndices;\n  std::vector<int> edgeIndices;\n  std::vector<int> triIndices;\n  std::vector<int> propVertIndices;\n  int numPropOut = 0;\n  for (auto& node : nodes) {\n    if (node->pImpl_->status_ != Manifold::Error::NoError) {\n      Manifold::Impl impl;\n      impl.status_ = node->pImpl_->status_;\n      return ImplToLeaf(std::move(impl));\n    }\n    // Compose applies pending transforms directly, bypassing Impl::Transform.\n    if (!all(la::isfinite(node->transform_))) {\n      return ErrorLeaf(Manifold::Error::NonFiniteVertex);\n    }\n    bbox = bbox.Union(node->GetBoundingBox());\n    double& precision = node->pImpl_->IsEmpty() ? emptyPrecision : relPrecision;\n    precision = std::min(precision, node->relPrecision_);\n\n    vertIndices.push_back(numVert);\n    edgeIndices.push_back(numEdge * 2);\n    triIndices.push_back(numTri);\n    propVertIndices.push_back(numPropVert);\n    numVert += node->pImpl_->NumVert();\n    numEdge += node->pImpl_->NumEdge();\n    numTri += node->pImpl_->NumTri();\n    const int numProp = node->pImpl_->NumProp();\n    numPropOut = std::max(numPropOut, numProp);\n    numPropVert +=\n        numProp == 0 ? 1 : node->pImpl_->properties_.size() / numProp;\n  }\n\n  Manifold::Impl combined;\n  combined.bBox_ = bbox;\n  if (!std::isfinite(relPrecision)) relPrecision = emptyPrecision;\n  if (std::isfinite(relPrecision)) combined.relPrecision_ = relPrecision;\n  combined.epsilon_ = combined.relPrecision_ * combined.bBox_.Scale();\n  combined.vertPos_.resize_nofill(numVert);\n  combined.vertNormal_.resize_nofill(numVert);\n  combined.halfedge_.resize_nofill(2 * numEdge);\n  combined.faceNormal_.resize_nofill(numTri);\n  combined.halfedgeTangent_.resize(2 * numEdge);\n  combined.meshRelation_.triRef.resize_nofill(numTri);\n  if (numPropOut > 0) {\n    combined.numProp_ = numPropOut;\n    combined.properties_.resize(numPropOut * numPropVert, 0);\n  }\n  auto policy = autoPolicy(numTri);\n\n  // if we are already parallelizing for each node, do not perform multithreaded\n  // copying as it will slightly hurt performance\n  if (nodes.size() > 1 && policy == ExecutionPolicy::Par)\n    policy = ExecutionPolicy::Seq;\n\n  // Snapshot once and reuse for both shifts; two reads can disagree under\n  // cross-thread CSG and leave triRef.meshID values not in meshIDtransform.\n  const uint32_t meshIDCounterSnapshot = Manifold::Impl::meshIDCounter_;\n\n  for_each_n(\n      nodes.size() > 1 ? ExecutionPolicy::Par : ExecutionPolicy::Seq,\n      countAt(0), nodes.size(),\n      [&nodes, &vertIndices, &edgeIndices, &triIndices, &propVertIndices,\n       numPropOut, &combined, policy, meshIDCounterSnapshot](int i) {\n        auto& node = nodes[i];\n        copy(node->pImpl_->halfedgeTangent_.begin(),\n             node->pImpl_->halfedgeTangent_.end(),\n             combined.halfedgeTangent_.begin() + edgeIndices[i]);\n        const int nextVert = vertIndices[i];\n        const int nextEdge = edgeIndices[i];\n        const int nextProp = propVertIndices[i];\n        const bool hasProp = node->pImpl_->NumProp() > 0;\n        for_each_n(\n            policy, countAt(0), node->pImpl_->halfedge_.size(), [&](int edge) {\n              const int newEdge = edgeIndices[i] + edge;\n              combined.halfedge_.SetStart(\n                  newEdge, node->pImpl_->halfedge_.Start(edge) + nextVert);\n              combined.halfedge_.SetPair(\n                  newEdge, node->pImpl_->halfedge_.Pair(edge) + nextEdge);\n              const int propVert =\n                  hasProp ? node->pImpl_->halfedge_.Prop(edge) + nextProp\n                          : nextProp;\n              combined.halfedge_.SetProp(newEdge, propVert);\n            });\n\n        if (node->pImpl_->NumProp() > 0) {\n          const int numProp = node->pImpl_->NumProp();\n          auto& oldProp = node->pImpl_->properties_;\n          auto& newProp = combined.properties_;\n          for (int p = 0; p < numProp; ++p) {\n            auto oldRange =\n                StridedRange(oldProp.cbegin() + p, oldProp.cend(), numProp);\n            auto newRange = StridedRange(\n                newProp.begin() + numPropOut * propVertIndices[i] + p,\n                newProp.end(), numPropOut);\n            copy(oldRange.begin(), oldRange.end(), newRange.begin());\n          }\n          // Properties copy above doesn't go through the on-the-fly transform\n          // applied to vertPos_/faceNormal_ below; eager-transform slot 0..2\n          // per-meshID so world-frame normals stay in sync. Covers mixed\n          // input nodes (some meshIDs with hasNormals, some without).\n          if (numProp >= 3 && node->transform_ != mat3x4(la::identity)) {\n            const mat3 normalTransform =\n                la::inverse(la::transpose(mat3(node->transform_)));\n            Manifold::Impl::EagerTransformPropNormals(\n                node->pImpl_->halfedge_, node->pImpl_->meshRelation_,\n                normalTransform, newProp, oldProp.size() / numProp, numPropOut,\n                propVertIndices[i]);\n          }\n        }\n\n        if (node->transform_ == mat3x4(la::identity)) {\n          copy(node->pImpl_->vertPos_.begin(), node->pImpl_->vertPos_.end(),\n               combined.vertPos_.begin() + vertIndices[i]);\n          copy(node->pImpl_->vertNormal_.begin(),\n               node->pImpl_->vertNormal_.end(),\n               combined.vertNormal_.begin() + vertIndices[i]);\n          copy(node->pImpl_->faceNormal_.begin(),\n               node->pImpl_->faceNormal_.end(),\n               combined.faceNormal_.begin() + triIndices[i]);\n        } else {\n          // no need to apply the transform to the node, just copy the vertices\n          // and face normals and apply transform on the fly\n          const mat3x4 transform = node->transform_;\n          auto vertPosBegin = TransformIterator(\n              node->pImpl_->vertPos_.begin(), [&transform](vec3 position) {\n                return transform * vec4(position, 1.0);\n              });\n          mat3 normalTransform =\n              la::inverse(la::transpose(mat3(node->transform_)));\n          auto vertNormalBegin =\n              TransformIterator(node->pImpl_->vertNormal_.begin(),\n                                TransformNormals({normalTransform}));\n          auto faceNormalBegin =\n              TransformIterator(node->pImpl_->faceNormal_.begin(),\n                                TransformNormals({normalTransform}));\n          copy_n(vertPosBegin, node->pImpl_->vertPos_.size(),\n                 combined.vertPos_.begin() + vertIndices[i]);\n          copy_n(vertNormalBegin, node->pImpl_->vertNormal_.size(),\n                 combined.vertNormal_.begin() + vertIndices[i]);\n          copy_n(faceNormalBegin, node->pImpl_->faceNormal_.size(),\n                 combined.faceNormal_.begin() + triIndices[i]);\n\n          const bool invert = la::determinant(mat3(node->transform_)) < 0;\n          for_each_n(policy, countAt(0), node->pImpl_->halfedgeTangent_.size(),\n                     TransformTangents{combined.halfedgeTangent_,\n                                       edgeIndices[i], mat3(node->transform_),\n                                       invert, node->pImpl_->halfedgeTangent_,\n                                       node->pImpl_->halfedge_});\n          if (invert)\n            for_each_n(policy, countAt(triIndices[i]), node->pImpl_->NumTri(),\n                       FlipTris{combined.halfedge_});\n        }\n        // Since the nodes may be copies containing the same meshIDs, it is\n        // important to add an offset so that each node instance gets\n        // unique meshIDs.\n        const int offset = i * meshIDCounterSnapshot;\n        transform(node->pImpl_->meshRelation_.triRef.begin(),\n                  node->pImpl_->meshRelation_.triRef.end(),\n                  combined.meshRelation_.triRef.begin() + triIndices[i],\n                  [offset](TriRef ref) {\n                    ref.meshID += offset;\n                    return ref;\n                  });\n      });\n\n  for (size_t i = 0; i < nodes.size(); i++) {\n    auto& node = nodes[i];\n    const int offset = i * meshIDCounterSnapshot;\n\n    for (const auto& pair : node->pImpl_->meshRelation_.meshIDtransform) {\n      Manifold::Impl::Relation rel = pair.second;\n      // Apply the node's transform to the mesh relation if not identity.\n      // This is necessary because we may not have called GetImpl() which would\n      // have applied the transform to the mesh relations.\n      if (node->transform_ != mat3x4(la::identity)) {\n        rel.transform = node->transform_ * Mat4(rel.transform);\n      }\n      combined.meshRelation_.meshIDtransform[pair.first + offset] = rel;\n    }\n  }\n\n  combined.SortGeometry();\n  combined.IncrementMeshIDs();\n  return ImplToLeaf(std::move(combined));\n}\n",
+    "CsgLeafNode::Compose(\n    const std::vector<std::shared_ptr<CsgLeafNode>>& nodes) {\n  ZoneScoped;\n  double epsilon = -1;\n  Box bbox;\n  int numVert = 0;\n  int numEdge = 0;\n  int numTri = 0;\n  int numPropVert = 0;\n  std::vector<int> vertIndices;\n  std::vector<int> edgeIndices;\n  std::vector<int> triIndices;\n  std::vector<int> propVertIndices;\n  int numPropOut = 0;\n  for (auto& node : nodes) {\n    if (node->pImpl_->status_ != Manifold::Error::NoError) {\n      Manifold::Impl impl;\n      impl.status_ = node->pImpl_->status_;\n      return ImplToLeaf(std::move(impl));\n    }\n    bbox = bbox.Union(node->GetBoundingBox());\n\n    vertIndices.push_back(numVert);\n    edgeIndices.push_back(numEdge * 2);\n    triIndices.push_back(numTri);\n    propVertIndices.push_back(numPropVert);\n    numVert += node->pImpl_->NumVert();\n    numEdge += node->pImpl_->NumEdge();\n    numTri += node->pImpl_->NumTri();\n    const int numProp = node->pImpl_->NumProp();\n    numPropOut = std::max(numPropOut, numProp);\n    numPropVert +=\n        numProp == 0 ? 1 : node->pImpl_->properties_.size() / numProp;\n  }\n\n  Manifold::Impl combined;\n  combined.bBox_ = bbox;\n  combined.epsilon_ = Quality::GetRelativePrecision() * combined.bBox_.Scale();\n  combined.vertPos_.resize_nofill(numVert);\n  combined.vertNormal_.resize_nofill(numVert);\n  combined.halfedge_.resize_nofill(2 * numEdge);\n  combined.faceNormal_.resize_nofill(numTri);\n  combined.halfedgeTangent_.resize(2 * numEdge);\n  combined.meshRelation_.triRef.resize_nofill(numTri);\n  if (numPropOut > 0) {\n    combined.numProp_ = numPropOut;\n    combined.properties_.resize(numPropOut * numPropVert, 0);\n  }\n  auto policy = autoPolicy(numTri);\n\n  // if we are already parallelizing for each node, do not perform multithreaded\n  // copying as it will slightly hurt performance\n  if (nodes.size() > 1 && policy == ExecutionPolicy::Par)\n    policy = ExecutionPolicy::Seq;\n\n  // Snapshot once and reuse for both shifts; two reads can disagree under\n  // cross-thread CSG and leave triRef.meshID values not in meshIDtransform.\n  const uint32_t meshIDCounterSnapshot = Manifold::Impl::meshIDCounter_;\n\n  for_each_n(\n      nodes.size() > 1 ? ExecutionPolicy::Par : ExecutionPolicy::Seq,\n      countAt(0), nodes.size(),\n      [&nodes, &vertIndices, &edgeIndices, &triIndices, &propVertIndices,\n       numPropOut, &combined, policy, meshIDCounterSnapshot](int i) {\n        auto& node = nodes[i];\n        copy(node->pImpl_->halfedgeTangent_.begin(),\n             node->pImpl_->halfedgeTangent_.end(),\n             combined.halfedgeTangent_.begin() + edgeIndices[i]);\n        const int nextVert = vertIndices[i];\n        const int nextEdge = edgeIndices[i];\n        const int nextProp = propVertIndices[i];\n        const bool hasProp = node->pImpl_->NumProp() > 0;\n        for_each_n(\n            policy, countAt(0), node->pImpl_->halfedge_.size(), [&](int edge) {\n              const int newEdge = edgeIndices[i] + edge;\n              combined.halfedge_.SetStart(\n                  newEdge, node->pImpl_->halfedge_.Start(edge) + nextVert);\n              combined.halfedge_.SetPair(\n                  newEdge, node->pImpl_->halfedge_.Pair(edge) + nextEdge);\n              const int propVert =\n                  hasProp ? node->pImpl_->halfedge_.Prop(edge) + nextProp\n                          : nextProp;\n              combined.halfedge_.SetProp(newEdge, propVert);\n            });\n\n        if (node->pImpl_->NumProp() > 0) {\n          const int numProp = node->pImpl_->NumProp();\n          auto& oldProp = node->pImpl_->properties_;\n          auto& newProp = combined.properties_;\n          for (int p = 0; p < numProp; ++p) {\n            auto oldRange =\n                StridedRange(oldProp.cbegin() + p, oldProp.cend(), numProp);\n            auto newRange = StridedRange(\n                newProp.begin() + numPropOut * propVertIndices[i] + p,\n                newProp.end(), numPropOut);\n            copy(oldRange.begin(), oldRange.end(), newRange.begin());\n          }\n          // Properties copy above doesn't go through the on-the-fly transform\n          // applied to vertPos_/faceNormal_ below; eager-transform slot 0..2\n          // per-meshID so world-frame normals stay in sync. Covers mixed\n          // input nodes (some meshIDs with hasNormals, some without).\n          if (numProp >= 3 && node->transform_ != mat3x4(la::identity)) {\n            const mat3 normalTransform =\n                la::inverse(la::transpose(mat3(node->transform_)));\n            Manifold::Impl::EagerTransformPropNormals(\n                node->pImpl_->halfedge_, node->pImpl_->meshRelation_,\n                normalTransform, newProp, oldProp.size() / numProp, numPropOut,\n                propVertIndices[i]);\n          }\n        }\n\n        if (node->transform_ == mat3x4(la::identity)) {\n          copy(node->pImpl_->vertPos_.begin(), node->pImpl_->vertPos_.end(),\n               combined.vertPos_.begin() + vertIndices[i]);\n          copy(node->pImpl_->vertNormal_.begin(),\n               node->pImpl_->vertNormal_.end(),\n               combined.vertNormal_.begin() + vertIndices[i]);\n          copy(node->pImpl_->faceNormal_.begin(),\n               node->pImpl_->faceNormal_.end(),\n               combined.faceNormal_.begin() + triIndices[i]);\n        } else {\n          // no need to apply the transform to the node, just copy the vertices\n          // and face normals and apply transform on the fly\n          const mat3x4 transform = node->transform_;\n          auto vertPosBegin = TransformIterator(\n              node->pImpl_->vertPos_.begin(), [&transform](vec3 position) {\n                return transform * vec4(position, 1.0);\n              });\n          mat3 normalTransform =\n              la::inverse(la::transpose(mat3(node->transform_)));\n          auto vertNormalBegin =\n              TransformIterator(node->pImpl_->vertNormal_.begin(),\n                                TransformNormals({normalTransform}));\n          auto faceNormalBegin =\n              TransformIterator(node->pImpl_->faceNormal_.begin(),\n                                TransformNormals({normalTransform}));\n          copy_n(vertPosBegin, node->pImpl_->vertPos_.size(),\n                 combined.vertPos_.begin() + vertIndices[i]);\n          copy_n(vertNormalBegin, node->pImpl_->vertNormal_.size(),\n                 combined.vertNormal_.begin() + vertIndices[i]);\n          copy_n(faceNormalBegin, node->pImpl_->faceNormal_.size(),\n                 combined.faceNormal_.begin() + triIndices[i]);\n\n          const bool invert = la::determinant(mat3(node->transform_)) < 0;\n          for_each_n(policy, countAt(0), node->pImpl_->halfedgeTangent_.size(),\n                     TransformTangents{combined.halfedgeTangent_,\n                                       edgeIndices[i], mat3(node->transform_),\n                                       invert, node->pImpl_->halfedgeTangent_,\n                                       node->pImpl_->halfedge_});\n          if (invert)\n            for_each_n(policy, countAt(triIndices[i]), node->pImpl_->NumTri(),\n                       FlipTris{combined.halfedge_});\n        }\n        // Since the nodes may be copies containing the same meshIDs, it is\n        // important to add an offset so that each node instance gets\n        // unique meshIDs.\n        const int offset = i * meshIDCounterSnapshot;\n        transform(node->pImpl_->meshRelation_.triRef.begin(),\n                  node->pImpl_->meshRelation_.triRef.end(),\n                  combined.meshRelation_.triRef.begin() + triIndices[i],\n                  [offset](TriRef ref) {\n                    ref.meshID += offset;\n                    return ref;\n                  });\n      });\n\n  for (size_t i = 0; i < nodes.size(); i++) {\n    auto& node = nodes[i];\n    const int offset = i * meshIDCounterSnapshot;\n\n    for (const auto& pair : node->pImpl_->meshRelation_.meshIDtransform) {\n      Manifold::Impl::Relation rel = pair.second;\n      // Apply the node's transform to the mesh relation if not identity.\n      // This is necessary because we may not have called GetImpl() which would\n      // have applied the transform to the mesh relations.\n      if (node->transform_ != mat3x4(la::identity)) {\n        rel.transform = node->transform_ * Mat4(rel.transform);\n      }\n      combined.meshRelation_.meshIDtransform[pair.first + offset] = rel;\n    }\n  }\n\n  combined.SortGeometry();\n  combined.IncrementMeshIDs();\n  return ImplToLeaf(std::move(combined));\n}\n"
+  ],
+  "head_sources": [
+    {
+      "sha": "b15b7f1a39712b04f634117b7be417d9ee7da54c",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=b15b7f1a39712b04f634117b7be417d9ee7da54c",
+      "branches": [
+        "Afloat16/assimp-preserve-z-up-imports-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "bcba6acbb2c299018adfbaafde83f75409de9968",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=bcba6acbb2c299018adfbaafde83f75409de9968",
+      "branches": [
+        "Afloat16/cross-section-empty-intersection-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "a394e3f799a5b5029a8546b240df17869115d538",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=a394e3f799a5b5029a8546b240df17869115d538",
+      "branches": [
+        "Afloat16/empty-cross-section-components-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "c57e76e695493b5f1713c08c3a2be33a82adb2b6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=c57e76e695493b5f1713c08c3a2be33a82adb2b6",
+      "branches": [
+        "Afloat16/gltf-default-position-export-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "83e857d3eb51e189a1b84bc923b192ee17003197",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=83e857d3eb51e189a1b84bc923b192ee17003197",
+      "branches": [
+        "Afloat16/gltf-implicit-default-material-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "9abfdb26482fe168d3021c530f1957580d3dafd6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=9abfdb26482fe168d3021c530f1957580d3dafd6",
+      "branches": [
+        "Afloat16/gltf-index-offset-width-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "794a1ebb2dfb70e0faef7459eba3c996c1aee2a6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=794a1ebb2dfb70e0faef7459eba3c996c1aee2a6",
+      "branches": [
+        "Afloat16/gltf-missing-property-padding-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "a9582e62c3b91c86a2fe741de797b6b87c8e44fb",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=a9582e62c3b91c86a2fe741de797b6b87c8e44fb",
+      "branches": [
+        "Afloat16/gltf-normalized-attributes-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "023b2ace99cc3f73263d15ffc631ce9f07a75782",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=023b2ace99cc3f73263d15ffc631ce9f07a75782",
+      "branches": [
+        "Afloat16/gltf-repeat-import-transforms-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "2e4d65f4d8fdd92b4eefa56add2eb9cb6a1032b5",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=2e4d65f4d8fdd92b4eefa56add2eb9cb6a1032b5",
+      "branches": [
+        "Afloat16/gltf-root-coordinate-conversion-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "0bb298969018df72a8eaf6fae81259af56292322",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=0bb298969018df72a8eaf6fae81259af56292322",
+      "branches": [
+        "Afloat16/gltf-shared-accessor-lifetime-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "68be879034b6c141241d76a145e6b12b4b8b3423",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=68be879034b6c141241d76a145e6b12b4b8b3423",
+      "branches": [
+        "Afloat16/gltf-skipped-channel-width-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "208679e5a4676adac277e347b92c17e3d5862494",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=208679e5a4676adac277e347b92c17e3d5862494",
+      "branches": [
+        "Afloat16/gltf-triangle-topologies-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "84ec2c170a24c165da050b8fd33f5cc61cca4cff",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=84ec2c170a24c165da050b8fd33f5cc61cca4cff",
+      "branches": [
+        "Afloat16/model-url-extension-resolution-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "0f42a81b52e925ba28068fbefa290bb269c987ea",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=0f42a81b52e925ba28068fbefa290bb269c987ea",
+      "branches": [
+        "Afloat16/python-readonly-mesh-inputs-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "c80ef03ee0ba4b1f4a1b8e4659756d2ecb951382",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=c80ef03ee0ba4b1f4a1b8e4659756d2ecb951382",
+      "branches": [
+        "Afloat16/three-mf-base-materials-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "f1b237b9a472670c453077ed372a02b99e663fda",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=f1b237b9a472670c453077ed372a02b99e663fda",
+      "branches": [
+        "Afloat16/three-mf-core-namespace-prefix-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "3c44333f64b28fe4b0f293da7d360d75c7fb7431",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=3c44333f64b28fe4b0f293da7d360d75c7fb7431",
+      "branches": [
+        "Afloat16/three-mf-linear-toposort-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "130bfa9853c62f7b6711d08721ecff3a02f4bb21",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=130bfa9853c62f7b6711d08721ecff3a02f4bb21",
+      "branches": [
+        "Afloat16/three-mf-start-part-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "8515bde7e4eee4786d57d1d68262abdefdffdf3f",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=8515bde7e4eee4786d57d1d68262abdefdffdf3f",
+      "branches": [
+        "Afloat16/wasm-single-inflight-initialization-20261121"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "c09c5b3b28a7e880f17e2ca644d78a81972f493d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=c09c5b3b28a7e880f17e2ca644d78a81972f493d",
+      "branches": [
+        "afloat16/capi-mesh-export-copies-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "395023a8a3f6442cf87bb2dceea4fc8e61f9b266",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=395023a8a3f6442cf87bb2dceea4fc8e61f9b266",
+      "branches": [
+        "afloat16/curvature-requested-channels-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "2009ea8c75d844569faeb07caacddc5586b90f89",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=2009ea8c75d844569faeb07caacddc5586b90f89",
+      "branches": [
+        "afloat16/export-property-bins-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "7956d427fe0efa3d02bfa1ef0354477b11ffcf40",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=7956d427fe0efa3d02bfa1ef0354477b11ffcf40",
+      "branches": [
+        "afloat16/export-tangent-order-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "a2e56909af490fb54c7cf2e9c9e292ec14d53ac4",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=a2e56909af490fb54c7cf2e9c9e292ec14d53ac4",
+      "branches": [
+        "afloat16/levelset-callback-references-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "784c68b3889659e746d5ecad4514ea2771c8e4d9",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=784c68b3889659e746d5ecad4514ea2771c8e4d9",
+      "branches": [
+        "afloat16/levelset-lazy-callback-copies-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "0d7775e1339b6f5cc06a4b40d7b33148e0a2ef00",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=0d7775e1339b6f5cc06a4b40d7b33148e0a2ef00",
+      "branches": [
+        "afloat16/minkowski-difference-order-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "4a782fc0d1f2bdb9f4792dccdd560ef075de56d8",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=4a782fc0d1f2bdb9f4792dccdd560ef075de56d8",
+      "branches": [
+        "afloat16/minkowski-translated-base-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "3801821f652e2a7e5f988c63f911c70620be17f0",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=3801821f652e2a7e5f988c63f911c70620be17f0",
+      "branches": [
+        "afloat16/sharedvec-copy-sharing-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "27a6591e0d36272183ef5599862fd96b1d078622",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=27a6591e0d36272183ef5599862fd96b1d078622",
+      "branches": [
+        "afloat16/warp-finite-status-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "2b062a9ba61124d67ac385bb13dd72d36d0615c3",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=2b062a9ba61124d67ac385bb13dd72d36d0615c3",
+      "branches": [
+        "feat/quality-circular-getters-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "52bc0868586f759bfe8dce210289402fe86b8523",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=52bc0868586f759bfe8dce210289402fe86b8523",
+      "branches": [
+        "fix/asin-small-angle-precision-20261127"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "ce3137a6a199a18c123a06342270e6a1dfaaa256",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=ce3137a6a199a18c123a06342270e6a1dfaaa256",
+      "branches": [
+        "fix/bound-circular-angle-segments-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "6b356e322dda2fbe7b25cd8ab006590bfe5a3404",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=6b356e322dda2fbe7b25cd8ab006590bfe5a3404",
+      "branches": [
+        "fix/cad-morph-vertex-layout-20261122"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "e85e1b89d71d31af164335e85c049ba47accd001",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=e85e1b89d71d31af164335e85c049ba47accd001",
+      "branches": [
+        "fix/cad-native-geometry-cleanup-20261122"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "685611e0f7c3ae2aad964b207dc3533b6b4978a1",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=685611e0f7c3ae2aad964b207dc3533b6b4978a1",
+      "branches": [
+        "fix/cad-virtual-relative-imports-20261122"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "b94421e1d95be0f0b06869de4258ff7ca89b0bdb",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=b94421e1d95be0f0b06869de4258ff7ca89b0bdb",
+      "branches": [
+        "fix/csg-pending-transform-status-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "529aaab0051e2399c1890ea57dcb005944c39d06",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=529aaab0051e2399c1890ea57dcb005944c39d06",
+      "branches": [
+        "fix/cylinder-extreme-radius-ratios-20261122"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "71b5277ec117b43eef10bea1e5475504acf835ce",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=71b5277ec117b43eef10bea1e5475504acf835ce",
+      "branches": [
+        "fix/defer-mirror-csg-evaluation-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "15bf412c570e67f2c78dc2d75b7b16d92a57b8c8",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=15bf412c570e67f2c78dc2d75b7b16d92a57b8c8",
+      "branches": [
+        "fix/ember-benchmark-case-identity"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "74484ab100d38d68f7a3e30e7ee5ef762378bebb",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=74484ab100d38d68f7a3e30e7ee5ef762378bebb",
+      "branches": [
+        "fix/finite-relative-precision-20261122"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "af953e7c01ea2801c0bad30583d73b6f2c915dc5",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=af953e7c01ea2801c0bad30583d73b6f2c915dc5",
+      "branches": [
+        "fix/finite-surface-area-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "18c4e0bd0fc90ea0b0ed445d366b40ba52683e16",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=18c4e0bd0fc90ea0b0ed445d366b40ba52683e16",
+      "branches": [
+        "fix/gaussian-curvature-angle-domain-20261127"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "8e2a88f757fe6b2d096016642400086c4680f2d0",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=8e2a88f757fe6b2d096016642400086c4680f2d0",
+      "branches": [
+        "fix/gcc-atomic-coverage-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "50dd5bcb84094fbd99a657a33a8d6eec4260d376",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=50dd5bcb84094fbd99a657a33a8d6eec4260d376",
+      "branches": [
+        "fix/import-mesh-coordinate-order-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "14494f01dbf5d98fa7ab164e02f5f4fba51a5322",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=14494f01dbf5d98fa7ab164e02f5f4fba51a5322",
+      "branches": [
+        "fix/large-angle-cosine-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "5936c0dee507937ca44819c92999d7f1556d108d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=5936c0dee507937ca44819c92999d7f1556d108d",
+      "branches": [
+        "fix/levelset-coarse-grid-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "e355ccf2a4af20579fe776475c87c42eebe0b561",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=e355ccf2a4af20579fe776475c87c42eebe0b561",
+      "branches": [
+        "fix/mean-curvature-obtuse-dihedrals-20261129"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "9a8a02a230de014c069c4ed9ed7dfc3a832fac69",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=9a8a02a230de014c069c4ed9ed7dfc3a832fac69",
+      "branches": [
+        "fix/min-gap-face-scale-20261129"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "2d2b2be74edbe8dfeb6d9653e2d3cabfe2ce9777",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=2d2b2be74edbe8dfeb6d9653e2d3cabfe2ce9777",
+      "branches": [
+        "fix/mingap-squared-bound-review-20261119",
+        "perf/min-gap-bound-rejection-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "da2c723b252b9c6712349bd1b2ec6445f39b28a1",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=da2c723b252b9c6712349bd1b2ec6445f39b28a1",
+      "branches": [
+        "fix/minkowski-empty-base-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "3a821be41dfb2a3e276f249eff8ee3fafcb99d0f",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=3a821be41dfb2a3e276f249eff8ee3fafcb99d0f",
+      "branches": [
+        "fix/mirror-normal-magnitude-20261127"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "2475284766f4ac1d13286123df934462c3323da3",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=2475284766f4ac1d13286123df934462c3323da3",
+      "branches": [
+        "fix/near-parallel-edge-gap-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "a87a29d56c4f5d79412d1097bd81f586d90b5fe6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=a87a29d56c4f5d79412d1097bd81f586d90b5fe6",
+      "branches": [
+        "fix/negative-bound-scaling-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "2cd820f6fa6ffa48350290bb5684c23a449c9533",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=2cd820f6fa6ffa48350290bb5684c23a449c9533",
+      "branches": [
+        "fix/nonfinite-primitive-parameters-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "14bad20526aa474226b87800e9dd4ae7859d7784",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=14bad20526aa474226b87800e9dd4ae7859d7784",
+      "branches": [
+        "fix/normal-property-seams-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "ca8ff2fb862f8bee597cbf295bcd146ffde73b01",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=ca8ff2fb862f8bee597cbf295bcd146ffde73b01",
+      "branches": [
+        "fix/obj-final-line-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "44950d733180398c15e554f7361e20842db3d685",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=44950d733180398c15e554f7361e20842db3d685",
+      "branches": [
+        "fix/obj-full-precision-20261127"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "44c23ecf6a41ce4aa70e91c0ef5b3d75ec4d59ed",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=44c23ecf6a41ce4aa70e91c0ef5b3d75ec4d59ed",
+      "branches": [
+        "fix/obj-read-failure-20261129"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "3aee376c1efa89cf15d2f6187ffa3ad27b942422",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=3aee376c1efa89cf15d2f6187ffa3ad27b942422",
+      "branches": [
+        "fix/obj-relative-indices-20261129"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "ab2834753370d8c0cc1d2482580e97b5815b0063",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=ab2834753370d8c0cc1d2482580e97b5815b0063",
+      "branches": [
+        "fix/obj-stream-errors-20261127"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "edf6449cb34506ff531f2e637f5ffe9de80185e7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=edf6449cb34506ff531f2e637f5ffe9de80185e7",
+      "branches": [
+        "fix/obtuse-dihedral-curvature-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "281ca97d3d2f82d0e39278292a5b419ee81e2284",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=281ca97d3d2f82d0e39278292a5b419ee81e2284",
+      "branches": [
+        "fix/preserve-empty-plane-trims-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "d152d90eb8dcbcf4ade50795ea8cdabad70e114d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=d152d90eb8dcbcf4ade50795ea8cdabad70e114d",
+      "branches": [
+        "fix/refinement-zero-nan-targets-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "c02e1ef095f588270967767163234903386e52bf",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=c02e1ef095f588270967767163234903386e52bf",
+      "branches": [
+        "fix/reject-partial-vertex-records-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "2633cc9f75e3691cb8404c12544dff6aa06c83a7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=2633cc9f75e3691cb8404c12544dff6aa06c83a7",
+      "branches": [
+        "fix/resolve-input-merge-relations-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "536a6df31a7cdd3ad881e910af2c364cf2b3f4c7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=536a6df31a7cdd3ad881e910af2c364cf2b3f4c7",
+      "branches": [
+        "fix/scaled-normal-directions-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "e12592cb76c0a8a30d759b44abd3f39ad7fdab74",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=e12592cb76c0a8a30d759b44abd3f39ad7fdab74",
+      "branches": [
+        "fix/signed-bounds-scale-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "744700b6d59007b34f70c813f8691768a3c50fc3",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=744700b6d59007b34f70c813f8691768a3c50fc3",
+      "branches": [
+        "fix/single-leaf-collider-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "5ac517e2a9e5f0515c189069ca881ad7aef316c6",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=5ac517e2a9e5f0515c189069ca881ad7aef316c6",
+      "branches": [
+        "fix/small-triangle-gap-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "fd9469cca9a57b7c9999552048d6e9c6454e7b7c",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=fd9469cca9a57b7c9999552048d6e9c6454e7b7c",
+      "branches": [
+        "fix/translation-stable-volume-20261112"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "17db027b95ce7c91a9c5f8976efc24a0a432174e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=17db027b95ce7c91a9c5f8976efc24a0a432174e",
+      "branches": [
+        "fix/volume-translation-precision-20261127"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "251513cc6bce60b55a1468cb6eaa52266b6bbde7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=251513cc6bce60b55a1468cb6eaa52266b6bbde7",
+      "branches": [
+        "fix/wasm-callback-exception-cleanup-20261122"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "9283e74e108667012c10737c6041019d32b554fa",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=9283e74e108667012c10737c6041019d32b554fa",
+      "branches": [
+        "fix/3mf-affine-transform-preservation-20261122"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "e5fef753cd0b7aaa026bb97dd43eb8855f39ba47",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=e5fef753cd0b7aaa026bb97dd43eb8855f39ba47",
+      "branches": [
+        "fix/3mf-mesh-record-validation-20261122"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "bdcb1af3ea1c8ac0989e30a3886c452a2dad8980",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=bdcb1af3ea1c8ac0989e30a3886c452a2dad8980",
+      "branches": [
+        "fix-nonconvex-erosion-component-seeds-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "5101c46f74c5c2a39789e64c32d9ce8468a0cc87",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=5101c46f74c5c2a39789e64c32d9ce8468a0cc87",
+      "branches": [
+        "fix-perf-guard-sample-alignment"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "a03fde659967d4cbe77b3ff69b4bcd019d4572b0",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=a03fde659967d4cbe77b3ff69b4bcd019d4572b0",
+      "branches": [
+        "fix-revolve-topology-size-overflow-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "bbd68d1880e4bc44682b4129235ea27ba434cf58",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=bbd68d1880e4bc44682b4129235ea27ba434cf58",
+      "branches": [
+        "fix-static-hull-input-context-20261026"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "d056b8fb70de8c8e6d6bee2e639b71c20aa08d01",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=d056b8fb70de8c8e6d6bee2e639b71c20aa08d01",
+      "branches": [
+        "master"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "0e8bc3d071d1ba3827935ae7f9b247e0835651f7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=0e8bc3d071d1ba3827935ae7f9b247e0835651f7",
+      "branches": [
+        "perf/avoid-redundant-property-compaction-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "b9883cc293f30311efe0e7eee25812adf3984004",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=b9883cc293f30311efe0e7eee25812adf3984004",
+      "branches": [
+        "perf/convex-containment-boxes-20261130b"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "6ba73bdd7c0dab4d3807a156dd6a60a2c9b8b28e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=6ba73bdd7c0dab4d3807a156dd6a60a2c9b8b28e",
+      "branches": [
+        "perf/cross-section-lazy-metadata-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "c4c6f7b35d153cc33a6b8c3d9bc74072701c0b2a",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=c4c6f7b35d153cc33a6b8c3d9bc74072701c0b2a",
+      "branches": [
+        "perf/cross-section-scalar-warp-storage-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "e451b29123406d46ec93500b29de8a583afad4df",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=e451b29123406d46ec93500b29de8a583afad4df",
+      "branches": [
+        "perf/cross-section-separated-bounds-20261130b"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "e7a60e2a393c4f587951a339a0b3a3ed824309e5",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=e7a60e2a393c4f587951a339a0b3a3ed824309e5",
+      "branches": [
+        "perf/group-decomposition-components-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "b146624f623cc96b1e17894a2b14b184febccf2e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=b146624f623cc96b1e17894a2b14b184febccf2e",
+      "branches": [
+        "perf/group-decomposition-components-validated-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "5e942b194a3b18dac92e4ac061076129d1037fcd",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=5e942b194a3b18dac92e4ac061076129d1037fcd",
+      "branches": [
+        "perf/hull-contour-input-storage-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "b6fb7ce7836a2c8d88b00ec8b2cec006bc546ed3",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=b6fb7ce7836a2c8d88b00ec8b2cec006bc546ed3",
+      "branches": [
+        "perf/merge-readonly-properties-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "ac41dab6060eae5d36cb8e3c010d4a931db4eb61",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=ac41dab6060eae5d36cb8e3c010d4a931db4eb61",
+      "branches": [
+        "perf/min-gap-smaller-query-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "75b41610361b68084fc0b23ba08d746a08d22986",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=75b41610361b68084fc0b23ba08d746a08d22986",
+      "branches": [
+        "perf/obj-buffered-output-20261129-r2"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "23e65a597c88665b6ecb5f04f1d91c4e1111e7cb",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=23e65a597c88665b6ecb5f04f1d91c4e1111e7cb",
+      "branches": [
+        "perf/plane-cuts-outside-bounds-20261122",
+        "validation/plane-cut-candidate-20261127"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "dd2c153258b5798894b4b1b927d3e7934b1762f1",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=dd2c153258b5798894b4b1b927d3e7934b1762f1",
+      "branches": [
+        "perf/projection-cusp-storage-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "d91306a05beb0b330b0000db3fc09466ba61d33f",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=d91306a05beb0b330b0000db3fc09466ba61d33f",
+      "branches": [
+        "perf/property-replacement-snapshots-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "8a4249fd5b038c6e0f94670618fa6e27bee29804",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=8a4249fd5b038c6e0f94670618fa6e27bee29804",
+      "branches": [
+        "perf/python-vector-export-copy-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "ddc9ec5a2f1aed841fb5c45b1257e3757991c6dc",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=ddc9ec5a2f1aed841fb5c45b1257e3757991c6dc",
+      "branches": [
+        "perf/query-normal-storage-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "26cd7255ca2149b0eacc4d2312ab016521391ed7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=26cd7255ca2149b0eacc4d2312ab016521391ed7",
+      "branches": [
+        "perf/raycast-segment-bvh-20261118"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "724164ed8080a862a70c9edc2932d9d8089ce926",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=724164ed8080a862a70c9edc2932d9d8089ce926",
+      "branches": [
+        "perf/refine-topology-replacement-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "55819ed04841ac8dbc3f9d46dfd028e723fdd496",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=55819ed04841ac8dbc3f9d46dfd028e723fdd496",
+      "branches": [
+        "perf/reuse-gap-query-bounds-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "eda641d1180a236daec4fa6b2495bfb364dd3594",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=eda641d1180a236daec4fa6b2495bfb364dd3594",
+      "branches": [
+        "perf/short-circuit-empty-intersections-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "786a097f183bd3a67e78256cfb4156b0816614af",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=786a097f183bd3a67e78256cfb4156b0816614af",
+      "branches": [
+        "perf/simplify-retained-rings-20261130b"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "cf295686b1e278d42e55ddfd83de1c6d6ff09b26",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=cf295686b1e278d42e55ddfd83de1c6d6ff09b26",
+      "branches": [
+        "perf/slice-triangle-tracking-20261130b"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "b7bea53819e449f1e1ce9e63c997f932885c3702",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=b7bea53819e449f1e1ce9e63c997f932885c3702",
+      "branches": [
+        "perf/tangent-angle-scratch-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "75d52fd94113ecd5aabeaa71cefa10b730b05375",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=75d52fd94113ecd5aabeaa71cefa10b730b05375",
+      "branches": [
+        "perf/visit-property-vertices-once-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "70713069947e93ef829e329f007cb109fb53d756",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=70713069947e93ef829e329f007cb109fb53d756",
+      "branches": [
+        "perf/zero-tolerance-orientation-20261130b"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "60dae9716545b04a95b9a290b9c5dd1855a5cf35",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=60dae9716545b04a95b9a290b9c5dd1855a5cf35",
+      "branches": [
+        "perf-c-polygon-container-transfers-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "54ae12bd7b148849b035b6d76db136249560eaff",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=54ae12bd7b148849b035b6d76db136249560eaff",
+      "branches": [
+        "perf-disable-clipped-tree-points-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "69b514c9a6ce62f3e8ecfc917b271a5f3d4c6751",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=69b514c9a6ce62f3e8ecfc917b271a5f3d4c6751",
+      "branches": [
+        "perf-projection-face-classification-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "05f32a7cef219b59a83d766fffabdc4f78e9ae1e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=05f32a7cef219b59a83d766fffabdc4f78e9ae1e",
+      "branches": [
+        "perf-simplify-readonly-contours-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "7fad7c964fa423f65a164baadf6e150637483c6d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=7fad7c964fa423f65a164baadf6e150637483c6d",
+      "branches": [
+        "perf-single-contour-factory-transfers-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "f85bf18dfa3834f46dfc351e9daa71a1bca4122d",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=f85bf18dfa3834f46dfc351e9daa71a1bca4122d",
+      "branches": [
+        "submission/forms-20261113-tools"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "c7efbb2245fb592702ce7cadbb76ee274a881419",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=c7efbb2245fb592702ce7cadbb76ee274a881419",
+      "branches": [
+        "validation/capi-export-copy-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "2f45abde5399f28b42847264d3998523a0b7cd83",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=2f45abde5399f28b42847264d3998523a0b7cd83",
+      "branches": [
+        "validation/curvature-requested-channels-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "6052a2f6cd5d81f2925e737577c51c8a9306c3e0",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=6052a2f6cd5d81f2925e737577c51c8a9306c3e0",
+      "branches": [
+        "validation/export-property-bins-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "b807a0640c89a46ff038bc24ec039398e70c5489",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=b807a0640c89a46ff038bc24ec039398e70c5489",
+      "branches": [
+        "validation/hull-contours-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "9a9a0efbae71c792b44d66fc381b8151a370d82a",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=9a9a0efbae71c792b44d66fc381b8151a370d82a",
+      "branches": [
+        "validation/levelset-callback-references-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "6f5fea49d9296d43d73f5d63585d8ba72b2352c1",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=6f5fea49d9296d43d73f5d63585d8ba72b2352c1",
+      "branches": [
+        "validation/levelset-coarse-grid-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "3c3bd700e8906731a75324965b1d35a63c0f3895",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=3c3bd700e8906731a75324965b1d35a63c0f3895",
+      "branches": [
+        "validation/levelset-lazy-callback-copies-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "c655c94b76df7127e25ddf30bc41420947834150",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=c655c94b76df7127e25ddf30bc41420947834150",
+      "branches": [
+        "validation/levelset-mutable-baseline-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "ffb335a76e65ac651eea3f48e0c49c4cd6f72084",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=ffb335a76e65ac651eea3f48e0c49c4cd6f72084",
+      "branches": [
+        "validation/min-gap-smaller-query-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "1d46d5dbf3166eceb4d7a4264286278da928f06e",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=1d46d5dbf3166eceb4d7a4264286278da928f06e",
+      "branches": [
+        "validation/nonfinite-revolve-coordinates-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "17ea04bd6cb68ceab335501d738a8383d9ba5cee",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=17ea04bd6cb68ceab335501d738a8383d9ba5cee",
+      "branches": [
+        "validation/obj-stream-fixtures-20261129"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "e3bebebc49eb6c005b9e86443e68b3e776ea3229",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=e3bebebc49eb6c005b9e86443e68b3e776ea3229",
+      "branches": [
+        "validation/plane-cut-merge-20261127"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    },
+    {
+      "sha": "7ef1c0b095b2945db99849ab018b754a92512e58",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=7ef1c0b095b2945db99849ab018b754a92512e58",
+      "branches": [
+        "validation/query-normal-storage-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "65ff3daeedf4632e8c7a755d0385c2dc2211f1f8",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=65ff3daeedf4632e8c7a755d0385c2dc2211f1f8",
+      "branches": [
+        "validation/refine-input-copies-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "ad02755518243c7108419624b217ef78bb99e673",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=ad02755518243c7108419624b217ef78bb99e673",
+      "branches": [
+        "validation/sharedvec-copy-sharing-20261116"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "5abcc3e1f3b472faf03a80466f1811e674df6891",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=5abcc3e1f3b472faf03a80466f1811e674df6891",
+      "branches": [
+        "validation/tangent-angle-scratch-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "06dbc47f8d0d676a5fcc205d5c84c17eddb260d4",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=06dbc47f8d0d676a5fcc205d5c84c17eddb260d4",
+      "branches": [
+        "validation-clipped-tree-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 2
+    },
+    {
+      "sha": "023d362616f8d598889478210f0eb62a68d3c1f7",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=023d362616f8d598889478210f0eb62a68d3c1f7",
+      "branches": [
+        "validation-merge-property-view-20261120"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "dd22417913d8161d92e466bd71987fe039498987",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=dd22417913d8161d92e466bd71987fe039498987",
+      "branches": [
+        "validation-projection-base-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "058eb6dbd93f8a256da296f21e85f4c461e1752a",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=058eb6dbd93f8a256da296f21e85f4c461e1752a",
+      "branches": [
+        "validation-projection-face-classification-20261119"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 0
+    },
+    {
+      "sha": "2767165878f35a11fa4c1f369c846e1a8860323f",
+      "url": "https://api.github.com/repos/Afloat16/manifold/contents/src/csg_tree.cpp?ref=2767165878f35a11fa4c1f369c846e1a8860323f",
+      "branches": [
+        "verification/core-improvements-20261130b"
+      ],
+      "found": true,
+      "error": false,
+      "source_variant": 1
+    }
+  ],
+  "comparison_notes": {
+    "588": "NaN tangent normal computation; no absence preservation in Compose.",
+    "741": "RefineToLength introduction; no Compose change.",
+    "866": "SDF smoothing changes; no conditional Compose allocation.",
+    "1139": "Faster import uses nofill for topology/normals while tangent resize remains unconditional.",
+    "1185": "Compose degenerate removal, no conditional allocation.",
+    "1475": "Compose normals/bounds/sort fix leaves unconditional tangent resize unchanged.",
+    "1495": "Unrelated Compose memory optimization: transformed bounding boxes. No conditional tangent allocation.",
+    "1651": "Missing normals in smoothing; no Compose tangent omission.",
+    "1709": "Halfedge storage refactor changes Compose copying of topology only.",
+    "1718": "Record normal semantics and transform properties; no conditional Compose allocation.",
+    "1794": "Quad and tangent generation refactor; no Compose file changes.",
+    "1936": "Refine invalid-input checks, not valid faceted Compose refinement.",
+    "1974": "Own merged export tangent reorder fix, already covered by native controls; distinct from avoiding invented tangents.",
+    "2016": "Own Decompose component partitioning, not Compose absence."
+  },
+  "author_pr_history": [
+    {
+      "number": 2123,
+      "title": "perf: buffer OBJ rows until the completed mesh is flushed",
+      "state": "open",
+      "url": "https://github.com/elalish/manifold/pull/2123"
+    },
+    {
+      "number": 2122,
+      "title": "fix: retain obtuse dihedral angles in mean curvature",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2122"
+    },
+    {
+      "number": 2121,
+      "title": "fix: preserve face distances across model unit scales",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2121"
+    },
+    {
+      "number": 2120,
+      "title": "fix: resolve relative OBJ face indices when importing meshes",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2120"
+    },
+    {
+      "number": 2119,
+      "title": "fix: stop OBJ imports after input stream failures",
+      "state": "open",
+      "url": "https://github.com/elalish/manifold/pull/2119"
+    },
+    {
+      "number": 2113,
+      "title": "fix: keep Gaussian curvature finite for nearly collinear edges",
+      "state": "open",
+      "url": "https://github.com/elalish/manifold/pull/2113"
+    },
+    {
+      "number": 2112,
+      "title": "fix: preserve full double precision through OBJ round trips",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2112"
+    },
+    {
+      "number": 2111,
+      "title": "fix: report OBJ write and flush failures",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2111"
+    },
+    {
+      "number": 2110,
+      "title": "fix: keep mirrors independent of finite normal magnitude",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2110"
+    },
+    {
+      "number": 2109,
+      "title": "fix: preserve signed volume after large translations",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2109"
+    },
+    {
+      "number": 2108,
+      "title": "fix: preserve relative precision in small inverse-sine angles",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2108"
+    },
+    {
+      "number": 2073,
+      "title": "fix(cad): resolve virtual imports relative to their source module",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2073"
+    },
+    {
+      "number": 2072,
+      "title": "fix(cad): preserve morph geometry across properties and material runs",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2072"
+    },
+    {
+      "number": 2071,
+      "title": "perf: skip Boolean work for plane cuts outside mesh bounds",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2071"
+    },
+    {
+      "number": 2070,
+      "title": "fix: keep nonfinite relative precision from corrupting geometry",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2070"
+    },
+    {
+      "number": 2069,
+      "title": "fix(3mf): preserve affine transforms without distorting geometry",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2069"
+    },
+    {
+      "number": 2068,
+      "title": "fix(wasm): release native resources after mutation callback errors",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2068"
+    },
+    {
+      "number": 2067,
+      "title": "fix: avoid overflowing cylinder radius ratios",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2067"
+    },
+    {
+      "number": 2066,
+      "title": "fix(3mf): reject mesh records that would alter imported topology",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2066"
+    },
+    {
+      "number": 2065,
+      "title": "fix(cad): collect native geometry returned by instance methods",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2065"
+    },
+    {
+      "number": 2056,
+      "title": "perf: stop batch cross-section intersections once empty",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2056"
+    },
+    {
+      "number": 2055,
+      "title": "fix(io): preserve coordinates when importing Z-up meshes",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2055"
+    },
+    {
+      "number": 2054,
+      "title": "fix: return no components when decomposing an empty cross-section",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2054"
+    },
+    {
+      "number": 2053,
+      "title": "perf(3mf): sort component dependencies in linear time",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2053"
+    },
+    {
+      "number": 2052,
+      "title": "feat(3mf): preserve core base materials on imported meshes",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2052"
+    },
+    {
+      "number": 2051,
+      "title": "fix(3mf): read namespace-prefixed core elements",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2051"
+    },
+    {
+      "number": 2050,
+      "title": "fix(3mf): resolve the model from package relationships",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2050"
+    },
+    {
+      "number": 2049,
+      "title": "fix(wasm): share in-flight module initialization",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2049"
+    },
+    {
+      "number": 2048,
+      "title": "fix(io): infer model formats from URL paths",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2048"
+    },
+    {
+      "number": 2047,
+      "title": "fix(python): accept read-only Mesh input arrays",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2047"
+    },
+    {
+      "number": 2046,
+      "title": "feat(gltf): import triangle strips, fans and non-indexed surfaces",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2046"
+    },
+    {
+      "number": 2045,
+      "title": "fix(gltf): convert single-root translations and rotations in world space",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2045"
+    },
+    {
+      "number": 2044,
+      "title": "fix(gltf): retain the source node for each imported mesh instance",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2044"
+    },
+    {
+      "number": 2043,
+      "title": "fix(gltf): import meshes with the implicit default material",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2043"
+    },
+    {
+      "number": 2042,
+      "title": "fix(gltf): preserve shared accessors when disposing a mesh",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2042"
+    },
+    {
+      "number": 2041,
+      "title": "fix(gltf): write default positions for unmapped mesh runs",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2041"
+    },
+    {
+      "number": 2040,
+      "title": "fix(gltf): honor the width of skipped property channels",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2040"
+    },
+    {
+      "number": 2039,
+      "title": "fix(io): consolidate mesh import and export correctness",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2039"
+    },
+    {
+      "number": 2038,
+      "title": "fix(gltf): zero-fill missing vertex property channels",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2038"
+    },
+    {
+      "number": 2037,
+      "title": "fix(gltf): widen indices before applying primitive offsets",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2037"
+    },
+    {
+      "number": 2034,
+      "title": "Avoid unused normal buffers in geometry queries",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2034"
+    },
+    {
+      "number": 2033,
+      "title": "Keep coarse LevelSet samples finite",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2033"
+    },
+    {
+      "number": 2032,
+      "title": "Query the smaller mesh when measuring minimum gaps",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2032"
+    },
+    {
+      "number": 2031,
+      "title": "Reuse per-worker angle buffers when smoothing tangents",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2031"
+    },
+    {
+      "number": 2030,
+      "title": "Reject non-finite primitive dimensions",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2030"
+    },
+    {
+      "number": 2029,
+      "title": "Avoid duplicate input storage in raw-contour convex hulls",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2029"
+    },
+    {
+      "number": 2028,
+      "title": "Handle single-leaf collision trees",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2028"
+    },
+    {
+      "number": 2027,
+      "title": "Avoid unused input copies during mesh refinement",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2027"
+    },
+    {
+      "number": 2026,
+      "title": "Stabilize minimum gaps between nearly parallel edges",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2026"
+    },
+    {
+      "number": 2023,
+      "title": "Expose getters for circular quality constraints",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2023"
+    },
+    {
+      "number": 2022,
+      "title": "Avoid copying read-only properties in MeshGL Merge",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2022"
+    },
+    {
+      "number": 2018,
+      "title": "Avoid duplicate snapshots of replaced vertex properties",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2018"
+    },
+    {
+      "number": 2016,
+      "title": "Avoid repeated component scans in Decompose",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2016"
+    },
+    {
+      "number": 2015,
+      "title": "Classify projection silhouette faces once per triangle",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2015"
+    },
+    {
+      "number": 2012,
+      "title": "Fill enclosed volumes in non-convex Minkowski erosion",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2012"
+    },
+    {
+      "number": 2011,
+      "title": "Skip clipped vertices in triangulation tree queries",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2011"
+    },
+    {
+      "number": 2010,
+      "title": "Guard partial revolution slice-count overflow",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2010"
+    },
+    {
+      "number": 2009,
+      "title": "Reduce temporary storage in CrossSection simplification",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2009"
+    },
+    {
+      "number": 2008,
+      "title": "Reduce allocation and copying in C polygon transfers",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2008"
+    },
+    {
+      "number": 2007,
+      "title": "Avoid transient vertex copies in Circle and Hull factories",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2007"
+    },
+    {
+      "number": 2006,
+      "title": "perf: avoid flattened vertex storage in scalar CrossSection warp",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2006"
+    },
+    {
+      "number": 2003,
+      "title": "Propagate non-finite pending transforms through batch unions",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2003"
+    },
+    {
+      "number": 2002,
+      "title": "Keep empty bases empty in MinkowskiDifference",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2002"
+    },
+    {
+      "number": 2001,
+      "title": "Keep CrossSection information queries lazy",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2001"
+    },
+    {
+      "number": 2000,
+      "title": "Reduce projection scratch allocation for finely tessellated meshes",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/2000"
+    },
+    {
+      "number": 1999,
+      "title": "Avoid a redundant copy in Python vector exports",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1999"
+    },
+    {
+      "number": 1998,
+      "title": "Prune RayCast BVH traversal with conservative segment bounds",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1998"
+    },
+    {
+      "number": 1997,
+      "title": "Skip MinGap face traversal beyond the search limit",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1997"
+    },
+    {
+      "number": 1996,
+      "title": "Preserve sharp normals across vertex property seams",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1996"
+    },
+    {
+      "number": 1995,
+      "title": "Keep mirrored CSG evaluation deferred for cancellation and progress",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1995"
+    },
+    {
+      "number": 1994,
+      "title": "Preserve ordered bounds when scaling boxes and rectangles",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1994"
+    },
+    {
+      "number": 1981,
+      "title": "Skip unrequested curvature channels",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1981"
+    },
+    {
+      "number": 1979,
+      "title": "Share topology buffers when copy-constructing SharedVec",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1979"
+    },
+    {
+      "number": 1978,
+      "title": "Preserve non-finite errors from warp callbacks",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1978"
+    },
+    {
+      "number": 1975,
+      "title": "Store exported property-vertex bins in contiguous arrays",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1975"
+    },
+    {
+      "number": 1974,
+      "title": "Keep exported tangents aligned with sorted triangle runs",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1974"
+    },
+    {
+      "number": 1972,
+      "title": "Elide redundant MeshGL copies in C exports",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1972"
+    },
+    {
+      "number": 1971,
+      "title": "Preserve operand order when computing Minkowski differences",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1971"
+    },
+    {
+      "number": 1969,
+      "title": "Fix Minkowski sum seeds for translated and disconnected operands",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1969"
+    },
+    {
+      "number": 1948,
+      "title": "Fix cosine range reduction for large rotation angles",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1948"
+    },
+    {
+      "number": 1929,
+      "title": "Exclude skipped Google Tests from weekly benchmark timings",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1929"
+    },
+    {
+      "number": 1927,
+      "title": "Parse scientific notation in perfTest timings",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1927"
+    },
+    {
+      "number": 1905,
+      "title": "Ignore attached input contexts in static Hull",
+      "state": "closed",
+      "url": "https://github.com/elalish/manifold/pull/1905"
+    }
+  ],
+  "upstream_patch_file_lists": {
+    "741": [
+      {
+        "filename": ".vscode/settings.json",
+        "sha": "377750acb1c0cac4baa89d3b5dc1a02a2cbe0738"
+      },
+      {
+        "filename": "bindings/c/include/manifoldc.h",
+        "sha": "b7c01ca0c03166188cb999d40fa472bdde8150ad"
+      },
+      {
+        "filename": "bindings/c/manifoldc.cpp",
+        "sha": "9b48ed0a61f3a399cd28b41bdc0f26d02ba95afc"
+      },
+      {
+        "filename": "bindings/python/examples/all_apis.py",
+        "sha": "0e6927523a451e53841cf7099a23c8df2edd59f6"
+      },
+      {
+        "filename": "bindings/python/manifold3d.cpp",
+        "sha": "0d744f5015f4db2819661ae13952e9cb4f3b1cdd"
+      },
+      {
+        "filename": "bindings/wasm/bindings.cpp",
+        "sha": "f017a510adae7714816a11863b726ca079286c89"
+      },
+      {
+        "filename": "bindings/wasm/examples/worker.ts",
+        "sha": "0e287566708226c5d6afe5f1fa38174cda3a8cdc"
+      },
+      {
+        "filename": "bindings/wasm/manifold-encapsulated-types.d.ts",
+        "sha": "6dfec5be3ea5101a3708909b132bb1c51a46afe4"
+      },
+      {
+        "filename": "src/manifold/include/manifold.h",
+        "sha": "c3f056ea7e4becb3b03ee773ae0ce78264902358"
+      },
+      {
+        "filename": "src/manifold/src/constructors.cpp",
+        "sha": "427f82ace9a561e43094b7edb61f27b551051450"
+      },
+      {
+        "filename": "src/manifold/src/impl.h",
+        "sha": "496c95d2809b958f686804c4e7a79f0932edf4dc"
+      },
+      {
+        "filename": "src/manifold/src/manifold.cpp",
+        "sha": "0ea4d3511015e49cd41d4213ad1e889e71a406ea"
+      },
+      {
+        "filename": "src/manifold/src/smoothing.cpp",
+        "sha": "ed300a607ca74e145839623ca5da2bcd8c143c6b"
+      },
+      {
+        "filename": "src/utilities/include/vec.h",
+        "sha": "5409843d94a9c2445d0903dc40837e95bbcfb6f1"
+      },
+      {
+        "filename": "test/boolean_test.cpp",
+        "sha": "6705a7aece1eb8213d10a51ecb0eb4e256bd9925"
+      },
+      {
+        "filename": "test/manifold_test.cpp",
+        "sha": "643fddf217c636b626e5e520179487a0658b2816"
+      }
+    ],
+    "1139": [
+      {
+        "filename": "src/boolean_result.cpp",
+        "sha": "319262e82cad9c073d26ddc75d6144f60477e048"
+      },
+      {
+        "filename": "src/collider.h",
+        "sha": "f7402ef9616b9820b69046d7a76f6bea4fff41cb"
+      },
+      {
+        "filename": "src/csg_tree.cpp",
+        "sha": "761f987d948285c63ec4d3fd4b4ad785ca3ebff8"
+      },
+      {
+        "filename": "src/edge_op.cpp",
+        "sha": "692b92da807ac9276ef9c25e6493398031b5a5bc"
+      },
+      {
+        "filename": "src/face_op.cpp",
+        "sha": "ac274675fa03e4804172d067cf453087f478107b"
+      },
+      {
+        "filename": "src/impl.cpp",
+        "sha": "c2cfb7fa73c2b773b328071db3e4a842b58a0398"
+      },
+      {
+        "filename": "src/impl.h",
+        "sha": "254c007af3c7896f11a1e6f11a15c5327c5188f9"
+      },
+      {
+        "filename": "src/manifold.cpp",
+        "sha": "779ed7af8e76eb98f68d8e207d23d8f9ea8009c6"
+      },
+      {
+        "filename": "src/quickhull.cpp",
+        "sha": "d7e80695794e11769858f4d2e90094031797e8af"
+      },
+      {
+        "filename": "src/sdf.cpp",
+        "sha": "e325b00910077a1cadba0f609da055fb8fc45964"
+      },
+      {
+        "filename": "src/smoothing.cpp",
+        "sha": "3ec05571db94c61d0a809dfdc217a1afda56da7c"
+      },
+      {
+        "filename": "src/sort.cpp",
+        "sha": "1f43d3cbce02b44ffe457dfd155d3916968292a1"
+      },
+      {
+        "filename": "src/subdivision.cpp",
+        "sha": "74deb742a7f281a48bec5687ffed74e0053f1877"
+      },
+      {
+        "filename": "src/utils.h",
+        "sha": "0d80096c7d428bc13a08d09216ab823409d0b4eb"
+      },
+      {
+        "filename": "src/vec.h",
+        "sha": "888573a6755345d6af862564d6297840553d69e6"
+      }
+    ],
+    "1475": [
+      {
+        "filename": ".vscode/launch.json",
+        "sha": "a73933df647708d669acba3bdd28bed9c6ece3ca"
+      },
+      {
+        "filename": "include/manifold/common.h",
+        "sha": "b993fcb06eb35d68d5b1a3987b84fd604abdb690"
+      },
+      {
+        "filename": "include/manifold/manifold.h",
+        "sha": "b697b94022b1fddb6a355d6eeebad6a5b273a701"
+      },
+      {
+        "filename": "src/boolean_result.cpp",
+        "sha": "a035fa502d54d7afc0823e23a29f8b86ba3927a3"
+      },
+      {
+        "filename": "src/constructors.cpp",
+        "sha": "18ff2afb7057b1138ed6dc1e4ecbbf7464ced508"
+      },
+      {
+        "filename": "src/csg_tree.cpp",
+        "sha": "22e2598da0f8bd74086b63223222f8d18a880c57"
+      },
+      {
+        "filename": "src/edge_op.cpp",
+        "sha": "386b48edfa6402ecd9552f37f9a825414e877cda"
+      },
+      {
+        "filename": "src/impl.cpp",
+        "sha": "5c0769ab5d0a58659bb8fe064374e197f1cf6b8a"
+      },
+      {
+        "filename": "src/impl.h",
+        "sha": "b02b62e69f38e5176ab6430cca82de35089d6ae0"
+      },
+      {
+        "filename": "src/manifold.cpp",
+        "sha": "5683195c42fef06c34635574d156a3058dec2864"
+      },
+      {
+        "filename": "src/properties.cpp",
+        "sha": "0954abffc2d61e5999841bd7bc93c9c4e76397cf"
+      },
+      {
+        "filename": "src/quickhull.cpp",
+        "sha": "f564bc129f649abc02cfc2d392be82646fc37108"
+      },
+      {
+        "filename": "src/sdf.cpp",
+        "sha": "03e7de2929b470c67dbf6886c0708e5cfe6baec4"
+      },
+      {
+        "filename": "src/smoothing.cpp",
+        "sha": "3f2b0d69874adbdd381953e7a0f72b0799a0ee31"
+      },
+      {
+        "filename": "src/sort.cpp",
+        "sha": "8d7a1a255a948a8c035807290f54f94c4e80a6d7"
+      },
+      {
+        "filename": "src/subdivision.cpp",
+        "sha": "192247c39c829c51edc33cce220d33c40407b48f"
+      },
+      {
+        "filename": "test/boolean_test.cpp",
+        "sha": "5e1f9dc025f8b50ac975dd429d0233a81544e517"
+      },
+      {
+        "filename": "test/hull_test.cpp",
+        "sha": "7b2ba547c54efdc9fd919f31c75397b480f6aa45"
+      },
+      {
+        "filename": "test/manifold_test.cpp",
+        "sha": "8ee2ff2c38262add23ba72854aa860be208e6270"
+      },
+      {
+        "filename": "test/sdf_test.cpp",
+        "sha": "a801b56d05ec3d3c518e3f720017e9a60db81d38"
+      }
+    ],
+    "1709": [
+      {
+        "filename": "src/CMakeLists.txt",
+        "sha": "ee462cf75a2c5ab9042fdba4bec442a3c2fcf6f6"
+      },
+      {
+        "filename": "src/boolean3.cpp",
+        "sha": "db3c9f4da440437f23717ed0ee716522189b0b41"
+      },
+      {
+        "filename": "src/boolean_result.cpp",
+        "sha": "d4d398fc918f6f71b27bbf33dd67874a412c3782"
+      },
+      {
+        "filename": "src/constructors.cpp",
+        "sha": "d902ff78f7685acbb614c9908e29ec79e126bd1e"
+      },
+      {
+        "filename": "src/csg_tree.cpp",
+        "sha": "72db6541d21a4ea176fc79e4cec12d2d5a012b9c"
+      },
+      {
+        "filename": "src/edge_op.cpp",
+        "sha": "4e60b99eb91f30375545601c4395de766173727c"
+      },
+      {
+        "filename": "src/face_op.cpp",
+        "sha": "bbfdbc9f4e440d75f3bbdf9442a5b2421be76af0"
+      },
+      {
+        "filename": "src/impl.cpp",
+        "sha": "63132fd6e851d0493ad147057dbb5239c63e538c"
+      },
+      {
+        "filename": "src/impl.h",
+        "sha": "836788ac4f37862266af7864c7b983e36d928508"
+      },
+      {
+        "filename": "src/manifold.cpp",
+        "sha": "58da721fbe17c2b74e146b5d239352ea55653d35"
+      },
+      {
+        "filename": "src/mesh_fixes.h",
+        "sha": "46df8972cc592027c40bc67eb1483d66ff2c2466"
+      },
+      {
+        "filename": "src/minkowski.cpp",
+        "sha": "d6934b0524f26ebdfb360272eae16c5aac662f04"
+      },
+      {
+        "filename": "src/polygon.cpp",
+        "sha": "5f65e7aac8d52e60c366a50ef31a08b88dd190c2"
+      },
+      {
+        "filename": "src/polygon_internal.h",
+        "sha": "b29d7f85ca4eab6141c7c1f0e23d776c4d9bffc7"
+      },
+      {
+        "filename": "src/properties.cpp",
+        "sha": "289a119d7ae003f065bb9d048e7b1681674accf0"
+      },
+      {
+        "filename": "src/quickhull.cpp",
+        "sha": "580d814f82a80c68df371649437f8035fb240d33"
+      },
+      {
+        "filename": "src/shared.h",
+        "sha": "900b15a30ca2dd5416c63c8b27fc31998d3bfec0"
+      },
+      {
+        "filename": "src/smoothing.cpp",
+        "sha": "3315b3bf64864bb04cbbab53f8bd227b2835e98b"
+      },
+      {
+        "filename": "src/sort.cpp",
+        "sha": "16ba58522df3c171f86a487ce56a5a9b823010c2"
+      },
+      {
+        "filename": "src/subdivision.cpp",
+        "sha": "83a86f0c4fa5f94af1d3a92afb7a3b5d48ca5633"
+      }
+    ],
+    "1794": [
+      {
+        "filename": ".vscode/launch.json",
+        "sha": "539cfff69e86cb8320a8e3d1e60ea0d9749f69d5"
+      },
+      {
+        "filename": "include/manifold/manifold.h",
+        "sha": "1cb656ab464e16c2d6f067aa61b33d10e370105d"
+      },
+      {
+        "filename": "src/edge_op.cpp",
+        "sha": "83422c9c1ac25a8b92f417c14470f40c5caa6948"
+      },
+      {
+        "filename": "src/impl.h",
+        "sha": "08b384ba1e1a9c7528a0533a348a8bf33039250b"
+      },
+      {
+        "filename": "src/manifold.cpp",
+        "sha": "bca1ecc520c661a61af46d0f1cccb1ea3982b109"
+      },
+      {
+        "filename": "src/properties.cpp",
+        "sha": "85c7861f14dd6238940936ab3f5925f93098d401"
+      },
+      {
+        "filename": "src/smoothing.cpp",
+        "sha": "ef276b2e0b4cabec95a327179bdf72eec3e3b2eb"
+      },
+      {
+        "filename": "test/CMakeLists.txt",
+        "sha": "f55b5c2361fac2296a3f9948cb23182ba0e22deb"
+      },
+      {
+        "filename": "test/boolean_test.cpp",
+        "sha": "1f3caf0c311e9a571a7db7ac574377958506bbbf"
+      },
+      {
+        "filename": "test/context_test.cpp",
+        "sha": "64519bb03ecf71aad10b76311cd2ba94706f4b2c"
+      },
+      {
+        "filename": "test/cross_section_complex_test.cpp",
+        "sha": "ff20f76c1da6e05a724cf4ef44e859fbe5ca19a6"
+      },
+      {
+        "filename": "test/cross_section_test.cpp",
+        "sha": "8d3da22957aa8706a4850e10a2102d40d5f8d467"
+      },
+      {
+        "filename": "test/manifold_test.cpp",
+        "sha": "a8dbcf3a644dd9218680cb07d54e2b6582495db2"
+      },
+      {
+        "filename": "test/measurement_test.cpp",
+        "sha": "b4cbeac34cd4ddc643cc221e43419c9fa42ea704"
+      },
+      {
+        "filename": "test/smooth_test.cpp",
+        "sha": "5232b13437812eeef92b12340e8f994249c88021"
+      }
+    ],
+    "detail_0": [
+      {
+        "filename": "src/manifold/src/smoothing.cpp",
+        "sha": "77924baacd6a9620417638490b7ed3b3a51561b5"
+      },
+      {
+        "filename": "test/sdf_test.cpp",
+        "sha": "23257ec3c26311a33958da405480d0c2af070491"
+      }
+    ],
+    "detail_1": [],
+    "detail_2": [],
+    "detail_3": [
+      {
+        "filename": "src/impl.h",
+        "sha": "4ac55667a465286bfa7308f64acd74a84fe919f6"
+      },
+      {
+        "filename": "test/smooth_test.cpp",
+        "sha": "92930466f82bb61e97cb3c72b6dee89f83d5bb76"
+      }
+    ],
+    "detail_4": [
+      {
+        "filename": ".vscode/settings.json",
+        "sha": "65678ec503af832e403e7deb5dfdb5025c46bf0a"
+      },
+      {
+        "filename": "src/manifold/src/properties.cpp",
+        "sha": "8bd33cddf1a5ae4d64c58502078218b35e4e1505"
+      },
+      {
+        "filename": "src/manifold/src/smoothing.cpp",
+        "sha": "433432ffc8a984d842da19c124c5235dbbfc2f05"
+      },
+      {
+        "filename": "src/manifold/src/subdivision.cpp",
+        "sha": "195360ce396a244217dcd3a78fea0152c5e1dcd8"
+      },
+      {
+        "filename": "src/sdf/include/sdf.h",
+        "sha": "1bf6ad399d0b8a899a62ed3c2b14a89e3ffff8e2"
+      },
+      {
+        "filename": "src/sdf/src/sdf.cpp",
+        "sha": "8f2b904f162f6213d516c565d23e2492d9998a06"
+      },
+      {
+        "filename": "test/smooth_test.cpp",
+        "sha": "17de2f458a0806dbb3bb3d89a80977098ce33ec9"
+      }
+    ],
+    "additional_0": [
+      {
+        "filename": "src/csg_tree.cpp",
+        "sha": "298216175a4e8e50bd6430774929dafc8a2b39f7"
+      },
+      {
+        "filename": "src/csg_tree.h",
+        "sha": "e0c290fb4d8c00eb75eca5a0367ee17074db0c5e"
+      }
+    ],
+    "additional_1": [],
+    "additional_2": [],
+    "additional_3": [
+      {
+        "filename": ".github/workflows/deploy.yml",
+        "sha": "72e5002dde344c0ff6253278cb28029e27b8bf72"
+      },
+      {
+        "filename": ".vscode/settings.json",
+        "sha": "b9b8884876ef211a7f683e9b9a569f3f866ac3d8"
+      },
+      {
+        "filename": "include/manifold/common.h",
+        "sha": "10f89eedf2373c70d9d0a55c94ef62172d9c9d0a"
+      },
+      {
+        "filename": "src/csg_tree.cpp",
+        "sha": "f423cd1512d5f756d7c9edbd3efb9f01188a482f"
+      },
+      {
+        "filename": "src/edge_op.cpp",
+        "sha": "9ac5a10a389073e9f1a6b809a840413cd1b85e08"
+      },
+      {
+        "filename": "src/face_op.cpp",
+        "sha": "3f2cb2e84736cf6d074a704efc0fe8a5fcf3a5ad"
+      },
+      {
+        "filename": "src/impl.cpp",
+        "sha": "2796dbd4a82c90a65b5b687200acc4ebde0d4534"
+      },
+      {
+        "filename": "src/impl.h",
+        "sha": "0105e85aaec0eb034d378ba0ed5bdb242f117adc"
+      },
+      {
+        "filename": "src/manifold.cpp",
+        "sha": "82313b951051b21695e8ba0dd25bbc2959cce944"
+      },
+      {
+        "filename": "src/sdf.cpp",
+        "sha": "6a4441f993831a048519c4499feb1457ac7e4de4"
+      },
+      {
+        "filename": "test/boolean_complex_test.cpp",
+        "sha": "497edffd27c64a5a37f80f6985aa235a473ab20d"
+      },
+      {
+        "filename": "test/boolean_test.cpp",
+        "sha": "132645799313e479ffa5e0c055fbf10a16e5bcd8"
+      },
+      {
+        "filename": "test/hull_test.cpp",
+        "sha": "f8f8ba7f46df861879b01200451e05123c617775"
+      },
+      {
+        "filename": "test/manifold_test.cpp",
+        "sha": "29634205a1caa6a5d18a2d11db652d55cbe3fa96"
+      },
+      {
+        "filename": "test/properties_test.cpp",
+        "sha": "9f50991f0d09505f094e68e3e34cf2d9ab25fec3"
+      },
+      {
+        "filename": "test/sdf_test.cpp",
+        "sha": "9d4c9339ed7be0fbeb3253eb1249d5b8084ff5af"
+      },
+      {
+        "filename": "test/smooth_test.cpp",
+        "sha": "6d0c3d2628d96716e034b91c3c010f1a30f970e1"
+      }
+    ],
+    "additional_4": [
+      {
+        "filename": "bindings/c/conv.cpp",
+        "sha": "53ce8b66cb58f93fafdd1a69255f369414a23f77"
+      },
+      {
+        "filename": "bindings/c/include/manifold/types.h",
+        "sha": "7bacf0ac3df92016e1958e198745fb0e671fb5b3"
+      },
+      {
+        "filename": "bindings/python/manifold3d.cpp",
+        "sha": "9aa93f2f6bd9a0b4375f9eea5f77e971ba9a26a0"
+      },
+      {
+        "filename": "bindings/wasm/bindings.cpp",
+        "sha": "c17cdb9bd499afbfe694474dccafe44a3ea7f46b"
+      },
+      {
+        "filename": "bindings/wasm/bindings.js",
+        "sha": "68735db17115912324506bcc3dd618fc23daf75e"
+      },
+      {
+        "filename": "bindings/wasm/helpers.cpp",
+        "sha": "b4adf6553d036437b9af1178786bf259d44a3650"
+      },
+      {
+        "filename": "bindings/wasm/manifold-global-types.d.ts",
+        "sha": "18f713e147afe8c151da8171fbb69f9a82e73805"
+      },
+      {
+        "filename": "bindings/wasm/package.json",
+        "sha": "5737bf9ecd56be7ec1b2fb984a183b53dd713048"
+      },
+      {
+        "filename": "cmake/manifoldDeps.cmake",
+        "sha": "bf51371ad0c512ec9661270c8c5bb4f785c535b4"
+      },
+      {
+        "filename": "include/manifold/manifold.h",
+        "sha": "e0e4aca27a29c65102dd517172f28ca0bd8b8079"
+      },
+      {
+        "filename": "src/impl.h",
+        "sha": "ff9617c909065797a29d03422f3bd62ba71e25da"
+      },
+      {
+        "filename": "src/manifold.cpp",
+        "sha": "b515a67973343af2de1c5616982a426a02abb19c"
+      },
+      {
+        "filename": "src/shared.h",
+        "sha": "61486cbcd9b0564a16059c26005eba06d2ae730b"
+      },
+      {
+        "filename": "src/smoothing.cpp",
+        "sha": "7e86b6e99cdd840ba68f40c294996d1092b60625"
+      },
+      {
+        "filename": "test/manifold_test.cpp",
+        "sha": "6b5a66c47c28ae02ca11cd9a7213a2fe3abf8ac1"
+      },
+      {
+        "filename": "test/sdf_test.cpp",
+        "sha": "fdcb428561e0f25384ccdcc7cd72af5282f91cbe"
+      },
+      {
+        "filename": "test/smooth_test.cpp",
+        "sha": "155fab5400fc1186781ded5d1f5a5baaaee2da65"
+      }
+    ],
+    "scope_0": [
+      {
+        "filename": "bindings/c/include/manifold/manifoldc.h",
+        "sha": "cb04f634c410564a4f0f90f040f270ccb8ed5702"
+      },
+      {
+        "filename": "bindings/c/manifoldc.cpp",
+        "sha": "bc8a020693aad5bd6a457befccc5443c2082bc38"
+      },
+      {
+        "filename": "bindings/python/manifold3d.cpp",
+        "sha": "867237ac76d340d8f8217494062ffab318c18477"
+      },
+      {
+        "filename": "bindings/wasm/bindings.cpp",
+        "sha": "deac51de049cb2b4cb71a2dea0020ddc22a7b298"
+      },
+      {
+        "filename": "bindings/wasm/bindings.js",
+        "sha": "c9c004f9e7702b952b06ec4e21a672bdca848081"
+      },
+      {
+        "filename": "bindings/wasm/manifold-encapsulated-types.d.ts",
+        "sha": "5f0e33c784e0be29df6f22eb25eb49e2b7dde4d3"
+      },
+      {
+        "filename": "include/manifold/manifold.h",
+        "sha": "d9e856650715683fe73fcced821642c2ecafeda9"
+      },
+      {
+        "filename": "include/manifold/mesh.h",
+        "sha": "f1be043519a93ce2cc6b3a203c28fe5bcd496bb5"
+      },
+      {
+        "filename": "src/boolean_result.cpp",
+        "sha": "d6b0c88d0e9a34a043a3b12449b49da41d2fd82e"
+      },
+      {
+        "filename": "src/csg_tree.cpp",
+        "sha": "ea5d06a404b5bed70604747eca36225fae95a531"
+      },
+      {
+        "filename": "src/impl.cpp",
+        "sha": "193988eb321964430dbd15001884cd71f9454860"
+      },
+      {
+        "filename": "src/impl.h",
+        "sha": "b532b325099c09740f0cbc507c9a3504f9f310ff"
+      },
+      {
+        "filename": "src/manifold.cpp",
+        "sha": "213ff23b36398e8a9dc7daf0bdcd1c8cfe4e4874"
+      },
+      {
+        "filename": "src/smoothing.cpp",
+        "sha": "3cb28848da98c7559c89150dcde023d79f85d189"
+      },
+      {
+        "filename": "src/sort.cpp",
+        "sha": "a15a49aa04a78a65879b22a07a7134b027b16d4a"
+      },
+      {
+        "filename": "test/manifold_test.cpp",
+        "sha": "cf3f0a087eb9e00f91a5fada1458fa0b0dc4a150"
+      },
+      {
+        "filename": "test/manifoldc_test.cpp",
+        "sha": "aec5f6b3bc6bf906bc8e5a9cf390e422064f5c70"
+      },
+      {
+        "filename": "test/properties_test.cpp",
+        "sha": "bb48e4668bfe9527ad7f871f18c9a24229436136"
+      },
+      {
+        "filename": "test/test_main.cpp",
+        "sha": "b8328dcb0456a67de1c25ef8d3a7b9d706d2d8fe"
+      }
+    ],
+    "scope_1": [
+      {
+        "filename": "src/constructors.cpp",
+        "sha": "46d31df6ab5b688d76950a9ee2efcd34bf0cfc0b"
+      },
+      {
+        "filename": "test/manifold_test.cpp",
+        "sha": "1e5481df57c9e249deabf509445e8de96536ecc9"
+      }
+    ],
+    "scope_2": [
+      {
+        "filename": "bindings/python/manifold3d.cpp",
+        "sha": "c92f93e928cb4ebd985e2ef875710666b166c216"
+      },
+      {
+        "filename": "bindings/wasm/manifold-encapsulated-types.d.ts",
+        "sha": "ac639ddb6d95a306d6f8aca91357ff8a9f661dbd"
+      },
+      {
+        "filename": "include/manifold/mesh.h",
+        "sha": "703c9e649b310745b0db1dc79ae2430c37d0e18d"
+      },
+      {
+        "filename": "src/constructors.cpp",
+        "sha": "4f81c0c56c62ce43a59633266510340ae2e5768b"
+      },
+      {
+        "filename": "src/impl.h",
+        "sha": "6540ecad6d2ba84bfab06de8c7404dcb0cf05045"
+      },
+      {
+        "filename": "src/manifold.cpp",
+        "sha": "be4ce28bd383eafdb565ca3e6a03e4d829bcb18a"
+      },
+      {
+        "filename": "src/polygon.cpp",
+        "sha": "81940d5bc7a6b0bba14780f46686eb2d0961e73f"
+      },
+      {
+        "filename": "src/sdf.cpp",
+        "sha": "494b5db598a14c8ab03e6195de8c6055e225b77b"
+      },
+      {
+        "filename": "src/smoothing.cpp",
+        "sha": "63497e2c29adcdd00ed836b9cd10ab82a8f1afb4"
+      },
+      {
+        "filename": "test/manifold_test.cpp",
+        "sha": "18b6c23f799c8327bfb444988e9b5f8af1abbb70"
+      },
+      {
+        "filename": "test/manifoldc_test.cpp",
+        "sha": "ca0f8789e0a5a3ac66123026aa1e5ab3d5cd311b"
+      },
+      {
+        "filename": "test/polygon_test.cpp",
+        "sha": "3a5894a687501779f0756c3863d0def543500b39"
+      },
+      {
+        "filename": "test/properties_test.cpp",
+        "sha": "682ca7d413ed1c886c7639b402f54d77a4290d77"
+      },
+      {
+        "filename": "test/sdf_test.cpp",
+        "sha": "18f02662303486ef85e2094e0546497e99b9a0f2"
+      },
+      {
+        "filename": "test/smooth_test.cpp",
+        "sha": "5cc45c89e3a76302e3960fe4c76515a9a03bbb08"
+      }
+    ]
+  },
+  "full_audit_archive_path": "audit/manifold-compose-dedup.json"
+}

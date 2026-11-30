@@ -1,0 +1,11 @@
+[
+{"name":"mixed_pending_union","geometry_hash":"3042664593851777353","tangent_hash":"7158798700698664829","triangles":156,"vertices":84,"volume":26.041451884327387,"area":62.618706224143672},
+{"name":"mixed_pending_refine3","geometry_hash":"1642126518586291257","tangent_hash":"5187598658539770339","triangles":1404,"vertices":708,"volume":29.811953596954787,"area":66.867306059064902},
+{"name":"mixed_pending_refine_length","geometry_hash":"14072056936113363203","tangent_hash":"5187598658539770339","triangles":3000,"vertices":1506,"volume":30.066310454274031,"area":67.148844711232826},
+{"name":"smooth_pending_union","geometry_hash":"15624188448502598258","tangent_hash":"4371478806328651786","triangles":144,"vertices":76,"volume":25.041451884327387,"area":56.618706224143672},
+{"name":"smooth_pending_refine3","geometry_hash":"16590408198937659462","tangent_hash":"5187598658539770339","triangles":1296,"vertices":652,"volume":28.811953596954787,"area":60.867306059064909},
+{"name":"smooth_pending_refine_length","geometry_hash":"15118712141688172503","tangent_hash":"5187598658539770339","triangles":2688,"vertices":1348,"volume":29.066310454274028,"area":61.148844711232826},
+{"name":"explicit_zero_union","geometry_hash":"11208420576445967795","tangent_hash":"14638849458229879992","triangles":36,"vertices":24,"volume":3,"area":18},
+{"name":"explicit_zero_refine3","geometry_hash":"13344895720260748347","tangent_hash":"5187598658539770339","triangles":324,"vertices":168,"volume":3.0000000000000004,"area":18},
+{"name":"explicit_zero_refine_length","geometry_hash":"6185272942506106280","tangent_hash":"5187598658539770339","triangles":936,"vertices":474,"volume":3,"area":18}
+]

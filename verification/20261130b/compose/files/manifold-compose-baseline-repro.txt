@@ -1,0 +1,3 @@
+parts 1 tangent scalars 0 triangles 108 status 0 position/property y-z error 0
+parts 2 tangent scalars 288 triangles 216 status 0 position/property y-z error 0.22222222222222224
+parts 3 tangent scalars 432 triangles 324 status 0 position/property y-z error 0.22222222222222224

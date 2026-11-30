@@ -1,0 +1,77 @@
+{
+  "repository": "elalish/manifold",
+  "profile_group": "Latest verified top-30 contributor positions",
+  "status": "source_branch_ready_pr_creation_forbidden",
+  "title": "fix: preserve linear refinement when joining faceted meshes",
+  "source_sha": "d91ea1cbbc1acc515a0adcc7f19615778f2cdba9",
+  "local_tested_sha": "42cd735caf2410a67b6bafd2b09ba6d43774293a",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "tree_sha": "fdd59009ddff22c9f2bc92606d08efbda4fe699a",
+  "branch": "fix/compose-absent-tangents-20261130b",
+  "source_url": "https://github.com/Afloat16/manifold/commit/d91ea1cbbc1acc515a0adcc7f19615778f2cdba9",
+  "compare_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:fix/compose-absent-tangents-20261130b",
+  "prefilled_pr_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:fix/compose-absent-tangents-20261130b?expand=1&title=fix%3A%20preserve%20linear%20refinement%20when%20joining%20faceted%20meshes&body=%23%23%20Problem%0A%0A%60CsgLeafNode%3A%3ACompose%60%20allocates%20a%20full%2C%20zero-filled%20tangent%20array%20even%20when%20every%20input%20has%20no%20tangents.%20Tangent-array%20presence%20selects%20the%20Bezier%20path%20in%20%60Refine%60%2C%20so%20joining%20disjoint%20faceted%20meshes%20changes%20subsequent%20refinement%20from%20linear%20interpolation%20to%20zero-weight%20Bezier%20interpolation.%20Vertex%20properties%20still%20use%20linear%20barycentric%20interpolation.%0A%0AA%20public-API%20reproduction%20assigns%20position%20coordinates%20as%20three%20properties%20on%20a%20unit%20cube%2C%20joins%20two%20copies%20translated%20along%20x%2C%20and%20calls%20%60Refine(3)%60.%20The%20maximum%20y%2Fz%20position-versus-property%20discrepancy%20is%200.22222222222222224%20on%20the%20base%20and%200%20after%20this%20change.%20Refining%20one%20unjoined%20cube%20has%20zero%20discrepancy%20on%20both%20versions.%0A%0A%23%23%20Change%0A%0AAllocate%20combined%20tangents%20only%20when%20at%20least%20one%20input%20supplies%20them%2C%20and%20skip%20copying%20absent%20input%20arrays.%20This%20preserves%20the%20absence%20that%20selects%20linear%20refinement%20and%20avoids%20creating%2Fexporting%20unused%20tangent%20storage.%0A%0AProvided%20tangent%20arrays%2C%20including%20explicitly%20supplied%20all-zero%20arrays%2C%20retain%20their%20existing%20behavior.%20Mixed%20smooth%2Ffaceted%20inputs%20still%20use%20the%20existing%20full-array%20path%3B%20this%20change%20does%20not%20redefine%20how%20missing%20tangents%20are%20interpreted%20within%20that%20mixed%20path.%0A%0A%23%23%20Validation%0A%0AAgainst%20master%20%60a945474eafae5e64c47d3a809d52be556985c607%60%3A%0A%0A-%20The%20new%20linear-refinement%20regression%20fails%20on%20the%20base%20and%20passes%20after%20the%20fix.%20It%20covers%20cubes%2C%20rotated%2Fmirrored%20cubes%2C%20a%20tetrahedron%2C%202%2F4%20components%20plus%20an%20empty%20input%2C%20pending%2Fevaluated%20translations%2C%20both%20mesh%20export%20types%2C%20%60Refine%60%2C%20%60RefineToLength%60%2C%20%60RefineToTolerance%60%2C%20properties%2C%20volume%2C%20area%2C%20and%20input%20immutability.%0A-%20The%20explicit-zero-tangent%20control%20passes%20on%20both%20versions.%0A-%20**360%20native%20tests%20pass**%20with%20%60--gtest_filter%3D'Manifold.*%3ASmooth.*%3ABoolean.*%3ABooleanComplex.*%3AContext.*%3AProperties.*'%60.%0A-%20**146%20Python%20binding%20tests%20pass%2C%201%20skips**.%0A-%20Nine%20additional%20public-API%20controls%20compare%20complete%20exported%20mesh%20fields%2C%20including%20tangent%20values%20and%20metadata%2C%20for%20mixed%2C%20all-smooth%2C%20and%20explicit-zero%20inputs%20before%20and%20after%20refinement.%20All%20match%20the%20base%20exactly.%0A-%20Formatting%20and%20%60git%20diff%20--check%60%20pass.%0A%0A%23%23%23%20Memory%20and%20timing%0A%0AGCC%2014.2%2C%20Release%2C%20%60MANIFOLD_PAR%3DOFF%60%2C%20CPU%20affinity%208.%20Eleven%20public%20workloads%2C%20five%20fresh%20alternating%20base%2Fcandidate%20process%20pairs%2C%20two%20warmups%20and%20eleven%20measured%20repetitions%20per%20timing%20process.%20Timed%20work%20is%20a%20fresh%20%60BatchBoolean(Add)%60%20evaluation%20plus%20full%20%60GetMeshGL64%60%20export%20from%20already%20resolved%20input%20meshes.%20Complete%20exported%20geometry%2Fproperties%2Ftopology%2Frun%20metadata%20match%2C%20apart%20from%20the%20intentionally%20absent%20tangent%20array%3B%20input%20arrays%20remain%20unchanged.%0A%0AFor%20eight%20disjoint%20faceted%20spheres%20with%2065%2C536%20total%20triangles%2C%20exported%20tangent%20doubles%20fall%20from%20786%2C432%20to%20zero.%20Separate%20fresh-process%20memory%20runs%20(one%20union%2Fexport%2C%20no%20warmup%2C%20five%20pairs)%20measure%20median%20Linux%20peak%20RSS%20through%20input%20construction%20and%20union%2Fexport%20at%20**43%2C956%20-%3E%2032%2C432%20KiB**%2C%20a%20reduction%20of%2011%2C524%20KiB%20(26.2%25).%20The%20all-smooth%20control%20is%20essentially%20unchanged%3A%2015%2C348%20-%3E%2015%2C344%20KiB.%0A%0AMedian%20timing%2C%20in%20microseconds%3A%0A%0A%7C%20Workload%20%7C%20Base%20%7C%20Candidate%20%7C%0A%7C%20---%20%7C%20---%3A%20%7C%20---%3A%20%7C%0A%7C%20Eight%20faceted%20spheres%2C%2065%2C536%20triangles%20%7C%2021%2C138.170%20%7C%2017%2C603.044%20%7C%0A%7C%2032%20faceted%20spheres%2C%2065%2C536%20triangles%20%7C%2022%2C092.517%20%7C%2017%2C474.331%20%7C%0A%7C%20128%20disjoint%20cubes%20%7C%20343.924%20%7C%20288.586%20%7C%0A%7C%20Two%20small%20faceted%20spheres%20%7C%20172.720%20%7C%20180.313%20%7C%0A%7C%20Eight%20smooth%20spheres%20%7C%204%2C870.201%20%7C%204%2C792.307%20%7C%0A%7C%20Eight%20mixed%20smooth%2Ffaceted%20spheres%20%7C%204%2C553.918%20%7C%204%2C877.711%20%7C%0A%7C%20Four%20overlapping%20cubes%20%7C%20776.648%20%7C%20830.373%20%7C%0A%0AThe%20smaller%20faceted%2C%20mixed%2C%20and%20overlapping%20controls%20are%20slower%20by%204.4%25%2C%207.1%25%2C%20and%206.9%25%2C%20respectively.%20These%20measurements%20support%20the%20absent-tangent%20memory%20saving%20in%20this%20workload%2C%20not%20a%20general%20Boolean%20speedup.%20Parallel%20builds%20and%20other%20platforms%20were%20not%20benchmarked.%0A",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "changed_files": [
+    "src/csg_tree.cpp",
+    "test/smooth_test.cpp"
+  ],
+  "benefit": "Preserve absence of tangents when composing ordinary faceted meshes, restoring linear refinement and vertex-property alignment; avoid unused tangent allocation/export.",
+  "baseline_reproduction": "Two disjoint position-property cubes refined by 3: maximum y/z position-property error 0.22222222222222224.",
+  "candidate_reproduction": "Same public calls: error 0 and no tangent array.",
+  "verification": {
+    "native_passed": 360,
+    "python_passed": 146,
+    "python_skipped": 1,
+    "baseline_new_regression": "1 failed, 1 control passed",
+    "complete_mixed_smooth_explicit_zero_controls": 9,
+    "timing_workloads": 11,
+    "fresh_process_pairs": 5,
+    "memory_fresh_process_pairs_per_case": 5,
+    "all_existing_tangents_and_geometry_metadata_equal": true,
+    "library_sha256": "8cc8a27d6a9e75b6d86760a48cc2d68eeb615c25b2fab5de9ec5a9e958fd1d3e"
+  },
+  "peak_rss": {
+    "scope": "separate fresh Linux process through input construction and one union/export; five pairs",
+    "plain_spheres_base_kib": 43956,
+    "plain_spheres_candidate_kib": 32432,
+    "smooth_control_base_kib": 15348,
+    "smooth_control_candidate_kib": 15344
+  },
+  "limitations": [
+    "Mixed smooth/faceted path retains existing semantics; explicitly provided zero arrays remain present.",
+    "Small faceted timing +4.4%, mixed +7.1%, overlapping control +6.9%; no general Boolean speed claim.",
+    "Release sequential Linux GCC14.2 build; parallel/platform variants not benchmarked."
+  ],
+  "dedup": {
+    "file": "manifold-compose-dedup.json",
+    "author_prs": 83,
+    "fork_branches": 134,
+    "distinct_heads": 132,
+    "compose_source_variants": 3,
+    "conclusion": "No prior same implementation found; all audited fork heads unconditionally allocate combined tangent arrays."
+  },
+  "open_cap": {
+    "actual_open": 3,
+    "effective_cap": 20,
+    "prior_reserved_sources": 5,
+    "including_this_source": 9
+  },
+  "body_file": "manifold-compose-pr-body.md",
+  "prefill_file": "manifold-compose-prefilled-url.txt",
+  "summary_file": "manifold-compose-summary-final.json",
+  "pr_url": null,
+  "pr_creation_error": {
+    "error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
+    "error_code": "FORBIDDEN",
+    "error_data": {
+      "message": "Resource not accessible by integration",
+      "documentation_url": "https://docs.github.com/rest/pulls/pulls#create-a-pull-request",
+      "status": "403"
+    }
+  },
+  "merged": false
+}
