@@ -1,0 +1,70 @@
+{
+  "repository": "elalish/manifold",
+  "profile_group": "Latest verified top-30 contributor positions",
+  "status": "source_branch_ready_pr_creation_pending",
+  "title": "perf: skip property deduplication for shared topology",
+  "source_sha": "57864adcd89e899a234ea0cc2d4f9664d4522cb4",
+  "local_tested_sha": "d670459aa84ca408c074948641d6a039b9a5ac0f",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "tree_sha": "872d3b766683c214735d30bd9bde8583929f8864",
+  "branch": "perf/shared-property-import-20261130b",
+  "source_url": "https://github.com/Afloat16/manifold/commit/57864adcd89e899a234ea0cc2d4f9664d4522cb4",
+  "compare_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/shared-property-import-20261130b",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "changed_files": [
+    "src/impl.cpp"
+  ],
+  "benefit": "Skip the entire duplicate-property graph when shared property topology proves every eligible union is an identity; avoid graph/label allocation and relabeling.",
+  "baseline_reproduction": "Complete public import of 32768-triangle indexed sphere with 3 shared normal/color channels requests 20017436 malloc/calloc/realloc bytes in 62 calls.",
+  "candidate_reproduction": "Same public import requests 18968828 bytes in 58 calls; 1048608 bytes (5.24%) fewer cumulative requests; complete exported arrays and metadata unchanged.",
+  "verification": {
+    "native_passed": 358,
+    "python_passed": 146,
+    "python_skipped": 1,
+    "native_scope": "Manifold.*:Smooth.*:Boolean.*:BooleanComplex.*:Context.*:Properties.*",
+    "public_workloads": 17,
+    "fresh_process_pairs": 5,
+    "warmups": 2,
+    "repetitions": 11,
+    "all_full_exports_byte_identical": true,
+    "inputs_unchanged": true,
+    "library_sha256": "d8d803f31cc994bd60792a018908c3c85d40a0f299864ee32f4bdda239499028",
+    "allocation_scope": "Complete public constructor plus Status, glibc malloc/calloc/realloc cumulative requested bytes; includes C++ new. Not peak RSS or live heap size."
+  },
+  "limitations": [
+    "No general speed claim: 8192-triangle smooth-normal control +4.5%, last-triangle color-seam control +3.2%; all final timings retained.",
+    "Release sequential Linux GCC14.2 build; parallel builds, other allocators/platforms not benchmarked.",
+    "This performance change preserves existing outputs; no functional baseline failure is claimed."
+  ],
+  "dedup": {
+    "files": [
+      "manifold-import-dedup.json",
+      "manifold-import-dedup-1147.json",
+      "manifold-dedupe-props-fork-variants.json",
+      "manifold-dedupe-caller-fork-variants.json"
+    ],
+    "author_prs": 83,
+    "fork_branches": 135,
+    "distinct_heads": 133,
+    "function_variants": 1,
+    "caller_region_variants": 7,
+    "upstream_pr_full_diffs": 17,
+    "conclusion": "No same whole-pass precheck found. Historical #1092 per-edge prop0==prop1 branch still constructs/relabels the whole graph and is not being reintroduced."
+  },
+  "open_cap": {
+    "actual_open": 3,
+    "effective_cap": 20,
+    "prior_reserved_sources": 6,
+    "including_this_source": 10
+  },
+  "body_file": "manifold-import-pr-body.md",
+  "prefill_file": "manifold-import-prefilled-url.txt",
+  "summary_file": "manifold-import-summary-final.json",
+  "allocation_file": "manifold-import-allocation-exact.json",
+  "pr_url": null,
+  "merged": false,
+  "prefilled_pr_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/shared-property-import-20261130b?expand=1&title=perf%3A+skip+property+deduplication+for+shared+topology&body=%23%23+Problem%0A%0A%60DedupePropVerts%28%29%60+builds+a+candidate+pair+array%2C+union-find+labels+and+a+property+remapping+even+when+an+indexed+input+already+shares+its+property+vertices.+In+that+case+every+eligible+pair+joins+an+index+to+itself%2C+so+these+allocations+and+relabeling+passes+cannot+change+the+mesh.%0A%0A%23%23+Change%0A%0AUse+the+existing+%60HasSimpleProps%28%29%60+predicate+before+allocating+the+deduplication+graph.+Its+same-mesh+endpoint+checks+establish+that+all+eligible+unions+are+self-unions.+Mesh+boundaries+remain+excluded+by+the+existing+deduplication+rule.+Inputs+with+discontinuous+property+indices+continue+through+the+original+comparison%2Funion%2Fremapping+path%3B+later+compaction+and+removal+of+unreferenced+vertices+are+unchanged.%0A%0A%23%23+Validation+and+allocation+measurements%0A%0AAgainst+master+%60a945474eafae5e64c47d3a809d52be556985c607%60%3A%0A%0A-+%2A%2A358+native+tests+pass%2A%2A+with+%60--gtest_filter%3D%27Manifold.%2A%3ASmooth.%2A%3ABoolean.%2A%3ABooleanComplex.%2A%3AContext.%2A%3AProperties.%2A%27%60.%0A-+%2A%2A146+Python+binding+tests+pass%2C+1+skips%2A%2A.%0A-+Seventeen+public+%60Manifold%28MeshGL%29%60+%2F+%60Manifold%28MeshGL64%29%60+workloads+cover+shared+smooth+normals%2C+colors%2C+empty+property+channels%2C+faceted+normals%2C+equal-attribute+triangle+soups+that+require+actual+deduplication%2C+multiple+runs%2C+unreferenced+attribute+vertices%2C+and+a+property+seam+on+either+the+first+or+last+triangle.+Complete+exported+arrays+and+metadata+compare+byte-for-byte+with+the+base%3B+input+arrays+remain+unchanged.%0A-+Formatting+and+%60git+diff+--check%60+pass.%0A%0AIn+a+separate+allocation-counting+run%2C+importing+a+32%2C768-triangle+indexed+sphere+with+three+shared+normal+or+color+channels+changes+cumulative+%60malloc%60%2F%60calloc%60%2F%60realloc%60+requests+from+%2A%2A20%2C017%2C436+to+18%2C968%2C828+bytes%2A%2A+and+from+%2A%2A62+to+58+calls%2A%2A.+This+removes+%2A%2A1%2C048%2C608+requested+bytes+%285.24%25%29+per+import%2A%2A.+The+counters+include+allocations+made+through+C%2B%2B+%60new%60%3B+these+are+cumulative+requests+during+the+complete+constructor+and+%60Status%28%29%60%2C+%2A%2Anot+peak+RSS+or+live+heap+size%2A%2A.+Inputs+requiring+actual+deduplication+and+inputs+without+properties+retain+their+allocation+counts+and+requested+bytes.%0A%0ATiming+context%3A+GCC+14.2%2C+Linux%2C+Release+%60-O3+-DNDEBUG%60%2C+%60MANIFOLD_PAR%3DOFF%60%2C+CPU+affinity+8%3B+five+fresh+alternating+base%2Fcandidate+process+pairs%2C+two+warmups+and+eleven+repetitions+per+process.+Input+preparation+and+export%2Fcomparison+are+outside+the+timed+complete+constructor+plus+%60Status%28%29%60.%0A%0A%7C+Workload+%7C+Base%2C+microseconds+%7C+Candidate%2C+microseconds+%7C%0A%7C+---+%7C+---%3A+%7C+---%3A+%7C%0A%7C+32%2C768+triangles%2C+shared+normals+%7C+23%2C081.862+%7C+22%2C628.719+%7C%0A%7C+32%2C768+triangles%2C+shared+colors+%7C+22%2C718.402+%7C+22%2C589.075+%7C%0A%7C+8%2C192+triangles%2C+shared+normals+%7C+5%2C427.087+%7C+5%2C671.995+%7C%0A%7C+32%2C768+triangles%2C+last-triangle+color+seam+%7C+22%2C966.740+%7C+23%2C694.310+%7C%0A%0AThe+smaller+shared-normal+and+late-seam+controls+are+slower+by+4.5%25+and+3.2%25%2C+respectively.+Timing+gains+are+modest+and+variable%3B+the+demonstrated+benefit+is+avoiding+the+unnecessary+graph+allocations+and+relabeling.+Parallel+builds%2C+other+allocators+and+other+platforms+were+not+benchmarked.%0A%0AReproduction+sources%2C+all+raw+results%2C+full+test+logs+and+the+historical+audit%3A+%5Bverification+archive%5D%28https%3A%2F%2Fgithub.com%2FAfloat16%2Fmanifold%2Ftree%2Fverification%2Fcore-improvements-20261130b%2Fverification%2F20261130b%2Fshared-property-import%29.%0A"
+}

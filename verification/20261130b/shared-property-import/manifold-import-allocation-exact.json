@@ -1,0 +1,177 @@
+{
+  "rows": [
+    {
+      "name": "smooth_normals_sphere_64",
+      "exact_equal": true,
+      "output_bytes": 98605,
+      "sha256": "cde64aa39994f470bf5e277e4927d76cea25ef63fbce0568b27273e66b27d1c7",
+      "baseline_malloc_calls": 62,
+      "candidate_malloc_calls": 58,
+      "baseline_requested_malloc_bytes": 1253276,
+      "candidate_requested_malloc_bytes": 1187708
+    },
+    {
+      "name": "smooth_normals_sphere_128",
+      "exact_equal": true,
+      "output_bytes": 393517,
+      "sha256": "772c97944ece814c6bda33ee35f02ce0fa49c7d6c5d131ecd36d65d149a0b331",
+      "baseline_malloc_calls": 62,
+      "candidate_malloc_calls": 58,
+      "baseline_requested_malloc_bytes": 5006108,
+      "candidate_requested_malloc_bytes": 4743932
+    },
+    {
+      "name": "smooth_normals_sphere_256",
+      "exact_equal": true,
+      "output_bytes": 1573165,
+      "sha256": "101f2a0931f3d14ab363d767db95dc4afef5533b2f6d8ce0fba60830c2b4760d",
+      "baseline_malloc_calls": 62,
+      "candidate_malloc_calls": 58,
+      "baseline_requested_malloc_bytes": 20017436,
+      "candidate_requested_malloc_bytes": 18968828
+    },
+    {
+      "name": "smooth_normals_sphere_256_float",
+      "exact_equal": true,
+      "output_bytes": 1573165,
+      "sha256": "c96b14aa40cd521d765a7fa178fdbfcf82352be5a3852938231e3efdb0fbd05e",
+      "baseline_malloc_calls": 62,
+      "candidate_malloc_calls": 58,
+      "baseline_requested_malloc_bytes": 20017428,
+      "candidate_requested_malloc_bytes": 18968820
+    },
+    {
+      "name": "colors_sphere_64",
+      "exact_equal": true,
+      "output_bytes": 98605,
+      "sha256": "24c21468c8e86ed108da209df3b29dc876f34fe7431f95bf5d2a7cf68e6b36f7",
+      "baseline_malloc_calls": 62,
+      "candidate_malloc_calls": 58,
+      "baseline_requested_malloc_bytes": 1253276,
+      "candidate_requested_malloc_bytes": 1187708
+    },
+    {
+      "name": "colors_sphere_256",
+      "exact_equal": true,
+      "output_bytes": 1573165,
+      "sha256": "3910ce16e02fb376e54902fe6571dad53e354fe7e963a380bb78b843b24e14f9",
+      "baseline_malloc_calls": 62,
+      "candidate_malloc_calls": 58,
+      "baseline_requested_malloc_bytes": 20017436,
+      "candidate_requested_malloc_bytes": 18968828
+    },
+    {
+      "name": "colors_cube",
+      "exact_equal": true,
+      "output_bytes": 877,
+      "sha256": "b2ccc6ac5a601a010a45e51500fda04d408a1e27b68c1602ad2f115bd5ca7b87",
+      "baseline_malloc_calls": 62,
+      "candidate_malloc_calls": 58,
+      "baseline_requested_malloc_bytes": 9668,
+      "candidate_requested_malloc_bytes": 9252
+    },
+    {
+      "name": "no_properties_sphere_256",
+      "exact_equal": true,
+      "output_bytes": 1179901,
+      "sha256": "b05a82e6d776606052451a84ad3c6fc587ea0edff0bce9a33d46a15fcc134ee8",
+      "baseline_malloc_calls": 54,
+      "candidate_malloc_calls": 54,
+      "baseline_requested_malloc_bytes": 18051208,
+      "candidate_requested_malloc_bytes": 18051208
+    },
+    {
+      "name": "no_properties_cube",
+      "exact_equal": true,
+      "output_bytes": 685,
+      "sha256": "eadfcf484105976e238b9a20dcbd0c4451495b264fd3e9dfea922b4870d2b1a1",
+      "baseline_malloc_calls": 54,
+      "candidate_malloc_calls": 54,
+      "baseline_requested_malloc_bytes": 8800,
+      "candidate_requested_malloc_bytes": 8800
+    },
+    {
+      "name": "faceted_normals_sphere_128",
+      "exact_equal": true,
+      "output_bytes": 1704109,
+      "sha256": "f42118320b596821733a65dc507eb3ba5eb3df270270310c86146488157d6023",
+      "baseline_malloc_calls": 65,
+      "candidate_malloc_calls": 65,
+      "baseline_requested_malloc_bytes": 8129536,
+      "candidate_requested_malloc_bytes": 8129536
+    },
+    {
+      "name": "faceted_normals_cube",
+      "exact_equal": true,
+      "output_bytes": 1901,
+      "sha256": "17f7ff27118e670de00748cb42d2fa4e1bdde5e0aa34ce9ecd3b57ae9303a258",
+      "baseline_malloc_calls": 65,
+      "candidate_malloc_calls": 65,
+      "baseline_requested_malloc_bytes": 12212,
+      "candidate_requested_malloc_bytes": 12212
+    },
+    {
+      "name": "equal_attributes_soup_128",
+      "exact_equal": true,
+      "output_bytes": 393517,
+      "sha256": "772c97944ece814c6bda33ee35f02ce0fa49c7d6c5d131ecd36d65d149a0b331",
+      "baseline_malloc_calls": 4173,
+      "candidate_malloc_calls": 4173,
+      "baseline_requested_malloc_bytes": 8288176,
+      "candidate_requested_malloc_bytes": 8288176
+    },
+    {
+      "name": "equal_attributes_soup_128_float",
+      "exact_equal": true,
+      "output_bytes": 393517,
+      "sha256": "735768e04c7144fb48ccd6e73f5bc392496ed1d11dba51f80a47a264d237da87",
+      "baseline_malloc_calls": 4173,
+      "candidate_malloc_calls": 4173,
+      "baseline_requested_malloc_bytes": 8288168,
+      "candidate_requested_malloc_bytes": 8288168
+    },
+    {
+      "name": "mixed_run_union_64",
+      "exact_equal": true,
+      "output_bytes": 173037,
+      "sha256": "0e14094fc034fe9c381d25504d680cab428de37c1ecb47eca2f083c1be67c2c0",
+      "baseline_malloc_calls": 64,
+      "candidate_malloc_calls": 64,
+      "baseline_requested_malloc_bytes": 2105204,
+      "candidate_requested_malloc_bytes": 2105204
+    },
+    {
+      "name": "unused_color_vertices_128",
+      "exact_equal": true,
+      "output_bytes": 393517,
+      "sha256": "0d055a0e0ed5e67f8100382c922f813c5a3c684ce1291cf37e16508962deacf1",
+      "baseline_malloc_calls": 62,
+      "candidate_malloc_calls": 58,
+      "baseline_requested_malloc_bytes": 5588536,
+      "candidate_requested_malloc_bytes": 5260792
+    },
+    {
+      "name": "first_triangle_color_seam_256",
+      "exact_equal": true,
+      "output_bytes": 1573357,
+      "sha256": "ca1ff0cc88a78c26e6096f85213a59cd3702d61e89063e3669fb3947dc360579",
+      "baseline_malloc_calls": 64,
+      "candidate_malloc_calls": 64,
+      "baseline_requested_malloc_bytes": 20476636,
+      "candidate_requested_malloc_bytes": 20476636
+    },
+    {
+      "name": "last_triangle_color_seam_256",
+      "exact_equal": true,
+      "output_bytes": 1573357,
+      "sha256": "7edc16dd92d6040ccba9cea3195434149a1d4cec967c66c861a877935c000e3b",
+      "baseline_malloc_calls": 64,
+      "candidate_malloc_calls": 64,
+      "baseline_requested_malloc_bytes": 20476636,
+      "candidate_requested_malloc_bytes": 20476636
+    }
+  ],
+  "all_full_exports_byte_identical": true,
+  "scope": "Separate process per variant, one allocation-counted public constructor after warmup and one timing/control call. glibc malloc/calloc/realloc cumulative requested bytes, including calls from C++ new; not live allocation size or peak RSS. Native single-threaded build.",
+  "exact_comparison": "Every complete MeshGL64 export is serialized with array lengths, compared byte-for-byte across baseline/candidate and SHA-256 recorded; reproducible temporary binary exports are then removed."
+}

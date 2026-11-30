@@ -1,0 +1,101 @@
+{
+  "sha": "57864adcd89e899a234ea0cc2d4f9664d4522cb4",
+  "node_id": "C_kwDOVX_B5NoAKDU3ODY0YWRjZDg5ZTg5OWEyMzRlYTBjYzJkNGY5NjY0ZDQ1MjJjYjQ",
+  "commit": {
+    "author": {
+      "name": "Afloat",
+      "email": "ShuffleMonkey@163.com",
+      "date": "2026-11-30T05:50:11Z"
+    },
+    "committer": {
+      "name": "Afloat",
+      "email": "ShuffleMonkey@163.com",
+      "date": "2026-11-30T05:50:11Z"
+    },
+    "message": "perf: skip property deduplication for shared topology",
+    "tree": {
+      "sha": "872d3b766683c214735d30bd9bde8583929f8864",
+      "url": "https://api.github.com/repos/Afloat16/manifold/git/trees/872d3b766683c214735d30bd9bde8583929f8864"
+    },
+    "url": "https://api.github.com/repos/Afloat16/manifold/git/commits/57864adcd89e899a234ea0cc2d4f9664d4522cb4",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/Afloat16/manifold/commits/57864adcd89e899a234ea0cc2d4f9664d4522cb4",
+  "html_url": "https://github.com/Afloat16/manifold/commit/57864adcd89e899a234ea0cc2d4f9664d4522cb4",
+  "comments_url": "https://api.github.com/repos/Afloat16/manifold/commits/57864adcd89e899a234ea0cc2d4f9664d4522cb4/comments",
+  "author": {
+    "login": "Afloat16",
+    "id": 132809511,
+    "node_id": "U_kgDOB-qDJw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Afloat16",
+    "html_url": "https://github.com/Afloat16",
+    "followers_url": "https://api.github.com/users/Afloat16/followers",
+    "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+    "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+    "repos_url": "https://api.github.com/users/Afloat16/repos",
+    "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "Afloat16",
+    "id": 132809511,
+    "node_id": "U_kgDOB-qDJw",
+    "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/Afloat16",
+    "html_url": "https://github.com/Afloat16",
+    "followers_url": "https://api.github.com/users/Afloat16/followers",
+    "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+    "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+    "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+    "repos_url": "https://api.github.com/users/Afloat16/repos",
+    "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "a945474eafae5e64c47d3a809d52be556985c607",
+      "url": "https://api.github.com/repos/Afloat16/manifold/commits/a945474eafae5e64c47d3a809d52be556985c607",
+      "html_url": "https://github.com/Afloat16/manifold/commit/a945474eafae5e64c47d3a809d52be556985c607"
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "additions": 4,
+    "deletions": 0
+  },
+  "files": [
+    {
+      "sha": "8bddba6d731e12ef8ef00b40d9711be7675581d5",
+      "filename": "src/impl.cpp",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "blob_url": "https://github.com/Afloat16/manifold/blob/57864adcd89e899a234ea0cc2d4f9664d4522cb4/src%2Fimpl.cpp",
+      "raw_url": "https://github.com/Afloat16/manifold/raw/57864adcd89e899a234ea0cc2d4f9664d4522cb4/src%2Fimpl.cpp",
+      "contents_url": "https://api.github.com/repos/Afloat16/manifold/contents/src%2Fimpl.cpp?ref=57864adcd89e899a234ea0cc2d4f9664d4522cb4",
+      "patch": "@@ -252,6 +252,10 @@ void Manifold::Impl::DedupePropVerts() {\n   const size_t numProp = NumProp();\n   if (numProp == 0) return;\n \n+  // Shared property indices within each mesh can only produce self-unions.\n+  // Skip allocating and relabeling the duplicate-property graph in that case.\n+  if (HasSimpleProps()) return;\n+\n   halfedge_.MakeUnique();\n   Vec<std::pair<int, int>> vert2vert(halfedge_.size(), {-1, -1});\n   for_each_n(autoPolicy(halfedge_.size(), 1e4), countAt(0), halfedge_.size(),"
+    }
+  ]
+}

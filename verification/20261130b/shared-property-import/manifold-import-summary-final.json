@@ -1,0 +1,1465 @@
+{
+  "fresh_process_pairs": 5,
+  "warmups": 2,
+  "repetitions_per_process": 11,
+  "affinity": [
+    8
+  ],
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "build": "GCC 14.2.0 Release MANIFOLD_PAR=OFF",
+  "timed_scope": "Complete public Manifold(MeshGL/MeshGL64) constructor plus Status; prepared input, validation and output export outside timing.",
+  "allocation_scope": "Separate constructor/Status sample after timing, instrumented C++ operator new/new[]. Cumulative requested bytes only; excludes malloc, aligned new, and is not peak RSS.",
+  "full_mesh_field_hashes_identical": true,
+  "input_arrays_unchanged": true,
+  "library_sha256": {
+    "baseline": "7accda78a084c08314fb66c749577cec8098457d43f9c161e31541929382b43d",
+    "candidate": "d8d803f31cc994bd60792a018908c3c85d40a0f299864ee32f4bdda239499028"
+  },
+  "workloads": [
+    {
+      "name": "smooth_normals_sphere_64",
+      "precision": 64,
+      "input_vertices": 1026,
+      "input_triangles": 2048,
+      "num_properties": 6,
+      "input_hash": "17427832599940458470",
+      "output_hash": "18204225166102753465",
+      "output_vertices": 1026,
+      "output_triangles": 2048,
+      "volume": 4.165136540084241,
+      "area": 12.527789772354899,
+      "median_us": {
+        "baseline": [
+          1407.02,
+          1487.951,
+          1490.812,
+          1356.611,
+          1516.883
+        ],
+        "candidate": [
+          1451.522,
+          1467.642,
+          1294.351,
+          1399.483,
+          1434.583
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          1408.419,
+          1488.974,
+          1500.096,
+          1365.778,
+          1518.121
+        ],
+        "candidate": [
+          1452.689,
+          1478.328,
+          1291.696,
+          1408.98,
+          1435.976
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          41608,
+          41608,
+          41608,
+          41608,
+          41608
+        ],
+        "candidate": [
+          25192,
+          25192,
+          25192,
+          25192,
+          25192
+        ]
+      },
+      "baseline_us": 1487.951,
+      "candidate_us": 1434.583,
+      "baseline_cpu_us": 1488.974,
+      "candidate_cpu_us": 1435.976,
+      "baseline_new_bytes": 41608,
+      "candidate_new_bytes": 25192,
+      "speedup": 1.0372010542436374,
+      "cpu_speedup": 1.0369073020719008
+    },
+    {
+      "name": "smooth_normals_sphere_128",
+      "precision": 64,
+      "input_vertices": 4098,
+      "input_triangles": 8192,
+      "num_properties": 6,
+      "input_hash": "1735742278885282207",
+      "output_hash": "16745541527950270900",
+      "output_vertices": 4098,
+      "output_triangles": 8192,
+      "volume": 4.18286022684788,
+      "area": 12.55670603238849,
+      "median_us": {
+        "baseline": [
+          5427.087,
+          5337.453,
+          5375.193,
+          5705.66,
+          5467.988
+        ],
+        "candidate": [
+          5671.995,
+          5704.095,
+          5392.617,
+          5823.663,
+          5378.909
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          5430.117,
+          5339.973,
+          5377.71,
+          5701.242,
+          5470.868
+        ],
+        "candidate": [
+          5674.222,
+          5707.185,
+          5395.064,
+          5826.716,
+          5381.559
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          163336,
+          163336,
+          163336,
+          163336,
+          163336
+        ],
+        "candidate": [
+          97768,
+          97768,
+          97768,
+          97768,
+          97768
+        ]
+      },
+      "baseline_us": 5427.087,
+      "candidate_us": 5671.995,
+      "baseline_cpu_us": 5430.117,
+      "candidate_cpu_us": 5674.222,
+      "baseline_new_bytes": 163336,
+      "candidate_new_bytes": 97768,
+      "speedup": 0.956821541626888,
+      "cpu_speedup": 0.9569800053646121
+    },
+    {
+      "name": "smooth_normals_sphere_256",
+      "precision": 64,
+      "input_vertices": 16386,
+      "input_triangles": 32768,
+      "num_properties": 6,
+      "input_hash": "13434576894680154279",
+      "output_hash": "10099914362979752481",
+      "output_vertices": 16386,
+      "output_triangles": 32768,
+      "volume": 4.187306671383784,
+      "area": 12.563953254677088,
+      "median_us": {
+        "baseline": [
+          23170.88,
+          23081.862,
+          23143.876,
+          22584.335,
+          22315.712
+        ],
+        "candidate": [
+          21922.66,
+          22628.719,
+          24159.445,
+          22632.131,
+          21752.381
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          23175.531,
+          23086.93,
+          23149.558,
+          22589.012,
+          22292.146
+        ],
+        "candidate": [
+          21927.068,
+          22633.484,
+          24152.491,
+          22636.137,
+          21756.887
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          650248,
+          650248,
+          650248,
+          650248,
+          650248
+        ],
+        "candidate": [
+          388072,
+          388072,
+          388072,
+          388072,
+          388072
+        ]
+      },
+      "baseline_us": 23081.862,
+      "candidate_us": 22628.719,
+      "baseline_cpu_us": 23086.93,
+      "candidate_cpu_us": 22633.484,
+      "baseline_new_bytes": 650248,
+      "candidate_new_bytes": 388072,
+      "speedup": 1.020025128245218,
+      "cpu_speedup": 1.0200342996243972
+    },
+    {
+      "name": "smooth_normals_sphere_256_float",
+      "precision": 32,
+      "input_vertices": 16386,
+      "input_triangles": 32768,
+      "num_properties": 6,
+      "input_hash": "17120463410166643909",
+      "output_hash": "3494524847257444351",
+      "output_vertices": 16386,
+      "output_triangles": 32768,
+      "volume": 4.187306671247927,
+      "area": 12.563953254417616,
+      "median_us": {
+        "baseline": [
+          23018.219,
+          21951.352,
+          22684.477,
+          23360.19,
+          23658.508
+        ],
+        "candidate": [
+          22380.571,
+          22199.704,
+          23758.258,
+          22570.702,
+          22279.715
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          23023.244,
+          21944.991,
+          22688.286,
+          23365.505,
+          23662.696
+        ],
+        "candidate": [
+          22385.556,
+          22204.908,
+          23762.105,
+          22575.164,
+          22284.069
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          650240,
+          650240,
+          650240,
+          650240,
+          650240
+        ],
+        "candidate": [
+          388064,
+          388064,
+          388064,
+          388064,
+          388064
+        ]
+      },
+      "baseline_us": 23018.219,
+      "candidate_us": 22380.571,
+      "baseline_cpu_us": 23023.244,
+      "candidate_cpu_us": 22385.556,
+      "baseline_new_bytes": 650240,
+      "candidate_new_bytes": 388064,
+      "speedup": 1.0284911408203123,
+      "cpu_speedup": 1.0284865830448884
+    },
+    {
+      "name": "colors_sphere_64",
+      "precision": 64,
+      "input_vertices": 1026,
+      "input_triangles": 2048,
+      "num_properties": 6,
+      "input_hash": "12200310267394738874",
+      "output_hash": "2108588826652029137",
+      "output_vertices": 1026,
+      "output_triangles": 2048,
+      "volume": 4.165136540084241,
+      "area": 12.527789772354899,
+      "median_us": {
+        "baseline": [
+          1358.951,
+          1185.948,
+          1401.992,
+          1385.581,
+          1173.122
+        ],
+        "candidate": [
+          1277.53,
+          1246.648,
+          1236.036,
+          1245.002,
+          1221.895
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          1360.704,
+          1186.711,
+          1403.583,
+          1388.226,
+          1173.978
+        ],
+        "candidate": [
+          1279.389,
+          1247.575,
+          1237.503,
+          1249.629,
+          1224.345
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          41608,
+          41608,
+          41608,
+          41608,
+          41608
+        ],
+        "candidate": [
+          25192,
+          25192,
+          25192,
+          25192,
+          25192
+        ]
+      },
+      "baseline_us": 1358.951,
+      "candidate_us": 1245.002,
+      "baseline_cpu_us": 1360.704,
+      "candidate_cpu_us": 1247.575,
+      "baseline_new_bytes": 41608,
+      "candidate_new_bytes": 25192,
+      "speedup": 1.0915251541764592,
+      "cpu_speedup": 1.0906791174879265
+    },
+    {
+      "name": "colors_sphere_256",
+      "precision": 64,
+      "input_vertices": 16386,
+      "input_triangles": 32768,
+      "num_properties": 6,
+      "input_hash": "1763400241461304286",
+      "output_hash": "9809595490723460533",
+      "output_vertices": 16386,
+      "output_triangles": 32768,
+      "volume": 4.187306671383784,
+      "area": 12.563953254677088,
+      "median_us": {
+        "baseline": [
+          22480.853,
+          22421.839,
+          22730.932,
+          22718.402,
+          22984.745
+        ],
+        "candidate": [
+          22589.075,
+          22373.04,
+          23392.007,
+          22165.846,
+          22643.052
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          22485.281,
+          22427.625,
+          22735.442,
+          22722.904,
+          22989.544
+        ],
+        "candidate": [
+          22593.623,
+          22377.58,
+          23397.022,
+          22170.262,
+          22647.226
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          650248,
+          650248,
+          650248,
+          650248,
+          650248
+        ],
+        "candidate": [
+          388072,
+          388072,
+          388072,
+          388072,
+          388072
+        ]
+      },
+      "baseline_us": 22718.402,
+      "candidate_us": 22589.075,
+      "baseline_cpu_us": 22722.904,
+      "candidate_cpu_us": 22593.623,
+      "baseline_new_bytes": 650248,
+      "candidate_new_bytes": 388072,
+      "speedup": 1.005725201231126,
+      "cpu_speedup": 1.0057220127998063
+    },
+    {
+      "name": "colors_cube",
+      "precision": 64,
+      "input_vertices": 8,
+      "input_triangles": 12,
+      "num_properties": 6,
+      "input_hash": "5315455621729139925",
+      "output_hash": "17311749418866047654",
+      "output_vertices": 8,
+      "output_triangles": 12,
+      "volume": 1,
+      "area": 6,
+      "median_us": {
+        "baseline": [
+          5.252,
+          5.387,
+          5.256,
+          5.248,
+          5.334
+        ],
+        "candidate": [
+          4.915,
+          4.903,
+          4.937,
+          5.03,
+          4.914
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          5.487,
+          5.612,
+          5.486,
+          5.486,
+          5.564
+        ],
+        "candidate": [
+          5.142,
+          5.13,
+          5.173,
+          5.256,
+          5.143
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          1276,
+          1276,
+          1276,
+          1276,
+          1276
+        ],
+        "candidate": [
+          1148,
+          1148,
+          1148,
+          1148,
+          1148
+        ]
+      },
+      "baseline_us": 5.256,
+      "candidate_us": 4.915,
+      "baseline_cpu_us": 5.487,
+      "candidate_cpu_us": 5.143,
+      "baseline_new_bytes": 1276,
+      "candidate_new_bytes": 1148,
+      "speedup": 1.069379450661241,
+      "cpu_speedup": 1.066887030915808
+    },
+    {
+      "name": "no_properties_sphere_256",
+      "precision": 64,
+      "input_vertices": 16386,
+      "input_triangles": 32768,
+      "num_properties": 3,
+      "input_hash": "9979225844825021770",
+      "output_hash": "13986215847422217057",
+      "output_vertices": 16386,
+      "output_triangles": 32768,
+      "volume": 4.187306671383784,
+      "area": 12.563953254677088,
+      "median_us": {
+        "baseline": [
+          21413.502,
+          20916.793,
+          20831.684,
+          21696.307,
+          21637.627
+        ],
+        "candidate": [
+          20852.847,
+          21054.131,
+          20359.934,
+          20729.768,
+          21086.063
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          21418.613,
+          20921.209,
+          20813.676,
+          21701.521,
+          21641.93
+        ],
+        "candidate": [
+          20857.144,
+          21058.423,
+          20364.475,
+          20734.088,
+          21090.749
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          388072,
+          388072,
+          388072,
+          388072,
+          388072
+        ],
+        "candidate": [
+          388072,
+          388072,
+          388072,
+          388072,
+          388072
+        ]
+      },
+      "baseline_us": 21413.502,
+      "candidate_us": 20852.847,
+      "baseline_cpu_us": 21418.613,
+      "candidate_cpu_us": 20857.144,
+      "baseline_new_bytes": 388072,
+      "candidate_new_bytes": 388072,
+      "speedup": 1.026886256826226,
+      "cpu_speedup": 1.026919745100288
+    },
+    {
+      "name": "no_properties_cube",
+      "precision": 64,
+      "input_vertices": 8,
+      "input_triangles": 12,
+      "num_properties": 3,
+      "input_hash": "11373329939232687742",
+      "output_hash": "11044937971979808597",
+      "output_vertices": 8,
+      "output_triangles": 12,
+      "volume": 1,
+      "area": 6,
+      "median_us": {
+        "baseline": [
+          4.66,
+          4.793,
+          4.821,
+          4.958,
+          4.652
+        ],
+        "candidate": [
+          4.634,
+          4.647,
+          4.739,
+          4.754,
+          4.641
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          4.884,
+          5.015,
+          5.05,
+          5.196,
+          4.882
+        ],
+        "candidate": [
+          4.864,
+          4.87,
+          4.963,
+          4.984,
+          4.867
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          1148,
+          1148,
+          1148,
+          1148,
+          1148
+        ],
+        "candidate": [
+          1148,
+          1148,
+          1148,
+          1148,
+          1148
+        ]
+      },
+      "baseline_us": 4.793,
+      "candidate_us": 4.647,
+      "baseline_cpu_us": 5.015,
+      "candidate_cpu_us": 4.87,
+      "baseline_new_bytes": 1148,
+      "candidate_new_bytes": 1148,
+      "speedup": 1.031418119216699,
+      "cpu_speedup": 1.0297741273100616
+    },
+    {
+      "name": "faceted_normals_sphere_128",
+      "precision": 64,
+      "input_vertices": 24576,
+      "input_triangles": 8192,
+      "num_properties": 6,
+      "input_hash": "15832619964678187627",
+      "output_hash": "7904491395572430450",
+      "output_vertices": 24576,
+      "output_triangles": 8192,
+      "volume": 4.18286022684788,
+      "area": 12.55670603238849,
+      "median_us": {
+        "baseline": [
+          6662.435,
+          6504.65,
+          6877.278,
+          6293.778,
+          7137.776
+        ],
+        "candidate": [
+          6350.691,
+          6394.259,
+          6415.951,
+          6718.163,
+          6670.897
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          6666.089,
+          6508.326,
+          6882.43,
+          6298.208,
+          7142.759
+        ],
+        "candidate": [
+          6354.633,
+          6401.552,
+          6421.942,
+          6721.744,
+          6674.031
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "candidate": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          714708,
+          714708,
+          714708,
+          714708,
+          714708
+        ],
+        "candidate": [
+          714708,
+          714708,
+          714708,
+          714708,
+          714708
+        ]
+      },
+      "baseline_us": 6662.435,
+      "candidate_us": 6415.951,
+      "baseline_cpu_us": 6666.089,
+      "candidate_cpu_us": 6421.942,
+      "baseline_new_bytes": 714708,
+      "candidate_new_bytes": 714708,
+      "speedup": 1.0384173756937982,
+      "cpu_speedup": 1.038017627689568
+    },
+    {
+      "name": "faceted_normals_cube",
+      "precision": 64,
+      "input_vertices": 24,
+      "input_triangles": 12,
+      "num_properties": 6,
+      "input_hash": "1809181921103851450",
+      "output_hash": "1500302512615377277",
+      "output_vertices": 24,
+      "output_triangles": 12,
+      "volume": 1,
+      "area": 6,
+      "median_us": {
+        "baseline": [
+          6.085,
+          6.388,
+          6.151,
+          6.136,
+          5.992
+        ],
+        "candidate": [
+          6.081,
+          6.068,
+          6.116,
+          6.186,
+          6.011
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          6.317,
+          6.621,
+          6.371,
+          6.372,
+          6.234
+        ],
+        "candidate": [
+          6.326,
+          6.322,
+          6.357,
+          6.414,
+          6.238
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "candidate": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          1724,
+          1724,
+          1724,
+          1724,
+          1724
+        ],
+        "candidate": [
+          1724,
+          1724,
+          1724,
+          1724,
+          1724
+        ]
+      },
+      "baseline_us": 6.136,
+      "candidate_us": 6.081,
+      "baseline_cpu_us": 6.371,
+      "candidate_cpu_us": 6.326,
+      "baseline_new_bytes": 1724,
+      "candidate_new_bytes": 1724,
+      "speedup": 1.0090445650386448,
+      "cpu_speedup": 1.0071134998419224
+    },
+    {
+      "name": "equal_attributes_soup_128",
+      "precision": 64,
+      "input_vertices": 24576,
+      "input_triangles": 8192,
+      "num_properties": 6,
+      "input_hash": "10034244400421546809",
+      "output_hash": "16745541527950270900",
+      "output_vertices": 4098,
+      "output_triangles": 8192,
+      "volume": 4.18286022684788,
+      "area": 12.55670603238849,
+      "median_us": {
+        "baseline": [
+          7770.963,
+          7425.66,
+          7214.248,
+          7056.608,
+          7552.133
+        ],
+        "candidate": [
+          7383.341,
+          7688.571,
+          7525.132,
+          7278.182,
+          7355.933
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          7774.587,
+          7430.1,
+          7217.313,
+          7060.354,
+          7555.803
+        ],
+        "candidate": [
+          7387.646,
+          7692.986,
+          7529.008,
+          7281.507,
+          7359.961
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          4130,
+          4130,
+          4130,
+          4130,
+          4130
+        ],
+        "candidate": [
+          4130,
+          4130,
+          4130,
+          4130,
+          4130
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          774996,
+          774996,
+          774996,
+          774996,
+          774996
+        ],
+        "candidate": [
+          774996,
+          774996,
+          774996,
+          774996,
+          774996
+        ]
+      },
+      "baseline_us": 7425.66,
+      "candidate_us": 7383.341,
+      "baseline_cpu_us": 7430.1,
+      "candidate_cpu_us": 7387.646,
+      "baseline_new_bytes": 774996,
+      "candidate_new_bytes": 774996,
+      "speedup": 1.0057316870506183,
+      "cpu_speedup": 1.005746620777444
+    },
+    {
+      "name": "equal_attributes_soup_128_float",
+      "precision": 32,
+      "input_vertices": 24576,
+      "input_triangles": 8192,
+      "num_properties": 6,
+      "input_hash": "12301154017571794645",
+      "output_hash": "8197051874223808732",
+      "output_vertices": 4098,
+      "output_triangles": 8192,
+      "volume": 4.182860223771534,
+      "area": 12.55670602626688,
+      "median_us": {
+        "baseline": [
+          7537.115,
+          6955.212,
+          7656.711,
+          7368.921,
+          7325.231
+        ],
+        "candidate": [
+          7346.048,
+          7421.549,
+          7220.485,
+          7491.257,
+          7372.789
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          7540.062,
+          6958.462,
+          7660.172,
+          7427.853,
+          7328.316
+        ],
+        "candidate": [
+          7349.973,
+          7426.275,
+          7225.133,
+          7495.324,
+          7376.063
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          4130,
+          4130,
+          4130,
+          4130,
+          4130
+        ],
+        "candidate": [
+          4130,
+          4130,
+          4130,
+          4130,
+          4130
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          774988,
+          774988,
+          774988,
+          774988,
+          774988
+        ],
+        "candidate": [
+          774988,
+          774988,
+          774988,
+          774988,
+          774988
+        ]
+      },
+      "baseline_us": 7368.921,
+      "candidate_us": 7372.789,
+      "baseline_cpu_us": 7427.853,
+      "candidate_cpu_us": 7376.063,
+      "baseline_new_bytes": 774988,
+      "candidate_new_bytes": 774988,
+      "speedup": 0.9994753681408759,
+      "cpu_speedup": 1.007021360853344
+    },
+    {
+      "name": "mixed_run_union_64",
+      "precision": 64,
+      "input_vertices": 1872,
+      "input_triangles": 3316,
+      "num_properties": 6,
+      "input_hash": "2640825145465829257",
+      "output_hash": "9850709309507285133",
+      "output_vertices": 1872,
+      "output_triangles": 3316,
+      "volume": 6.489356170164149,
+      "area": 17.440220602962,
+      "median_us": {
+        "baseline": [
+          2669.39,
+          2024.114,
+          2238.197,
+          2247.803,
+          2167.196
+        ],
+        "candidate": [
+          2244.064,
+          2072.371,
+          2118.497,
+          2240.504,
+          2156.735
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          2672.169,
+          2025.122,
+          2239.314,
+          2249.888,
+          2168.864
+        ],
+        "candidate": [
+          2246.421,
+          2074.105,
+          2120.948,
+          2242.263,
+          2157.985
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "candidate": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          78916,
+          78916,
+          78916,
+          78916,
+          78916
+        ],
+        "candidate": [
+          78916,
+          78916,
+          78916,
+          78916,
+          78916
+        ]
+      },
+      "baseline_us": 2238.197,
+      "candidate_us": 2156.735,
+      "baseline_cpu_us": 2239.314,
+      "candidate_cpu_us": 2157.985,
+      "baseline_new_bytes": 78916,
+      "candidate_new_bytes": 78916,
+      "speedup": 1.0377709825268286,
+      "cpu_speedup": 1.0376874723410958
+    },
+    {
+      "name": "unused_color_vertices_128",
+      "precision": 64,
+      "input_vertices": 8196,
+      "input_triangles": 8192,
+      "num_properties": 6,
+      "input_hash": "6951743229770483421",
+      "output_hash": "15830400808226979866",
+      "output_vertices": 4098,
+      "output_triangles": 8192,
+      "volume": 4.18286022684788,
+      "area": 12.55670603238849,
+      "median_us": {
+        "baseline": [
+          5458.859,
+          5188.505,
+          5479.055,
+          5341.497,
+          5367.497
+        ],
+        "candidate": [
+          5143.38,
+          4975.268,
+          5360.044,
+          5161.372,
+          5106.252
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          5463.496,
+          5191.162,
+          5482.434,
+          5344.532,
+          5369.709
+        ],
+        "candidate": [
+          5146.453,
+          4978.153,
+          5363.301,
+          5164.756,
+          5109.91
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          22,
+          22,
+          22,
+          22,
+          22
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          254004,
+          254004,
+          254004,
+          254004,
+          254004
+        ],
+        "candidate": [
+          122868,
+          122868,
+          122868,
+          122868,
+          122868
+        ]
+      },
+      "baseline_us": 5367.497,
+      "candidate_us": 5143.38,
+      "baseline_cpu_us": 5369.709,
+      "candidate_cpu_us": 5146.453,
+      "baseline_new_bytes": 254004,
+      "candidate_new_bytes": 122868,
+      "speedup": 1.0435738755448751,
+      "cpu_speedup": 1.0433805574441268
+    },
+    {
+      "name": "first_triangle_color_seam_256",
+      "precision": 64,
+      "input_vertices": 16389,
+      "input_triangles": 32768,
+      "num_properties": 6,
+      "input_hash": "15836320564649757581",
+      "output_hash": "14204193977559706170",
+      "output_vertices": 16389,
+      "output_triangles": 32768,
+      "volume": 4.187306671383784,
+      "area": 12.563953254677088,
+      "median_us": {
+        "baseline": [
+          24881.685,
+          22381.342,
+          24424.31,
+          23246.22,
+          22416.758
+        ],
+        "candidate": [
+          22893.454,
+          22940.643,
+          22605.721,
+          22026.02,
+          22965.003
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          24886.494,
+          22386.516,
+          24429.321,
+          23250.023,
+          22421.426
+        ],
+        "candidate": [
+          22898.076,
+          22945.354,
+          22601.34,
+          22030.113,
+          22969.896
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "candidate": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          715872,
+          715872,
+          715872,
+          715872,
+          715872
+        ],
+        "candidate": [
+          715872,
+          715872,
+          715872,
+          715872,
+          715872
+        ]
+      },
+      "baseline_us": 23246.22,
+      "candidate_us": 22893.454,
+      "baseline_cpu_us": 23250.023,
+      "candidate_cpu_us": 22898.076,
+      "baseline_new_bytes": 715872,
+      "candidate_new_bytes": 715872,
+      "speedup": 1.0154090335167423,
+      "cpu_speedup": 1.0153701559903985
+    },
+    {
+      "name": "last_triangle_color_seam_256",
+      "precision": 64,
+      "input_vertices": 16389,
+      "input_triangles": 32768,
+      "num_properties": 6,
+      "input_hash": "13102547726128287923",
+      "output_hash": "1062502599811355248",
+      "output_vertices": 16389,
+      "output_triangles": 32768,
+      "volume": 4.187306671383784,
+      "area": 12.563953254677088,
+      "median_us": {
+        "baseline": [
+          22656.126,
+          22563.93,
+          23037.363,
+          23570.631,
+          22966.74
+        ],
+        "candidate": [
+          23694.31,
+          23469.028,
+          23561.204,
+          24670.96,
+          24284.439
+        ]
+      },
+      "median_cpu_us": {
+        "baseline": [
+          22660.809,
+          22569.165,
+          23007.724,
+          23574.71,
+          22971.332
+        ],
+        "candidate": [
+          23698.628,
+          23474.13,
+          23566.785,
+          24675.484,
+          24289.17
+        ]
+      },
+      "new_calls": {
+        "baseline": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ],
+        "candidate": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          715872,
+          715872,
+          715872,
+          715872,
+          715872
+        ],
+        "candidate": [
+          715872,
+          715872,
+          715872,
+          715872,
+          715872
+        ]
+      },
+      "baseline_us": 22966.74,
+      "candidate_us": 23694.31,
+      "baseline_cpu_us": 22971.332,
+      "candidate_cpu_us": 23698.628,
+      "baseline_new_bytes": 715872,
+      "candidate_new_bytes": 715872,
+      "speedup": 0.9692934717238021,
+      "cpu_speedup": 0.9693106284465074
+    }
+  ]
+}

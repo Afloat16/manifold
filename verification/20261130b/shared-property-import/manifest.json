@@ -1,0 +1,58 @@
+{
+  "README.md": {
+    "bytes": 4705,
+    "sha256": "7442723e61526891a315f39b63992f49849b228192a65c5725e10d8c5c111846"
+  },
+  "benchmark_manifold_import.cpp": {
+    "bytes": 10403,
+    "sha256": "338d93ffe3ec83681b4ad4bd5922020ec008c282324fd456d46b8fa69e3c61ba"
+  },
+  "manifold-import-allocation-exact.json": {
+    "bytes": 6786,
+    "sha256": "e16bac006d11775c93d6a0e08fabed00cc28569ac30c296ca3b0e1d58b592008"
+  },
+  "manifold-import-build.log": {
+    "bytes": 1231,
+    "sha256": "cc525ba41339c449926c6f66bc86c99a0b51a44f30f7092762e5e0c418eeab44"
+  },
+  "manifold-import-format.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "manifold-import-native-final.log": {
+    "bytes": 34942,
+    "sha256": "207306afcb0fc5d01eb28f0e513eadbedadfaa1728ce2445934adb40e767edf1"
+  },
+  "manifold-import-new.json": {
+    "bytes": 7279,
+    "sha256": "ab4a281f05c0e1edb595cbc292f2e197e5c1d2c98c2502c32225a78564d24128"
+  },
+  "manifold-import-pr-body.md": {
+    "bytes": 3236,
+    "sha256": "7bd21c26ff5b09c39eecb452f69e8b3e48a7aaec865786ab7c934f5c5c0aa130"
+  },
+  "manifold-import-python-final.log": {
+    "bytes": 271,
+    "sha256": "e7782ac31d6c7546cbcac3027d7304a6131f425bb2fc0f640fe00ba30fdb7d00"
+  },
+  "manifold-import-source-verification.json": {
+    "bytes": 4914,
+    "sha256": "ff7fdcb00b022e799a689ad441a51189d27eba24dc6973634508ec22ba2a1e22"
+  },
+  "manifold-import-summary-final.json": {
+    "bytes": 30786,
+    "sha256": "281a5ca13fd918e7c55e428f14dc533e6b72d6c9b55c482735d9cc6e08ca67fe"
+  },
+  "raw-results-and-audit.tar.gz": {
+    "bytes": 607301,
+    "sha256": "c3c28a14e6dc8f8906deb18a66ead098c3a7dc1e0d7cb2f23b03f6c96c35945e"
+  },
+  "run_manifold_import.py": {
+    "bytes": 2882,
+    "sha256": "77a6725b04b30f4579991a4f02c0612c2e42993c0aaed402d828339d1019e261"
+  },
+  "verify_manifold_import_allocations.py": {
+    "bytes": 2251,
+    "sha256": "086eb61cc2d78471e9e341ebdeecf7736005f68d69bf9a1682a2d2ce6a3bad46"
+  }
+}
