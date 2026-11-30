@@ -1,0 +1,13 @@
+Note: Google Test filter = CrossSection.SimplifyKeepsResolvedContours:CrossSection.SimplifyMixedContourDeviations
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from CrossSection
+[ RUN      ] CrossSection.SimplifyKeepsResolvedContours
+[       OK ] CrossSection.SimplifyKeepsResolvedContours (1 ms)
+[ RUN      ] CrossSection.SimplifyMixedContourDeviations
+[       OK ] CrossSection.SimplifyMixedContourDeviations (0 ms)
+[----------] 2 tests from CrossSection (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (1 ms total)
+[  PASSED  ] 2 tests.

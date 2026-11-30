@@ -1,0 +1,119 @@
+{
+  "archive": {
+    "path": "raw-results.tar.xz",
+    "bytes": 22896,
+    "sha256": "1e72279d851ee03f177af273faaccb7471048065ad08c56ec02bc0edd9d1c653"
+  },
+  "files": [
+    {
+      "path": "files/benchmark_manifold_simplify.cpp",
+      "bytes": 6367,
+      "sha256": "5644194cfa8106ae71b15e7b7f356e91f472d0f682be12361385c27a077b5e62"
+    },
+    {
+      "path": "files/run_manifold_simplify.py",
+      "bytes": 2638,
+      "sha256": "3e5789043c76101d4591b5923c64bef8c1e414927013c2727329135a6bb56a2e"
+    },
+    {
+      "path": "files/manifold-simplify-summary-final.json",
+      "bytes": 34688,
+      "sha256": "bf9d47d5b947cc50e02a01b0fb3b6034598529db4cc2fd556a392fbe2199a39c"
+    },
+    {
+      "path": "files/manifold-simplify-native-final.log",
+      "bytes": 27682,
+      "sha256": "bced442eefe0febc8dea02286b1307b17d66fc58bcc320f84672ccb24a4a9bb6"
+    },
+    {
+      "path": "files/manifold-simplify-native-initial-tmp.log",
+      "bytes": 25214,
+      "sha256": "76562cf7d59f821054aba57d46a3163f5ce747209eea341c4f62503b19874b43"
+    },
+    {
+      "path": "files/manifold-simplify-baseline-controls.log",
+      "bytes": 665,
+      "sha256": "3c2aa37283e0d36e003c2bce0832b55c68bae5a155b952c80de9f1326108bdde"
+    },
+    {
+      "path": "files/manifold-simplify-python-final.log",
+      "bytes": 271,
+      "sha256": "b1121ff2918c245208d461ce20c564aeb867adc26d04607b95649970de4d174d"
+    },
+    {
+      "path": "files/manifold-simplify-final-build.log",
+      "bytes": 695,
+      "sha256": "f359635066e936dcdf9f329ca81412f8786fecd2869e7d1752127efc2be90bd1"
+    },
+    {
+      "path": "files/manifold-simplify-benchmark-final.log",
+      "bytes": 1844,
+      "sha256": "4ae39d6ab070a1c960e1629aac3b446b9d69994ca0904b477feb2801de8a93fa"
+    },
+    {
+      "path": "files/manifold-simplify-pr-body.md",
+      "bytes": 4588,
+      "sha256": "db333ce864c37bbd193b0a7ee267530e2371ffa62add50776f3919adafae5e79"
+    },
+    {
+      "path": "files/manifold-simplify-dedup.json",
+      "bytes": 658219,
+      "sha256": "5d7e90b9b9f3b362da819d4582f78ef13445da8970394a635a7694e38ba56eac"
+    },
+    {
+      "path": "files/manifold-simplify-new.json",
+      "bytes": 10748,
+      "sha256": "264bc83fc0d2bfa095ec776f6e9ac3d86bad4d35a64f3a11ceb9e7d2eeb84120"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-baseline-0.json",
+      "bytes": 15525,
+      "sha256": "675d64978ebdeee8214cc0361abb1dda6632eb0bab62e30fb4d55c4558996419"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-baseline-1.json",
+      "bytes": 15630,
+      "sha256": "8778744e213123f48dc05f9af87280083a4fccbb314cb541b387a9e9064c223e"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-baseline-2.json",
+      "bytes": 15556,
+      "sha256": "2155e3e115a4f3f930443e21c80a2934a3c97a64704b3de75389b68465869048"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-baseline-3.json",
+      "bytes": 15412,
+      "sha256": "9dbea36d6567b5b3ca10938365250e89f880a400785e0b9dc4e577ff9bc3fca9"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-baseline-4.json",
+      "bytes": 15517,
+      "sha256": "f3fb5f60e19efd719b5293d301cbf8260e0aeb5485c647cd8ee3cfae61e6dbbc"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-candidate-0.json",
+      "bytes": 15313,
+      "sha256": "b7c89a059ba87f74fd7ec5fe4d317b2e94e3f19db07e4f338d2f2666c05a15dd"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-candidate-1.json",
+      "bytes": 15514,
+      "sha256": "4dfac4039b5040793b369ec702fa6d6363f48c5718b37115ae82028ab5a8b5ca"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-candidate-2.json",
+      "bytes": 15663,
+      "sha256": "f20009d9ed6f7d2192984e60a4c6fd43438a630eda68e2872f938c5ca7248664"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-candidate-3.json",
+      "bytes": 15583,
+      "sha256": "9eff5873bd59ba6023aa1bc2aec1b19a6a32d44919a1806d96d43c58d6e666c3"
+    },
+    {
+      "archive_path": "raw/manifold-simplify-final-candidate-4.json",
+      "bytes": 15396,
+      "sha256": "86d2628aeaadd90a753fa28a6fd946fca32ece101f95afd5f61545f120dae562"
+    }
+  ]
+}

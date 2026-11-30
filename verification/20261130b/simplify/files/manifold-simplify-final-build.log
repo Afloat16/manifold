@@ -1,0 +1,11 @@
+[1/11] Linking CXX shared library bindings/c/libmanifoldc.so.3.5.1
+[2/11] Creating library symlink bindings/c/libmanifoldc.so.3 bindings/c/libmanifoldc.so
+[3/11] Linking CXX shared library samples/libsamples.so.3.5.1
+[4/11] Creating library symlink samples/libsamples.so.3 samples/libsamples.so
+[5/11] Generating manifold3d.pyi
+[6/11] Building CXX object test/CMakeFiles/manifold_test.dir/cross_section_test.cpp.o
+[7/11] Running utility command for manifold3d_stub
+[8/11] Linking CXX executable extras/perfTest
+[9/11] Linking CXX executable extras/largeSceneTest
+[10/11] Building CXX object test/CMakeFiles/manifold_test.dir/manifold_test.cpp.o
+[11/11] Linking CXX executable test/manifold_test

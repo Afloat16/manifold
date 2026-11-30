@@ -1,0 +1,97 @@
+{
+  "repository": "elalish/manifold",
+  "category": "Latest verified top-30 contributor positions",
+  "title": "perf: skip simplifier state when no vertex can be removed",
+  "branch": "perf/simplify-retained-rings-20261130b",
+  "source_sha": "786a097f183bd3a67e78256cfb4156b0816614af",
+  "source_tree": "906594b806bfd19985ca1b3f8bf69064d472e0c4",
+  "local_tested_commit": "f6159115754e9c4e5fafd8a9dbb5cdd72a9691ec",
+  "base_branch": "master",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "open_author_prs": 3,
+  "cap": 20,
+  "reserved_this_round": 4,
+  "source_url": "https://github.com/Afloat16/manifold/commit/786a097f183bd3a67e78256cfb4156b0816614af",
+  "compare_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/simplify-retained-rings-20261130b",
+  "prefill_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/simplify-retained-rings-20261130b?expand=1&title=perf%3A%20skip%20simplifier%20state%20when%20no%20vertex%20can%20be%20removed&body=%23%23%20Problem%0A%0A%60CrossSection%3A%3ASimplify()%60%20allocates%20four%20bookkeeping%20arrays%20and%20a%20priority%20queue%20for%20each%20ring%20even%20when%20no%20vertex%20is%20removable%20at%20the%20effective%20tolerance.%20Detailed%20curves%20commonly%20retain%20all%20their%20vertices%20at%20the%20default%20tolerance%2C%20so%20this%20setup%20is%20discarded%20without%20performing%20a%20removal.%0A%0A%23%23%20Change%0A%0AScan%20the%20initial%20current-neighbor%20deviations%20before%20allocating%20simplifier%20state.%20Stop%20the%20scan%20at%20the%20first%20possible%20removal.%20If%20none%20exists%2C%20return%20the%20unchanged%20ring%3A%20without%20an%20initial%20removal%2C%20no%20neighboring%20deviation%20can%20change.%0A%0AWhen%20any%20vertex%20may%20be%20removed%2C%20use%20the%20complete%20existing%20heap%20algorithm.%20Dynamic%20neighbor%20updates%2C%20deviation%2Findex%20tie%20ordering%2C%20the%20three-vertex%20limit%2C%20small-contour%20filtering%2C%20and%20tolerance%20semantics%20remain%20unchanged.%20The%20returned%20contour%20still%20owns%20independent%20storage.%0A%0AThis%20is%20additional%20to%20%232009's%20removal%20of%20input%20copies%20and%20linear%20heap%20initialization.%20It%20avoids%20creating%20that%20state%20when%20there%20is%20no%20simplification%20work.%0A%0A%23%23%20Validation%0A%0ABase%3A%20%60a945474eafae5e64c47d3a809d52be556985c607%60.%0A%0A-%20**225%20native%20tests%20passed**%3A%20the%20complete%20CrossSection%2C%20CrossSectionComplex%2C%20offset-corpus%2C%20and%20available%20C-binding%20cases%2C%20including%20existing%20collinear%2C%20curve-reduction%2C%20and%20exact-tie%20tests.%0A-%20**146%20Python%20binding%20tests%20passed%2C%201%20skipped**%20(the%20free-threaded-only%20test%20on%20ordinary%20CPython).%0A-%20Two%20new%20public-API%20tests%20preserve%20exact%20contour%20coordinates%2Forder%20for%20annuli%20and%20disconnected%20islands%2C%20including%20reflected%2Frotated%2Ftranslated%20input%2C%20and%20simplify%20a%20small%20hole%20while%20retaining%20its%20larger%20outer%20contour.%20Both%20verify%20unchanged%20inputs%20and%20pass%20against%20the%20unmodified%20baseline.%0A-%20All%20**22%20public-call%20benchmark%20cases**%20have%20identical%20complete%20coordinate%20hashes%2C%20vertex%2Fcontour%20counts%2C%20areas%2C%20and%20unchanged%20inputs%20across%20all%20five%20fresh%20process%20pairs.%0A-%20The%20final%20library%20SHA-256%20exactly%20matches%20the%20library%20used%20for%20the%20measurements.%0A-%20Clang-format%2020.1.8%20on%20changed%20lines%20and%20%60git%20diff%20--check%60%20pass.%0A%0AThe%20unrelated%20%60CBIND.meshgl_options_short_size_aborts%60%20test%20could%20not%20run%3A%20its%20Google%20Test%20stream%20capture%20uses%20a%20hardcoded%20%60%2Ftmp%60%2C%20absent%20in%20this%20environment.%20The%20initial%20run%20stopped%20there%3B%20the%20final%20run%20excluded%20only%20that%20test%3A%0A%0A%60%60%60sh%0Abuild%2Ftest%2Fmanifold_test%20--gtest_filter%3D'CrossSection*%3ACBIND.*-CBIND.meshgl_options_short_size_aborts'%0A%60%60%60%0A%0A%23%23%20Public-call%20benchmark%0A%0ALinux%20x86-64%2C%20GCC%2014.2%2C%20Release%2C%20%60MANIFOLD_PAR%3DOFF%60%2C%20CPU%20affinity%208.%20Inputs%20are%20constructed%20and%20materialized%20before%20timing.%20Each%20fresh%20process%20performs%20two%20warmups%20and%20eleven%20measured%20calls.%20Values%20are%20medians%20of%20per-process%20medians%20over%20five%20baseline%2Fcandidate%20pairs%2C%20alternating%20their%20order%3B%20both%20wall%20and%20thread%20CPU%20time%20were%20recorded.%0A%0AThe%20largest%20retained-ring%20case%20is%3A%0A%0A%60%60%60cpp%0Aauto%20section%20%3D%20CrossSection%3A%3ACircle(100%2C%20%7B65536%7D)%3B%0Asection.ToPolygons()%3B%20%20%2F%2F%20materialize%20before%20timing%0Aauto%20simplified%20%3D%20section.Simplify()%3B%0A%60%60%60%0A%0A%7C%20Input%20%2F%20tolerance%20%7C%20Base%20(%C2%B5s)%20%7C%20Change%20(%C2%B5s)%20%7C%0A%7C%20---%20%7C%20---%3A%20%7C%20---%3A%20%7C%0A%7C%20256-point%20circle%20%2F%20default%20%7C%206.420%20%7C%203.008%20%7C%0A%7C%208192-point%20circle%20%2F%20default%20%7C%20245.489%20%7C%2091.214%20%7C%0A%7C%2065536-point%20circle%20%2F%20default%20%7C%202700.517%20%7C%20807.343%20%7C%0A%7C%208192-point-per-ring%20annulus%20%2F%20default%20%7C%20553.925%20%7C%20182.858%20%7C%0A%7C%208192-point%20alternating-radius%20contour%20%2F%200.001%20%7C%20223.411%20%7C%2091.266%20%7C%0A%7C%208192-point%20circle%20%2F%200.001%20%7C%202940.339%20%7C%203035.076%20%7C%0A%7C%208192-point%20circle%20%2F%201.0%20%7C%203544.635%20%7C%203332.562%20%7C%0A%7C%2065536-point%20circle%20%2F%200.000001%20%7C%2023487.900%20%7C%2022358.358%20%7C%0A%7C%2065536-point%20circle%20%2F%200.001%20%7C%2037292.804%20%7C%2036298.458%20%7C%0A%7C%208192-point-per-ring%20annulus%20%2F%200.0001%20%7C%204320.973%20%7C%204402.300%20%7C%0A%7C%208192-point-per-ring%20annulus%20%2F%200.01%20%7C%206622.672%20%7C%206486.389%20%7C%0A%7C%20Collinear%204096-point%20rectangle%20%2F%200.0001%20%7C%201078.327%20%7C%201051.251%20%7C%0A%7C%20Rounded%20offset%20profile%20%2F%200.001%20%7C%203047.378%20%7C%202979.073%20%7C%0A%0AThe%20largest%20default-tolerance%20circle%20is%20**3.34%20times%20faster**.%20Its%20ordinary%20C%2B%2B%20%60new%2Fnew%5B%5D%60%20requested%20bytes%20fall%20from%20**2%2C949%2C184%20to%201%2C048%2C640**%20(64.4%25%20less).%20These%20counters%20exclude%20direct%20malloc%2Faligned%20allocations%20and%20are%20not%20peak%20RSS.%0A%0ACircles%20have%20radius%20100.%20The%20annulus%20has%20radii%20100%2F80%20and%208192%20vertices%20in%20each%20ring.%20The%20alternating-radius%20contour%20has%20radii%20100%C2%B10.25.%20The%20offset%20profile%20starts%20with%20a%20centered%20100%C3%9760%20rectangle%20minus%20a%20radius-10%2C%204096-point%20circle%2C%20then%20offsets%20by%203%20with%20round%20joins%20and%204096%20circular%20segments.%0A%0AThe%20shortcut%20benefits%20rings%20with%20no%20eligible%20initial%20vertex.%20Actual-removal%20controls%20are%20included%20above%3A%20the%208192-point%20circle%20at%200.001%20was%20about%20**3.2%25%20slower**%2C%20and%20the%20annulus%20at%200.0001%20about%20**1.9%25%20slower**.%20Shared-host%20variation%20remains%20visible%20in%20the%20raw%20repetitions%3B%20the%20result%20is%20not%20a%20general%20speedup%20for%20decimation.%20The%20parallel%20backend%20and%20Wasm%20were%20not%20benchmarked.",
+  "pr_created": false,
+  "pr_error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
+  "merged": false,
+  "files": [
+    "src/cross_section.cpp",
+    "test/cross_section_test.cpp"
+  ],
+  "tests": {
+    "native_related": {
+      "passed": 225,
+      "failed": 0,
+      "excluded_environment": 1,
+      "excluded_test": "CBIND.meshgl_options_short_size_aborts",
+      "reason": "Google Test capture uses hardcoded /tmp; this directory is absent in the execution environment.",
+      "log": "numeric_new/manifold-simplify-native-final.log",
+      "initial_log": "numeric_new/manifold-simplify-native-initial-tmp.log"
+    },
+    "python_bindings": {
+      "passed": 146,
+      "skipped": 1,
+      "log": "numeric_new/manifold-simplify-python-final.log"
+    },
+    "added_baseline_controls": {
+      "passed": 2,
+      "log": "numeric_new/manifold-simplify-baseline-controls.log"
+    },
+    "format": "clang-format 20.1.8 changed lines; git diff --check clean",
+    "benchmark": {
+      "workloads": 22,
+      "fresh_pairs": 5,
+      "warmups": 2,
+      "repeats": 11,
+      "affinity": [
+        8
+      ],
+      "complete_coordinate_hashes_identical": true,
+      "coordinate_and_contour_order_identical": true,
+      "counts_and_areas_identical": true,
+      "input_hashes_unchanged": true,
+      "wall_and_thread_cpu_times": true,
+      "final_library_identical_to_benchmarked_binary": true,
+      "final_library_sha256": "27e79eeeefe0156ca8b4ae6af260688b9ec4d2ec4f86146d26b88bf33d98ed1e",
+      "summary_file": "numeric_new/manifold-simplify-summary-final.json",
+      "scripts": [
+        "numeric_new/benchmark_manifold_simplify.cpp",
+        "numeric_new/run_manifold_simplify.py"
+      ]
+    }
+  },
+  "benefit": {
+    "default_65536_circle": {
+      "baseline_us": 2700.517,
+      "candidate_us": 807.343,
+      "speedup": 3.3449438466674017
+    },
+    "default_8192_annulus": {
+      "baseline_us": 553.925,
+      "candidate_us": 182.858,
+      "speedup": 3.0292631440790116
+    },
+    "ordinary_new_requested_bytes_default_65536_circle": {
+      "baseline": 2949184,
+      "candidate": 1048640
+    }
+  },
+  "limitations": [
+    "Only rings with no initially removable vertex skip bookkeeping; actual-removal controls are not expected to speed up.",
+    "8192-point circle at tolerance0.001 is3.2% slower; annulus at0.0001 is1.9% slower in the matched five-pair medians.",
+    "Ordinary new/new[] requested bytes exclude direct malloc/aligned allocation and are not peak RSS.",
+    "Parallel backend and Wasm not benchmarked.",
+    "One unrelated C ABI death test cannot run without hardcoded /tmp; all other225 selected native tests passed."
+  ],
+  "policy": "CONTRIBUTING.md requires ordinary PR review and community guidelines; no AI/coauthor statement or stricter author-open count found.",
+  "dedup_file": "numeric_new/manifold-simplify-dedup.json",
+  "dedup_summary": "83 authored PRs and132 fork branches/130 distinct heads audited. All source SimplifyRing functions had only the old two variants. #2009 copies/heapify and #1751 heap introduction reviewed; neither proposed the no-removal precheck.",
+  "body_file": "numeric_new/manifold-simplify-pr-body.md"
+}
