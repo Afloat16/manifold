@@ -1,0 +1,723 @@
+{
+  "fresh_process_pairs": 5,
+  "warmups": 2,
+  "repetitions_per_process": 21,
+  "affinity": [
+    8
+  ],
+  "build": "GCC 14.2.0, Release, MANIFOLD_PAR=OFF",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "canonical_complete_coordinates_identical": true,
+  "canonicalization": "Rotate each ring to its lexicographically least cyclic sequence and sort rings; never reverse a ring.",
+  "allocation_scope": "Ordinary C++ new/new[] calls and requested bytes during one warmed public Slice call; excludes malloc/aligned-new and is not peak RSS.",
+  "library_sha256": {
+    "baseline": "7accda78a084c08314fb66c749577cec8098457d43f9c161e31541929382b43d",
+    "candidate": "e7ee50a365c98944946a33c400044c97741aef830297f4d4d25924b8ee404261"
+  },
+  "workloads": [
+    {
+      "name": "cylinder_8",
+      "triangles": 28,
+      "contours": 1,
+      "vertices": 16,
+      "area": 28284.2712474619,
+      "canonical_hash": "2222969951260963826",
+      "baseline_us": 1.302,
+      "candidate_us": 0.627,
+      "speedup": 2.076555023923445,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          25,
+          25,
+          25,
+          25,
+          25
+        ],
+        "candidate": [
+          13,
+          13,
+          13,
+          13,
+          13
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          1368,
+          1368,
+          1368,
+          1368,
+          1368
+        ],
+        "candidate": [
+          908,
+          908,
+          908,
+          908,
+          908
+        ]
+      }
+    },
+    {
+      "name": "cylinder_256",
+      "triangles": 1020,
+      "contours": 1,
+      "vertices": 512,
+      "area": 31412.7725093277,
+      "canonical_hash": "15285399476519349244",
+      "baseline_us": 37.498,
+      "candidate_us": 13.464,
+      "speedup": 2.7850564468211525,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          530,
+          530,
+          530,
+          530,
+          530
+        ],
+        "candidate": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          40984,
+          40984,
+          40984,
+          40984,
+          40984
+        ],
+        "candidate": [
+          28804,
+          28804,
+          28804,
+          28804,
+          28804
+        ]
+      }
+    },
+    {
+      "name": "cylinder_2048",
+      "triangles": 8188,
+      "contours": 1,
+      "vertices": 4096,
+      "area": 31415.877252771603,
+      "canonical_hash": "10386840977043955074",
+      "baseline_us": 286.592,
+      "candidate_us": 101.211,
+      "speedup": 2.8316289731353312,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          4120,
+          4120,
+          4120,
+          4120,
+          4120
+        ],
+        "candidate": [
+          29,
+          29,
+          29,
+          29,
+          29
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          338784,
+          338784,
+          338784,
+          338784,
+          338784
+        ],
+        "candidate": [
+          230364,
+          230364,
+          230364,
+          230364,
+          230364
+        ]
+      }
+    },
+    {
+      "name": "cylinder_8192",
+      "triangles": 32764,
+      "contours": 1,
+      "vertices": 16384,
+      "area": 31415.923455700897,
+      "canonical_hash": "8131424204978954034",
+      "baseline_us": 1236.366,
+      "candidate_us": 487.3,
+      "speedup": 2.537176277447158,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          16412,
+          16412,
+          16412,
+          16412,
+          16412
+        ],
+        "candidate": [
+          33,
+          33,
+          33,
+          33,
+          33
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          1373424,
+          1373424,
+          1373424,
+          1373424,
+          1373424
+        ],
+        "candidate": [
+          921436,
+          921436,
+          921436,
+          921436,
+          921436
+        ]
+      }
+    },
+    {
+      "name": "tilted_cylinder",
+      "triangles": 32764,
+      "contours": 1,
+      "vertices": 4726,
+      "area": 17224.59077926048,
+      "canonical_hash": "12920443206785746873",
+      "baseline_us": 348.535,
+      "candidate_us": 121.054,
+      "speedup": 2.879169626778132,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          4751,
+          4751,
+          4751,
+          4751,
+          4751
+        ],
+        "candidate": [
+          31,
+          31,
+          31,
+          31,
+          31
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          490016,
+          490016,
+          490016,
+          490016,
+          490016
+        ],
+        "candidate": [
+          407228,
+          407228,
+          407228,
+          407228,
+          407228
+        ]
+      }
+    },
+    {
+      "name": "plate_25_holes",
+      "triangles": 16992,
+      "contours": 26,
+      "vertices": 8448,
+      "area": 10053.530122539625,
+      "canonical_hash": "14160065801454848334",
+      "baseline_us": 642.271,
+      "candidate_us": 216.81,
+      "speedup": 2.9623679719570126,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          8727,
+          8727,
+          8727,
+          8727,
+          8727
+        ],
+        "candidate": [
+          285,
+          285,
+          285,
+          285,
+          285
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          700584,
+          700584,
+          700584,
+          700584,
+          700584
+        ],
+        "candidate": [
+          539764,
+          539764,
+          539764,
+          539764,
+          539764
+        ]
+      }
+    },
+    {
+      "name": "plate_bottom",
+      "triangles": 16992,
+      "contours": 26,
+      "vertices": 8448,
+      "area": 10053.530122539634,
+      "canonical_hash": "7307115507677380294",
+      "baseline_us": 726.144,
+      "candidate_us": 281.005,
+      "speedup": 2.5840963683920215,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          8727,
+          8727,
+          8727,
+          8727,
+          8727
+        ],
+        "candidate": [
+          285,
+          285,
+          285,
+          285,
+          285
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          700584,
+          700584,
+          700584,
+          700584,
+          700584
+        ],
+        "candidate": [
+          539764,
+          539764,
+          539764,
+          539764,
+          539764
+        ]
+      }
+    },
+    {
+      "name": "plate_top",
+      "triangles": 16992,
+      "contours": 0,
+      "vertices": 0,
+      "area": 0,
+      "canonical_hash": "5187598658539770339",
+      "baseline_us": 162.104,
+      "candidate_us": 167.221,
+      "speedup": 0.9693997763438803,
+      "raw_order_equal": true,
+      "new_calls": {
+        "baseline": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "sphere_64",
+      "triangles": 2048,
+      "contours": 1,
+      "vertices": 116,
+      "area": 305.74604018850533,
+      "canonical_hash": "3250789075332468174",
+      "baseline_us": 11.669,
+      "candidate_us": 4.875,
+      "speedup": 2.393641025641026,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          130,
+          130,
+          130,
+          130,
+          130
+        ],
+        "candidate": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          9640,
+          9640,
+          9640,
+          9640,
+          9640
+        ],
+        "candidate": [
+          7204,
+          7204,
+          7204,
+          7204,
+          7204
+        ]
+      }
+    },
+    {
+      "name": "sphere_128",
+      "triangles": 8192,
+      "contours": 1,
+      "vertices": 236,
+      "area": 306.8921947940771,
+      "canonical_hash": "17994195277675170962",
+      "baseline_us": 26.29,
+      "candidate_us": 12.065,
+      "speedup": 2.1790302527973475,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          252,
+          252,
+          252,
+          252,
+          252
+        ],
+        "candidate": [
+          21,
+          21,
+          21,
+          21,
+          21
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          19632,
+          19632,
+          19632,
+          19632,
+          19632
+        ],
+        "candidate": [
+          14916,
+          14916,
+          14916,
+          14916,
+          14916
+        ]
+      }
+    },
+    {
+      "name": "sphere_256",
+      "triangles": 32768,
+      "contours": 1,
+      "vertices": 468,
+      "area": 307.03131041815874,
+      "canonical_hash": "8655855500552201705",
+      "baseline_us": 45.46,
+      "candidate_us": 19.007,
+      "speedup": 2.391750407744515,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          486,
+          486,
+          486,
+          486,
+          486
+        ],
+        "candidate": [
+          23,
+          23,
+          23,
+          23,
+          23
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          39576,
+          39576,
+          39576,
+          39576,
+          39576
+        ],
+        "candidate": [
+          31540,
+          31540,
+          31540,
+          31540,
+          31540
+        ]
+      }
+    },
+    {
+      "name": "sphere_512",
+      "triangles": 131072,
+      "contours": 1,
+      "vertices": 932,
+      "area": 307.07288662325004,
+      "canonical_hash": "17454140252574990623",
+      "baseline_us": 104.22,
+      "candidate_us": 98.868,
+      "speedup": 1.0541327831047458,
+      "raw_order_equal": true,
+      "new_calls": {
+        "baseline": [
+          952,
+          952,
+          952,
+          952,
+          952
+        ],
+        "candidate": [
+          963,
+          963,
+          963,
+          963,
+          963
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          79680,
+          79680,
+          79680,
+          79680,
+          79680
+        ],
+        "candidate": [
+          87868,
+          87868,
+          87868,
+          87868,
+          87868
+        ]
+      }
+    },
+    {
+      "name": "sparse_two_cubes",
+      "triangles": 32792,
+      "contours": 2,
+      "vertices": 16,
+      "area": 8,
+      "canonical_hash": "11502928912994676155",
+      "baseline_us": 1.483,
+      "candidate_us": 1.6,
+      "speedup": 0.926875,
+      "raw_order_equal": true,
+      "new_calls": {
+        "baseline": [
+          30,
+          30,
+          30,
+          30,
+          30
+        ],
+        "candidate": [
+          35,
+          35,
+          35,
+          35,
+          35
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          1400,
+          1400,
+          1400,
+          1400,
+          1400
+        ],
+        "candidate": [
+          1524,
+          1524,
+          1524,
+          1524,
+          1524
+        ]
+      }
+    },
+    {
+      "name": "hollow_sphere",
+      "triangles": 16384,
+      "contours": 2,
+      "vertices": 464,
+      "area": 113.10630754770494,
+      "canonical_hash": "17989745926826457533",
+      "baseline_us": 51.696,
+      "candidate_us": 21.332,
+      "speedup": 2.423401462591412,
+      "raw_order_equal": false,
+      "new_calls": {
+        "baseline": [
+          492,
+          492,
+          492,
+          492,
+          492
+        ],
+        "candidate": [
+          33,
+          33,
+          33,
+          33,
+          33
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          39480,
+          39480,
+          39480,
+          39480,
+          39480
+        ],
+        "candidate": [
+          29732,
+          29732,
+          29732,
+          29732,
+          29732
+        ]
+      }
+    },
+    {
+      "name": "empty",
+      "triangles": 0,
+      "contours": 0,
+      "vertices": 0,
+      "area": 0,
+      "canonical_hash": "5187598658539770339",
+      "baseline_us": 0.078,
+      "candidate_us": 0.077,
+      "speedup": 1.012987012987013,
+      "raw_order_equal": true,
+      "new_calls": {
+        "baseline": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "outside",
+      "triangles": 32764,
+      "contours": 0,
+      "vertices": 0,
+      "area": 0,
+      "canonical_hash": "5187598658539770339",
+      "baseline_us": 0.086,
+      "candidate_us": 0.087,
+      "speedup": 0.9885057471264368,
+      "raw_order_equal": true,
+      "new_calls": {
+        "baseline": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "requested_new_bytes": {
+        "baseline": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

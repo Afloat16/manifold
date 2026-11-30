@@ -1,0 +1,94 @@
+{
+  "repository": "elalish/manifold",
+  "category": "Latest verified top-30 contributor positions",
+  "title": "perf: track dense slice triangles without per-face hash nodes",
+  "branch": "perf/slice-triangle-tracking-20261130b",
+  "source_sha": "cf295686b1e278d42e55ddfd83de1c6d6ff09b26",
+  "source_tree": "8834a3d25d482059c7f3286ed0f5729e6b955802",
+  "local_tested_commit": "612a811eac1e81b289e31a8e3a3bd83a5573daff",
+  "base_branch": "master",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "open_author_prs": 3,
+  "cap": 20,
+  "reserved_this_round": 3,
+  "source_url": "https://github.com/Afloat16/manifold/commit/cf295686b1e278d42e55ddfd83de1c6d6ff09b26",
+  "compare_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/slice-triangle-tracking-20261130b",
+  "prefill_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/slice-triangle-tracking-20261130b?expand=1&title=perf%3A%20track%20dense%20slice%20triangles%20without%20per-face%20hash%20nodes&body=%23%23%20Problem%0A%0A%60Manifold%3A%3ASlice()%60%20allocates%20a%20hash%20node%20for%20every%20intersected%20triangle%2C%20then%20looks%20up%20and%20erases%20each%20node%20while%20following%20the%20slice%20contours.%20Detailed%20circular%20walls%20and%20plates%20with%20many%20holes%20spend%20substantial%20time%20on%20this%20bookkeeping.%0A%0A%23%23%20Change%0A%0ACollect%20the%20intersected%20face%20IDs%20contiguously%20and%20use%20visited%20bits%20when%20their%20ID%20range%20is%20dense%20enough.%20The%20bitmap%20is%20limited%20to%20at%20most%20one%2064-bit%20word%20per%20hit%2C%20so%20a%20small%20slice%20does%20not%20initialize%20storage%20proportional%20to%20the%20entire%20mesh.%20Sparse%20ranges%20retain%20the%20existing%20hash-set%20walk.%0A%0AEdge%20traversal%2C%20interpolation%2C%20ring%20orientation%2C%20and%20bottom-inclusive%2Ftop-exclusive%20slicing%20stay%20unchanged.%20The%20dense%20path%20can%20change%20contour%20order%20and%20the%20cyclic%20starting%20vertex%20of%20a%20contour%3B%20callers%20must%20not%20rely%20on%20those%20unspecified%20choices.%0A%0A%23%23%20Validation%0A%0ABase%3A%20%60a945474eafae5e64c47d3a809d52be556985c607%60.%0A%0A-%2013%20directly%20related%20native%20tests%20passed%3A%20all%20Slice%20tests%2C%20the%20extreme-radius%20cylinder%20slice%2C%20Bracelet%2FGyroid%20slicing%2C%20both%20fillet%20workflows%2C%20and%20Boolean%20property%20extrusion.%0A-%20Complete%20Python%20binding%20suite%3A%20146%20passed%2C%201%20skipped%20(the%20free-threaded-only%20test%20on%20ordinary%20CPython).%0A-%20Three%20new%20public-API%20tests%20cover%20a%20detailed%20extrusion%20with%20holes%2C%20an%20analytically%20checked%20tilted%2Frefined%20cube%2C%20and%20sparse%20separated%20components%20with%20a%20large%20unsliced%20sphere.%20They%20check%20signed%20contour%20orientation%2C%20symmetric%20difference%20against%20expected%20sections%2C%20boundary%20heights%2C%20and%20unchanged%20complete%20source%20mesh%20payloads.%0A-%20The%20three%20added%20tests%20also%20pass%20against%20the%20unchanged%20baseline.%20This%20is%20a%20performance%20improvement%2C%20not%20a%20functional-failure%20claim.%0A-%20All%2016%20benchmark%20workloads%20preserve%20complete%20coordinate%20hashes%2C%20contour%2Fvertex%20counts%2C%20and%20areas%20across%20five%20fresh%20process%20pairs%2C%20after%20canonicalizing%20contour%20order%20and%20cyclic%20starts%20without%20reversing%20any%20ring.%0A-%20Clang-format%2020.1.8%20on%20changed%20lines%20and%20%60git%20diff%20--check%60%20pass.%0A%0ANative%20command%3A%0A%0A%60%60%60sh%0Abuild%2Ftest%2Fmanifold_test%20--gtest_filter%3D'*Slice*%3AManifold.CylinderExtremeRadiusRatio%3ASamples.Bracelet%3ASamples.GyroidModule%3ASmooth.Fillet*%3ABoolean.SimpleProperties'%0A%60%60%60%0A%0A%23%23%20Public%20C%2B%2B%20benchmark%0A%0ALinux%20x86-64%2C%20GCC%2014.2%2C%20Release%2C%20%60MANIFOLD_PAR%3DOFF%60%2C%20CPU%20affinity%208.%20Each%20input%20is%20constructed%20and%20materialized%20before%20timing.%20Each%20fresh%20process%20performs%20two%20warmups%20and%2021%20measured%20%60model.Slice(height)%60%20calls.%20Values%20are%20medians%20of%20per-process%20medians%20over%20five%20baseline%2Fcandidate%20pairs%2C%20alternating%20execution%20order.%0A%0AThe%20cylinder%20case%20is%3A%0A%0A%60%60%60cpp%0Aauto%20model%20%3D%20Manifold%3A%3ACylinder(20%2C%20100%2C%20100%2C%20%7B8192%7D)%3B%0Amodel.NumTri()%3B%20%20%2F%2F%20materialize%20before%20timing%0Aauto%20polygons%20%3D%20model.Slice(10)%3B%0A%60%60%60%0A%0AThe%20plate%20is%20an%20extrusion%20of%20a%20radius-60%2C%201024-vertex%20circle%20minus%2025%20radius-4%2C%20128-vertex%20holes.%20Hole%20centers%20are%20%60(15*x%2C%2015*y)%60%20for%20%60x%2Cy%20in%20%7B-2%2C-1%2C0%2C1%2C2%7D%60%3B%20extrusion%20height%20is%2010%20and%20the%20interior%20slice%20height%20is%205.%0A%0A%7C%20Workload%20%7C%20Base%20(%C2%B5s)%20%7C%20Change%20(%C2%B5s)%20%7C%0A%7C%20---%20%7C%20---%3A%20%7C%20---%3A%20%7C%0A%7C%208-segment%20cylinder%20%7C%201.302%20%7C%200.627%20%7C%0A%7C%20256-segment%20cylinder%20%7C%2037.498%20%7C%2013.464%20%7C%0A%7C%202048-segment%20cylinder%20%7C%20286.592%20%7C%20101.211%20%7C%0A%7C%208192-segment%20cylinder%20%7C%201236.366%20%7C%20487.300%20%7C%0A%7C%20Same%20large%20cylinder%20rotated%20(12%C2%B0%2C%205%C2%B0%2C%2017%C2%B0)%20%7C%20348.535%20%7C%20121.054%20%7C%0A%7C%20Plate%20with%2025%20holes%2C%20interior%20%7C%20642.271%20%7C%20216.810%20%7C%0A%7C%20Same%20plate%2C%20bottom%20plane%20%7C%20726.144%20%7C%20281.005%20%7C%0A%7C%20Same%20plate%2C%20top%20plane%20(empty)%20%7C%20162.104%20%7C%20167.221%20%7C%0A%7C%20Radius-10%20sphere%2C%20256%20segments%2C%20height%201.5%20%7C%2045.460%20%7C%2019.007%20%7C%0A%7C%20Radius-10%20sphere%2C%20512%20segments%2C%20height%201.5%20%7C%20104.220%20%7C%2098.868%20%7C%0A%7C%20Sparse%20two-cube%20slice%20%7C%201.483%20%7C%201.600%20%7C%0A%7C%20Hollow%20sphere%2C%20height%201.5%20%7C%2051.696%20%7C%2021.332%20%7C%0A%0AThe%20large%20cylinder%20is%202.54%20times%20faster%20and%20the%20interior%20plate%20is%202.96%20times%20faster%20in%20this%20setup.%20Ordinary%20C%2B%2B%20%60new%2Fnew%5B%5D%60%20calls%20during%20one%20warmed%20large-cylinder%20slice%20fall%20from%2016%2C412%20to%2033%3B%20their%20requested%20bytes%20fall%20from%201%2C373%2C424%20to%20921%2C436.%20These%20counters%20exclude%20direct%20malloc%2Faligned%20allocation%20and%20do%20not%20measure%20peak%20RSS.%0A%0ASparse%20ranges%20still%20build%20the%20original%20hash%20set%20after%20collecting%20IDs.%20The%20two-cube%20control%20is%20about%207.9%25%20slower%20(0.117%20%C2%B5s)%2C%20and%20the%20empty%20top-plane%20control%20is%20about%203.2%25%20slower%3B%20those%20regressions%20are%20included%20above.%20The%20sparse%20model%20contains%202%C3%972%C3%972%20cubes%20at%20x%3D%C2%B110000%20plus%20a%20radius-10%2C%20256-segment%20sphere%20at%20z%3D100%2C%20and%20slices%20at%20z%3D0.5.%0A%0AResults%20describe%20the%20public%20C%2B%2B%20Slice%20call.%20Python%2FC%20bindings%20additionally%20construct%20a%20CrossSection%20and%20were%20not%20benchmarked%20for%20speed.%20The%20parallel%20backend%20and%20Wasm%20were%20not%20benchmarked.",
+  "pr_created": false,
+  "pr_error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
+  "merged": false,
+  "files": [
+    "src/face_op.cpp",
+    "test/manifold_test.cpp"
+  ],
+  "tests": {
+    "native_related": {
+      "passed": 13,
+      "failed": 0,
+      "log": "numeric_new/manifold-slice-native-final.log"
+    },
+    "python_bindings": {
+      "passed": 146,
+      "skipped": 1,
+      "log": "numeric_new/manifold-slice-python-final.log"
+    },
+    "added_baseline_controls": {
+      "passed": 3,
+      "log": "numeric_new/manifold-slice-baseline-controls.log"
+    },
+    "format": "clang-format 20.1.8 changed lines; git diff --check clean",
+    "benchmark": {
+      "workloads": 16,
+      "fresh_pairs": 5,
+      "warmups": 2,
+      "repeats": 21,
+      "affinity": [
+        8
+      ],
+      "canonical_coordinate_hashes_identical": true,
+      "counts_and_areas_identical": true,
+      "input_mesh_payloads_unchanged_in_native_tests": true,
+      "raw_contour_order_and_cyclic_starts_can_change": true,
+      "summary_file": "numeric_new/manifold-slice-summary-final.json",
+      "scripts": [
+        "numeric_new/benchmark_manifold_slice.cpp",
+        "numeric_new/run_manifold_slice.py"
+      ]
+    }
+  },
+  "benefit": {
+    "large_cylinder": {
+      "baseline_us": 1236.366,
+      "candidate_us": 487.3,
+      "speedup": 2.537176277447158
+    },
+    "plate_25_holes": {
+      "baseline_us": 642.271,
+      "candidate_us": 216.81,
+      "speedup": 2.9623679719570126
+    },
+    "ordinary_new_calls_large_cylinder": {
+      "baseline": 16412,
+      "candidate": 33
+    },
+    "ordinary_new_requested_bytes_large_cylinder": {
+      "baseline": 1373424,
+      "candidate": 921436
+    }
+  },
+  "limitations": [
+    "Contour order and cyclic starting vertices may change; exact oriented coordinate sequences match after canonicalization.",
+    "Sparse two-cube control 1.483 to 1.600 us (+7.9%); plate top-plane empty control 162.104 to 167.221 us (+3.2%).",
+    "Ordinary new/new[] counters exclude direct malloc/aligned allocations and are not peak RSS.",
+    "Public C++ Slice speed only; Python/C binding CrossSection construction, parallel backend, and Wasm speed not measured."
+  ],
+  "policy": "CONTRIBUTING.md requires ordinary PR review and community guidelines; no AI/coauthor statement or stricter author-open cap found.",
+  "dedup_file": "numeric_new/manifold-slice-dedup.json",
+  "branch_source_audit_file": "numeric_new/manifold-slice-branch-source-audit.json",
+  "dedup_summary": "83 complete authored PR records, all 130 fork branches across 128 distinct heads; every fetched Slice implementation still uses the original unordered_set. Upstream Slice/history/visited/bitmap/bitset searches and all #644 comments show no existing matching implementation.",
+  "body_file": "numeric_new/manifold-slice-pr-body.md"
+}

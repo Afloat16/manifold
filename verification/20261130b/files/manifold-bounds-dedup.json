@@ -1,0 +1,353 @@
+{
+  "repository": "elalish/manifold",
+  "author": "Afloat16",
+  "author_history": {
+    "total": 83,
+    "complete": true,
+    "file": "numeric_new/manifold-dedup.json"
+  },
+  "fork_branches": {
+    "total": 128,
+    "complete": true,
+    "file": "numeric_new/manifold-dedup.json"
+  },
+  "searches": [
+    {
+      "count": 13,
+      "incomplete": false,
+      "results": [
+        {
+          "number": 2056,
+          "title": "perf: stop batch cross-section intersections once empty",
+          "url": "https://github.com/elalish/manifold/pull/2056",
+          "state": "closed"
+        },
+        {
+          "number": 2036,
+          "title": "C API cleanup for v4.0",
+          "url": "https://github.com/elalish/manifold/pull/2036",
+          "state": "closed"
+        },
+        {
+          "number": 2098,
+          "title": "Give empty Manifolds with no error for empty input",
+          "url": "https://github.com/elalish/manifold/pull/2098",
+          "state": "closed"
+        },
+        {
+          "number": 1936,
+          "title": "Reject out-of-range arguments that crashed the library",
+          "url": "https://github.com/elalish/manifold/pull/1936",
+          "state": "closed"
+        },
+        {
+          "number": 1751,
+          "title": "Cut over CrossSection from Clipper2 to boolean2",
+          "url": "https://github.com/elalish/manifold/pull/1751",
+          "state": "closed"
+        },
+        {
+          "number": 1749,
+          "title": "Add boolean2 polygon offset and containment decompose",
+          "url": "https://github.com/elalish/manifold/pull/1749",
+          "state": "closed"
+        },
+        {
+          "number": 1910,
+          "title": "Optimize Boolean2 sweep scans",
+          "url": "https://github.com/elalish/manifold/pull/1910",
+          "state": "closed"
+        },
+        {
+          "number": 1759,
+          "title": "Simplify the boolean2 winding and crossing-insertion pipeline",
+          "url": "https://github.com/elalish/manifold/pull/1759",
+          "state": "closed"
+        },
+        {
+          "number": 653,
+          "title": "emscripten tbb stuff",
+          "url": "https://github.com/elalish/manifold/pull/653",
+          "state": "closed"
+        },
+        {
+          "number": 899,
+          "title": "CI: Cancel definition of NDEBUG in TBB build jobs",
+          "url": "https://github.com/elalish/manifold/pull/899",
+          "state": "closed"
+        },
+        {
+          "number": 743,
+          "title": "test windows dll build",
+          "url": "https://github.com/elalish/manifold/pull/743",
+          "state": "closed"
+        },
+        {
+          "number": 440,
+          "title": "Update JS bindings with CrossSection + reorganize",
+          "url": "https://github.com/elalish/manifold/pull/440",
+          "state": "closed"
+        },
+        {
+          "number": 539,
+          "title": "fix openscad build",
+          "url": "https://github.com/elalish/manifold/pull/539",
+          "state": "closed"
+        }
+      ]
+    },
+    {
+      "count": 25,
+      "incomplete": false,
+      "results": [
+        {
+          "number": 2056,
+          "title": "perf: stop batch cross-section intersections once empty",
+          "url": "https://github.com/elalish/manifold/pull/2056",
+          "state": "closed"
+        },
+        {
+          "number": 2000,
+          "title": "Reduce projection scratch allocation for finely tessellated meshes",
+          "url": "https://github.com/elalish/manifold/pull/2000",
+          "state": "closed"
+        },
+        {
+          "number": 2121,
+          "title": "fix: preserve face distances across model unit scales",
+          "url": "https://github.com/elalish/manifold/pull/2121",
+          "state": "closed"
+        },
+        {
+          "number": 2062,
+          "title": "Keep normals flags on untracked runs across a MeshGL round trip",
+          "url": "https://github.com/elalish/manifold/pull/2062",
+          "state": "closed"
+        },
+        {
+          "number": 2015,
+          "title": "Classify projection silhouette faces once per triangle",
+          "url": "https://github.com/elalish/manifold/pull/2015",
+          "state": "closed"
+        },
+        {
+          "number": 2054,
+          "title": "fix: return no components when decomposing an empty cross-section",
+          "url": "https://github.com/elalish/manifold/pull/2054",
+          "state": "closed"
+        },
+        {
+          "number": 1974,
+          "title": "Keep exported tangents aligned with sorted triangle runs",
+          "url": "https://github.com/elalish/manifold/pull/1974",
+          "state": "closed"
+        },
+        {
+          "number": 1908,
+          "title": "Add CrossSection::NonZero for nonzero input fill",
+          "url": "https://github.com/elalish/manifold/pull/1908",
+          "state": "closed"
+        },
+        {
+          "number": 2003,
+          "title": "Propagate non-finite pending transforms through batch unions",
+          "url": "https://github.com/elalish/manifold/pull/2003",
+          "state": "closed"
+        },
+        {
+          "number": 1964,
+          "title": "keep vugs in parents when decomposing",
+          "url": "https://github.com/elalish/manifold/pull/1964",
+          "state": "closed"
+        },
+        {
+          "number": 1688,
+          "title": "Snapshot meshIDCounter_ once in CsgLeafNode::Compose",
+          "url": "https://github.com/elalish/manifold/pull/1688",
+          "state": "closed"
+        },
+        {
+          "number": 2001,
+          "title": "Keep CrossSection information queries lazy",
+          "url": "https://github.com/elalish/manifold/pull/2001",
+          "state": "closed"
+        },
+        {
+          "number": 1759,
+          "title": "Simplify the boolean2 winding and crossing-insertion pipeline",
+          "url": "https://github.com/elalish/manifold/pull/1759",
+          "state": "closed"
+        },
+        {
+          "number": 1749,
+          "title": "Add boolean2 polygon offset and containment decompose",
+          "url": "https://github.com/elalish/manifold/pull/1749",
+          "state": "closed"
+        },
+        {
+          "number": 1778,
+          "title": "Optimize MergeMeshGL open-edge discovery",
+          "url": "https://github.com/elalish/manifold/pull/1778",
+          "state": "closed"
+        },
+        {
+          "number": 1755,
+          "title": "Add boolean2 and CrossSection regression and corpus tests",
+          "url": "https://github.com/elalish/manifold/pull/1755",
+          "state": "closed"
+        },
+        {
+          "number": 1877,
+          "title": "Consistent booleaning with coincident faces",
+          "url": "https://github.com/elalish/manifold/pull/1877",
+          "state": "closed"
+        },
+        {
+          "number": 1725,
+          "title": "feat: openscad to js compiler package added",
+          "url": "https://github.com/elalish/manifold/pull/1725",
+          "state": "open"
+        },
+        {
+          "number": 1726,
+          "title": "Fix MSVC strict conversion warnings",
+          "url": "https://github.com/elalish/manifold/pull/1726",
+          "state": "closed"
+        },
+        {
+          "number": 1271,
+          "title": "Use union-find for winding number",
+          "url": "https://github.com/elalish/manifold/pull/1271",
+          "state": "closed"
+        },
+        {
+          "number": 1104,
+          "title": "boolean debugging",
+          "url": "https://github.com/elalish/manifold/pull/1104",
+          "state": "closed"
+        },
+        {
+          "number": 217,
+          "title": "use compose for disjoint union",
+          "url": "https://github.com/elalish/manifold/pull/217",
+          "state": "closed"
+        },
+        {
+          "number": 578,
+          "title": "Initial attempt at new 'Boolean' operations to keep a complete mesh.",
+          "url": "https://github.com/elalish/manifold/pull/578",
+          "state": "closed"
+        },
+        {
+          "number": 564,
+          "title": "Earclip",
+          "url": "https://github.com/elalish/manifold/pull/564",
+          "state": "closed"
+        },
+        {
+          "number": 131,
+          "title": "Lazy boolean",
+          "url": "https://github.com/elalish/manifold/pull/131",
+          "state": "closed"
+        }
+      ]
+    },
+    {
+      "count": 2,
+      "incomplete": false,
+      "results": [
+        {
+          "number": 1755,
+          "title": "Add boolean2 and CrossSection regression and corpus tests",
+          "url": "https://github.com/elalish/manifold/pull/1755",
+          "state": "closed"
+        },
+        {
+          "number": 1722,
+          "title": "Add boolean2 core implementation",
+          "url": "https://github.com/elalish/manifold/pull/1722",
+          "state": "closed"
+        }
+      ]
+    },
+    {
+      "count": 8,
+      "incomplete": false,
+      "results": [
+        {
+          "number": 1553,
+          "title": "Dual bvh traversal",
+          "url": "https://github.com/elalish/manifold/pull/1553",
+          "state": "open"
+        },
+        {
+          "number": 1997,
+          "title": "Skip MinGap face traversal beyond the search limit",
+          "url": "https://github.com/elalish/manifold/pull/1997",
+          "state": "closed"
+        },
+        {
+          "number": 2032,
+          "title": "Query the smaller mesh when measuring minimum gaps",
+          "url": "https://github.com/elalish/manifold/pull/2032",
+          "state": "closed"
+        },
+        {
+          "number": 1998,
+          "title": "Prune RayCast BVH traversal with conservative segment bounds",
+          "url": "https://github.com/elalish/manifold/pull/1998",
+          "state": "closed"
+        },
+        {
+          "number": 2012,
+          "title": "Fill enclosed volumes in non-convex Minkowski erosion",
+          "url": "https://github.com/elalish/manifold/pull/2012",
+          "state": "closed"
+        },
+        {
+          "number": 1877,
+          "title": "Consistent booleaning with coincident faces",
+          "url": "https://github.com/elalish/manifold/pull/1877",
+          "state": "closed"
+        },
+        {
+          "number": 1730,
+          "title": "v3.5",
+          "url": "https://github.com/elalish/manifold/pull/1730",
+          "state": "closed"
+        },
+        {
+          "number": 131,
+          "title": "Lazy boolean",
+          "url": "https://github.com/elalish/manifold/pull/131",
+          "state": "closed"
+        }
+      ]
+    }
+  ],
+  "related_sources": [
+    {
+      "sha": "eda641d1180a236daec4fa6b2495bfb364dd3594",
+      "url": "https://github.com/Afloat16/manifold/commit/eda641d1180a236daec4fa6b2495bfb364dd3594",
+      "message": "Stop CrossSection intersections when the result is empty",
+      "files": [
+        {
+          "path": "src/cross_section.cpp",
+          "patch": "@@ -399,6 +399,8 @@ CrossSection CrossSection::Boolean(const CrossSection& second,\n   // alive for this call, so bind by reference instead of deep-copying.\n   const Polygons& a = GetPaths()->paths_;\n   const Polygons& b = second.GetPaths()->paths_;\n+  if (op == OpType::Intersect && (a.empty() || b.empty()))\n+    return CrossSection();\n   const double eps = InferEps(a, b);\n   return CrossSection(shared_paths(Boolean2D(a, b, op, eps)));\n }\n@@ -414,8 +416,9 @@ CrossSection CrossSection::BatchBoolean(\n \n   if (op == OpType::Intersect) {\n     Polygons result = crossSections[0].GetPaths()->paths_;\n-    for (size_t i = 1; i < crossSections.size(); ++i) {\n+    for (size_t i = 1; i < crossSections.size() && !result.empty(); ++i) {\n       const auto& clip = crossSections[i].GetPaths()->paths_;\n+      if (clip.empty()) return CrossSection();\n       const double eps = InferEps(result, clip);\n       result = Boolean2D(result, clip, OpType::Intersect, eps);\n     }"
+        }
+      ]
+    },
+    {
+      "sha": "6ba73bdd7c0dab4d3807a156dd6a60a2c9b8b28e",
+      "url": "https://github.com/Afloat16/manifold/commit/6ba73bdd7c0dab4d3807a156dd6a60a2c9b8b28e",
+      "message": "perf: keep CrossSection information queries lazy",
+      "files": [
+        {
+          "path": "src/cross_section.cpp",
+          "patch": "@@ -742,21 +742,30 @@ double CrossSection::Area() const {\n  * Return the number of vertices in the CrossSection.\n  */\n size_t CrossSection::NumVert() const {\n+  // Affine transforms preserve contour sizes. Keep them deferred when only\n+  // the topology is requested, without copying or rounding vertex positions.\n+  std::lock_guard<std::mutex> lock(pathsMutex_);\n   size_t numVert = 0;\n-  for (const auto& path : GetPaths()->paths_) numVert += path.size();\n+  for (const auto& path : paths_->paths_) numVert += path.size();\n   return numVert;\n }\n \n /**\n  * Return the number of contours (both outer and inner paths) in the\n  * CrossSection.\n  */\n-size_t CrossSection::NumContour() const { return GetPaths()->paths_.size(); }\n+size_t CrossSection::NumContour() const {\n+  std::lock_guard<std::mutex> lock(pathsMutex_);\n+  return paths_->paths_.size();\n+}\n \n /**\n  * Does the CrossSection contain any contours?\n  */\n-bool CrossSection::IsEmpty() const { return GetPaths()->paths_.empty(); }\n+bool CrossSection::IsEmpty() const {\n+  std::lock_guard<std::mutex> lock(pathsMutex_);\n+  return paths_->paths_.empty();\n+}\n \n /**\n  * Returns the axis-aligned bounding rectangle of all the CrossSections'"
+        }
+      ]
+    }
+  ],
+  "conclusion": "No previous author/upstream PR or fork branch found implementing a conservative nonempty 2D operand-bounds rejection. Existing #2056 and older source branch check empty operands or intermediate results, not separated nonempty inputs."
+}

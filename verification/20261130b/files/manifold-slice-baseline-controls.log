@@ -1,0 +1,15 @@
+Note: Google Test filter = Manifold.SliceDetailedHoles:Manifold.SliceTiltedRefinedCube:Manifold.SliceSeparatedComponents
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from Manifold
+[ RUN      ] Manifold.SliceDetailedHoles
+[       OK ] Manifold.SliceDetailedHoles (4 ms)
+[ RUN      ] Manifold.SliceTiltedRefinedCube
+[       OK ] Manifold.SliceTiltedRefinedCube (1 ms)
+[ RUN      ] Manifold.SliceSeparatedComponents
+[       OK ] Manifold.SliceSeparatedComponents (56 ms)
+[----------] 3 tests from Manifold (62 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (62 ms total)
+[  PASSED  ] 3 tests.

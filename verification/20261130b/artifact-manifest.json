@@ -1,0 +1,304 @@
+{
+  "archive": {
+    "path": "raw-results.tar.xz",
+    "bytes": 205944,
+    "sha256": "e65cbd2a5eb95fcb19305ad3039d27620c3afb2d2bb5251e3baf3d4d9781534d"
+  },
+  "files": [
+    {
+      "path": "files/benchmark_manifold_bounds.py",
+      "bytes": 2642,
+      "sha256": "35ab09856b916bdd976f643cacce4d2f3921ee82f1a6c4e9119c36e6b2b3974a"
+    },
+    {
+      "path": "files/benchmark_manifold_decompose.py",
+      "bytes": 3488,
+      "sha256": "7a04b5ce5ede20dd746ff4953c56fbf9c92c77d43ca237b63f9f99052abd8b8f"
+    },
+    {
+      "path": "files/check_manifold_decompose.py",
+      "bytes": 1714,
+      "sha256": "637e690847ae5dd7eea8958c500a9ff4605f200a0191cdfc2bca9fd78179f178"
+    },
+    {
+      "path": "files/benchmark_manifold_slice.cpp",
+      "bytes": 5905,
+      "sha256": "ce922250ba8eb6db115fe737d6ca2b7d7274dbca1ace6b7b9487806cb048d4a3"
+    },
+    {
+      "path": "files/run_manifold_slice.py",
+      "bytes": 2995,
+      "sha256": "397974a4fbf28b985db81d6db78d02fa42d262d462a7b8ae80acd931883747bf"
+    },
+    {
+      "path": "files/manifold-bounds-summary-pinned.json",
+      "bytes": 5293,
+      "sha256": "693436953ae8092444a8c27e0f595e3e5b7dfa3f27b5ea9dcc48e208df15048a"
+    },
+    {
+      "path": "files/manifold-decompose-summary-final.json",
+      "bytes": 4076,
+      "sha256": "32e1233d2a94be63750e145aa747d48a63387f7a74f17d9a917b5814ad626240"
+    },
+    {
+      "path": "files/manifold-slice-summary-final.json",
+      "bytes": 13891,
+      "sha256": "27379610d88d33a1822a19ffcc63348774b21ab8c5ff794e583077e2ed33a91f"
+    },
+    {
+      "path": "files/manifold-cross-tests-final.log",
+      "bytes": 32580,
+      "sha256": "902018e713e732aea3c18bfd4395ecc96680002f7a880f056c3c22a138daba8c"
+    },
+    {
+      "path": "files/manifold-python-tests.log",
+      "bytes": 271,
+      "sha256": "490e140f7d55bf0fe35ed00756e31bb1fb3e17f0d1198f10b7b5d0e9817664b3"
+    },
+    {
+      "path": "files/manifold-decompose-baseline-test.log",
+      "bytes": 540,
+      "sha256": "7123ca9086aa09a9423d9b43281826461ef12c2fb5a47333912b0a99ca858b46"
+    },
+    {
+      "path": "files/manifold-decompose-native-tests.log",
+      "bytes": 32487,
+      "sha256": "4699dc12a6f6ffeebce393843bd98657bff7c4078f4b3bacab7273aaacc0f717"
+    },
+    {
+      "path": "files/manifold-decompose-python-tests.log",
+      "bytes": 271,
+      "sha256": "9d0e17a218838ca24bd4ac7dc6cb311e2017be5afd85d962a721fef0e851d49a"
+    },
+    {
+      "path": "files/manifold-slice-baseline-controls.log",
+      "bytes": 714,
+      "sha256": "51c6c2f472ffb85e22b7907c26f981334149d2c5955f99f886bd5e2903c4c6de"
+    },
+    {
+      "path": "files/manifold-slice-native-final.log",
+      "bytes": 1924,
+      "sha256": "1dddfcc0c88b137c5c482cb82cd99132cbadbd7ba24d25e748517f2eeb9b51ff"
+    },
+    {
+      "path": "files/manifold-slice-python-final.log",
+      "bytes": 271,
+      "sha256": "656c829108dded080583005f1bad9f6e61eea0f0696c8934c69c2452d314e394"
+    },
+    {
+      "path": "files/manifold-slice-benchmark-final.log",
+      "bytes": 1038,
+      "sha256": "7e630f8426733696d6a606b2f4913500419be37caf29a03e1c07ae436a4c99f4"
+    },
+    {
+      "path": "files/manifold-slice-build-final.log",
+      "bytes": 178,
+      "sha256": "01f9bab8c65b68b25d1169c7859ceef145cada094bd153c4c8601dda6c22cfc0"
+    },
+    {
+      "path": "files/manifold-bounds-pr-body.md",
+      "bytes": 3618,
+      "sha256": "94029fd1b4500cef762f9d461fd80e9fac124ee8c85cd1cfc6679c7b671428a0"
+    },
+    {
+      "path": "files/manifold-decompose-pr-body.md",
+      "bytes": 4406,
+      "sha256": "38186193b2574be1e7c08f172468aac26d174fe5547ad6fc5b5444813fe9090b"
+    },
+    {
+      "path": "files/manifold-slice-pr-body.md",
+      "bytes": 4358,
+      "sha256": "6aebc74bff09ffe762c72436293510e6007e2098e045dd4760fcf32ebd0124f4"
+    },
+    {
+      "path": "files/manifold-bounds-dedup.json",
+      "bytes": 13750,
+      "sha256": "8d8947da4ca51c865d9371ac0c70510532fe90278b8c4e316be37f7f733abafd"
+    },
+    {
+      "path": "files/manifold-decompose-dedup.json",
+      "bytes": 4804,
+      "sha256": "98a2f73c2113c68125fae83ee07f0567776fb30be4860d881b5f97fa7109cbc9"
+    },
+    {
+      "path": "files/manifold-slice-branch-source-audit.json",
+      "bytes": 273909,
+      "sha256": "dfd2b9c0a9eb5694e3076dd7dc252116944f034df5f37d60889d3c01f7421933"
+    },
+    {
+      "path": "files/manifold-bounds-new.json",
+      "bytes": 7374,
+      "sha256": "99e3b38bbd2f88aa03aa6723cb226bd707332a23d50d84c1b84a3fbc60a25f25"
+    },
+    {
+      "path": "files/manifold-decompose-new.json",
+      "bytes": 8609,
+      "sha256": "aaff44634f3995d681f0e9226e52fbe6c576ba13021c2e7a2fa3afc4d0d55d0f"
+    },
+    {
+      "path": "files/manifold-slice-new.json",
+      "bytes": 10201,
+      "sha256": "e739b341588d1822fac6e2fa8bcbcc2e0e279e5e9c6b0d5cc7e212733be73ba3"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-baseline-0.json",
+      "bytes": 49808,
+      "sha256": "1d8e109e5562f8f02c53c2798fe2cfd5893155d218117963ec940ab756894341"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-baseline-1.json",
+      "bytes": 49803,
+      "sha256": "e73eede7a2c7f32e292597978ebebf1b182b50a2d752a39d13e1ec2e1cd2acf2"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-baseline-2.json",
+      "bytes": 49808,
+      "sha256": "1f1a3a04e490cc4e9eef15d86db095c067868ff97f1b69e8f1a52aebca4ccb1d"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-baseline-3.json",
+      "bytes": 49813,
+      "sha256": "0ed7a669a5482db2b2887df9aa249dbe102ae47655b953d4ed8b3ccca4053e0e"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-baseline-4.json",
+      "bytes": 49810,
+      "sha256": "5c6d1f2b46eaeb8a27e134454ae8be6e6d840bfc498e4ee04357cb33c84b2633"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-candidate-0.json",
+      "bytes": 49320,
+      "sha256": "7a470c85a36143f9b85397e9e6f46bb5b84fb5a501fb8eda75fa54e74c4e07e6"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-candidate-1.json",
+      "bytes": 49330,
+      "sha256": "bd971ab4c9f6d4e480783ca5acc0d92902c4d41d062bfc425bac4d0d13d8a61c"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-candidate-2.json",
+      "bytes": 49327,
+      "sha256": "49daf3566158dd69ba7a47919b0fe3ed9c594a469f927df514dadca998032632"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-candidate-3.json",
+      "bytes": 49322,
+      "sha256": "69566fa6fcf64f9989e9b99eb764dc4dfd2add74f8d0d7402b5fe93a6b781c88"
+    },
+    {
+      "archive_path": "raw/manifold-bounds-pinned-candidate-4.json",
+      "bytes": 49314,
+      "sha256": "76a53ed9b82563c1fe6569db39eeab1019848982f2fa22382c3ebd0db8fe8274"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-corpus-baseline.json",
+      "bytes": 40089,
+      "sha256": "7ff954b8cf8c405206819814ecb206612e2f113e0c93735f77a60dfae56a6d7d"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-corpus-candidate.json",
+      "bytes": 40089,
+      "sha256": "7ff954b8cf8c405206819814ecb206612e2f113e0c93735f77a60dfae56a6d7d"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-baseline-0.json",
+      "bytes": 1847681,
+      "sha256": "6b96422c96f74345ff088408edef889868814552b416da2fa5105fe564a56185"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-baseline-1.json",
+      "bytes": 1847688,
+      "sha256": "35ee552f006e90aae1ba8a049470d3461d7b9aee3cf2bf41a7d5be7f91711f99"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-baseline-2.json",
+      "bytes": 1847692,
+      "sha256": "ec6878ec34214e0bc0279b394cd93b3538d89ede67cef27bcac0a98f2b475dc8"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-baseline-3.json",
+      "bytes": 1847683,
+      "sha256": "bc7f499f65edd6e9954c13ebeb97f135a5fb092cc67d91f5f4fcad6486da75ed"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-baseline-4.json",
+      "bytes": 1847707,
+      "sha256": "24b0cf37bf00717ac7b5d55f5cd7ed4e78bf7526302f95ba74f8d7cda1f2e248"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-candidate-0.json",
+      "bytes": 1847491,
+      "sha256": "72c069f7220d8ee8b51977838adbc3966227098d4b97f6450f94e62bf57c4874"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-candidate-1.json",
+      "bytes": 1847498,
+      "sha256": "0f2fbc7b8149c83834f60c0578c2dfd0b5418e47f7ca060635bfbee820dbf316"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-candidate-2.json",
+      "bytes": 1847515,
+      "sha256": "2acb6646d9ba6ab4d788539539fe51fe61a451168de3a92f3ab174c9fc2758dd"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-candidate-3.json",
+      "bytes": 1847493,
+      "sha256": "899c2ff9e09507a27bf9c6049b2ad49ed4c54febf1b6b8da0806c71d8b850cd9"
+    },
+    {
+      "archive_path": "raw/manifold-decompose-final-candidate-4.json",
+      "bytes": 1847509,
+      "sha256": "527d3cd7808cbabf3fc991ddf7c9a29688a88dafd516b49fcbb61e99459f7988"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-baseline-0.json",
+      "bytes": 9415,
+      "sha256": "beaea33449332dc0a7ced398b8df8042ad934775bf862dec46dda252d96cbf0e"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-baseline-1.json",
+      "bytes": 9468,
+      "sha256": "429002f0169f008297bd1d223c0c4c9113395444674856784908dd3caa2b243d"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-baseline-2.json",
+      "bytes": 9661,
+      "sha256": "2e6b8d90a652047cbf58108ca2272f380e3ed6c6149ccd952364358946ced082"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-baseline-3.json",
+      "bytes": 9395,
+      "sha256": "813aeb22611e96d7847e9ab33a61d75f8e854fd706a5d5288225576371741db1"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-baseline-4.json",
+      "bytes": 9511,
+      "sha256": "63289817c1def19d72a8e6f66961c4b74a9a5fa3c1516d40ae0291296366e6e9"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-candidate-0.json",
+      "bytes": 8941,
+      "sha256": "874f3be6f2a7164055d79b58f05ce974ca4c4dc6eb5620e710ddfabbf1a8e609"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-candidate-1.json",
+      "bytes": 9085,
+      "sha256": "e2a0a54f5041c488d75b5b00784f21fcf6c8ae2f0437f98812ef4386d38f5fd9"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-candidate-2.json",
+      "bytes": 9084,
+      "sha256": "f304fef0d28531011e86721e7685183bb4ed23ed9e1dd0aa87fd19407b3c2b3c"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-candidate-3.json",
+      "bytes": 9136,
+      "sha256": "23168b6c7384644807bd19960f2f5fa4b49691ce0bae9c7638aa5c1c92cb4aaf"
+    },
+    {
+      "archive_path": "raw/manifold-slice-final-candidate-4.json",
+      "bytes": 9047,
+      "sha256": "eded351f1fb90f44142a762dc53b1e430dcba54cf4f25c88197c26c19012470a"
+    }
+  ]
+}

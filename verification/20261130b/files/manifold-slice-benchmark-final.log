@@ -1,0 +1,26 @@
+baseline 0 16 workloads
+candidate 0 16 workloads
+candidate 1 16 workloads
+baseline 1 16 workloads
+baseline 2 16 workloads
+candidate 2 16 workloads
+candidate 3 16 workloads
+baseline 3 16 workloads
+baseline 4 16 workloads
+candidate 4 16 workloads
+cylinder_8 1.302 0.627 2.076555023923445 False
+cylinder_256 37.498 13.464 2.7850564468211525 False
+cylinder_2048 286.592 101.211 2.8316289731353312 False
+cylinder_8192 1236.366 487.3 2.537176277447158 False
+tilted_cylinder 348.535 121.054 2.879169626778132 False
+plate_25_holes 642.271 216.81 2.9623679719570126 False
+plate_bottom 726.144 281.005 2.5840963683920215 False
+plate_top 162.104 167.221 0.9693997763438803 True
+sphere_64 11.669 4.875 2.393641025641026 False
+sphere_128 26.29 12.065 2.1790302527973475 False
+sphere_256 45.46 19.007 2.391750407744515 False
+sphere_512 104.22 98.868 1.0541327831047458 True
+sparse_two_cubes 1.483 1.6 0.926875 True
+hollow_sphere 51.696 21.332 2.423401462591412 False
+empty 0.078 0.077 1.012987012987013 True
+outside 0.086 0.087 0.9885057471264368 True

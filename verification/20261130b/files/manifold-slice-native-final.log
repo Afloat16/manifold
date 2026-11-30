@@ -1,0 +1,47 @@
+Note: Google Test filter = *Slice*:Manifold.CylinderExtremeRadiusRatio:Samples.Bracelet:Samples.GyroidModule:Smooth.Fillet*:Boolean.SimpleProperties
+[==========] Running 13 tests from 5 test suites.
+[----------] Global test environment set-up.
+[----------] 7 tests from Manifold
+[ RUN      ] Manifold.RevolveSliceCountOverflow
+[       OK ] Manifold.RevolveSliceCountOverflow (1 ms)
+[ RUN      ] Manifold.Slice
+[       OK ] Manifold.Slice (0 ms)
+[ RUN      ] Manifold.SliceEmptyObject
+[       OK ] Manifold.SliceEmptyObject (0 ms)
+[ RUN      ] Manifold.SliceDetailedHoles
+[       OK ] Manifold.SliceDetailedHoles (5 ms)
+[ RUN      ] Manifold.SliceTiltedRefinedCube
+[       OK ] Manifold.SliceTiltedRefinedCube (2 ms)
+[ RUN      ] Manifold.SliceSeparatedComponents
+[       OK ] Manifold.SliceSeparatedComponents (188 ms)
+[ RUN      ] Manifold.CylinderExtremeRadiusRatio
+[       OK ] Manifold.CylinderExtremeRadiusRatio (0 ms)
+[----------] 7 tests from Manifold (198 ms total)
+
+[----------] 1 test from Boolean
+[ RUN      ] Boolean.SimpleProperties
+[       OK ] Boolean.SimpleProperties (1 ms)
+[----------] 1 test from Boolean (1 ms total)
+
+[----------] 2 tests from Smooth
+[ RUN      ] Smooth.Fillet
+[       OK ] Smooth.Fillet (7 ms)
+[ RUN      ] Smooth.Fillet2
+[       OK ] Smooth.Fillet2 (8 ms)
+[----------] 2 tests from Smooth (15 ms total)
+
+[----------] 2 tests from Samples
+[ RUN      ] Samples.Bracelet
+[       OK ] Samples.Bracelet (938 ms)
+[ RUN      ] Samples.GyroidModule
+[       OK ] Samples.GyroidModule (1233 ms)
+[----------] 2 tests from Samples (2172 ms total)
+
+[----------] 1 test from CrossSection
+[ RUN      ] CrossSection.ExtrudeProjectSliceNonClosingWalk
+[       OK ] CrossSection.ExtrudeProjectSliceNonClosingWalk (1 ms)
+[----------] 1 test from CrossSection (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 13 tests from 5 test suites ran. (2389 ms total)
+[  PASSED  ] 13 tests.

@@ -1,0 +1,144 @@
+{
+  "repository": "elalish/manifold",
+  "base": "a945474eafae5e64c47d3a809d52be556985c607",
+  "author": "Afloat16",
+  "history_count": 83,
+  "history_incomplete": false,
+  "history_file": "numeric_new/manifold-dedup.json",
+  "fork_branches_checked": 128,
+  "already_published_this_round": "e451b29123406d46ec93500b29de8a583afad4df",
+  "distinctions": [
+    {
+      "url": "https://github.com/elalish/manifold/pull/2016",
+      "reason": "Earlier source commit e7a60e2 changes 3D mesh vertex and face grouping in src/constructors.cpp. The new change accelerates 2D polygon-ring containment in src/boolean2_offset.cpp."
+    },
+    {
+      "url": "https://github.com/elalish/manifold/pull/2054",
+      "reason": "Empty cross-section handling only; new work uses nonempty convex parent rings and multi-vertex holes."
+    },
+    {
+      "url": "https://github.com/elalish/manifold/pull/1749",
+      "reason": "Original ring containment implementation and full review comments read; no convex bounding-box containment shortcut proposed."
+    }
+  ],
+  "queries": [
+    {
+      "query": "repo:elalish/manifold is:pr decompose convex",
+      "count": 8,
+      "incomplete": false,
+      "results": [
+        {
+          "number": 1749,
+          "title": "Add boolean2 polygon offset and containment decompose",
+          "url": "https://github.com/elalish/manifold/pull/1749",
+          "state": "closed"
+        },
+        {
+          "number": 1538,
+          "title": "Add ConvexDecomposition method",
+          "url": "https://github.com/elalish/manifold/pull/1538",
+          "state": "closed"
+        },
+        {
+          "number": 1709,
+          "title": "Halfedge Refactoring",
+          "url": "https://github.com/elalish/manifold/pull/1709",
+          "state": "closed"
+        },
+        {
+          "number": 666,
+          "title": "Add MinkowskiSum and MinkowskiDifference",
+          "url": "https://github.com/elalish/manifold/pull/666",
+          "state": "closed"
+        },
+        {
+          "number": 671,
+          "title": "added alwaysAsOriginal option",
+          "url": "https://github.com/elalish/manifold/pull/671",
+          "state": "closed"
+        },
+        {
+          "number": 836,
+          "title": "v2.5",
+          "url": "https://github.com/elalish/manifold/pull/836",
+          "state": "closed"
+        },
+        {
+          "number": 663,
+          "title": "Add Convex Decomposition and Minkowski Sum",
+          "url": "https://github.com/elalish/manifold/pull/663",
+          "state": "closed"
+        },
+        {
+          "number": 486,
+          "title": "Add 2d hull operation",
+          "url": "https://github.com/elalish/manifold/pull/486",
+          "state": "closed"
+        }
+      ]
+    },
+    {
+      "query": "repo:elalish/manifold is:pr containment performance",
+      "count": 7,
+      "incomplete": false,
+      "results": [
+        {
+          "number": 2054,
+          "title": "fix: return no components when decomposing an empty cross-section",
+          "url": "https://github.com/elalish/manifold/pull/2054",
+          "state": "closed"
+        },
+        {
+          "number": 2032,
+          "title": "Query the smaller mesh when measuring minimum gaps",
+          "url": "https://github.com/elalish/manifold/pull/2032",
+          "state": "closed"
+        },
+        {
+          "number": 2056,
+          "title": "perf: stop batch cross-section intersections once empty",
+          "url": "https://github.com/elalish/manifold/pull/2056",
+          "state": "closed"
+        },
+        {
+          "number": 1997,
+          "title": "Skip MinGap face traversal beyond the search limit",
+          "url": "https://github.com/elalish/manifold/pull/1997",
+          "state": "closed"
+        },
+        {
+          "number": 1969,
+          "title": "Fix Minkowski sum seeds for translated and disconnected operands",
+          "url": "https://github.com/elalish/manifold/pull/1969",
+          "state": "closed"
+        },
+        {
+          "number": 1746,
+          "title": "Add Manifold::WindingNumber",
+          "url": "https://github.com/elalish/manifold/pull/1746",
+          "state": "closed"
+        },
+        {
+          "number": 1722,
+          "title": "Add boolean2 core implementation",
+          "url": "https://github.com/elalish/manifold/pull/1722",
+          "state": "closed"
+        }
+      ]
+    },
+    {
+      "query": "repo:elalish/manifold is:pr decomposition bounds",
+      "count": 0,
+      "incomplete": false,
+      "results": []
+    }
+  ],
+  "fresh_open_count": 3,
+  "fresh_open_urls": [
+    "https://github.com/elalish/manifold/pull/2123",
+    "https://github.com/elalish/manifold/pull/2119",
+    "https://github.com/elalish/manifold/pull/2113"
+  ],
+  "effective_cap": 20,
+  "reserved_new_sources": 2
+}

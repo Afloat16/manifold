@@ -1,0 +1,29 @@
+[
+  {
+    "repository": "elalish/manifold",
+    "title": "perf: reject cross-section intersections with separated bounds",
+    "source_sha": "e451b29123406d46ec93500b29de8a583afad4df",
+    "source_tree": "80e6fdfccdbb814c2fc69df3d51c394daceea2c6",
+    "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+    "branch": "perf/cross-section-separated-bounds-20261130b",
+    "source_url": "https://github.com/Afloat16/manifold/commit/e451b29123406d46ec93500b29de8a583afad4df"
+  },
+  {
+    "repository": "elalish/manifold",
+    "title": "perf: accelerate containment checks when decomposing cross-sections",
+    "source_sha": "b9883cc293f30311efe0e7eee25812adf3984004",
+    "source_tree": "3bd463c3c6804d1e08ca7064e0731f5ce1696849",
+    "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+    "branch": "perf/convex-containment-boxes-20261130b",
+    "source_url": "https://github.com/Afloat16/manifold/commit/b9883cc293f30311efe0e7eee25812adf3984004"
+  },
+  {
+    "repository": "elalish/manifold",
+    "title": "perf: track dense slice triangles without per-face hash nodes",
+    "source_sha": "cf295686b1e278d42e55ddfd83de1c6d6ff09b26",
+    "source_tree": "8834a3d25d482059c7f3286ed0f5729e6b955802",
+    "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+    "branch": "perf/slice-triangle-tracking-20261130b",
+    "source_url": "https://github.com/Afloat16/manifold/commit/cf295686b1e278d42e55ddfd83de1c6d6ff09b26"
+  }
+]

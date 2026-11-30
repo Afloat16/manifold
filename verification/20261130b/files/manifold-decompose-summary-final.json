@@ -1,0 +1,178 @@
+[
+  {
+    "name": "plate_256_25_holes_128",
+    "vertices": 3456,
+    "contours": 26,
+    "base_us": 2502.299,
+    "new_us": 98.529,
+    "speedup": 25.396573597621003,
+    "base_cpu_us": 2501.412,
+    "new_cpu_us": 98.021,
+    "coordinates_identical": true
+  },
+  {
+    "name": "plate_1024_25_holes_128",
+    "vertices": 4224,
+    "contours": 26,
+    "base_us": 9202.213,
+    "new_us": 330.58,
+    "speedup": 27.836569060439228,
+    "base_cpu_us": 9201.697,
+    "new_cpu_us": 329.793,
+    "coordinates_identical": true
+  },
+  {
+    "name": "plate_4096_25_holes_128",
+    "vertices": 7296,
+    "contours": 26,
+    "base_us": 38172.57,
+    "new_us": 1226.548,
+    "speedup": 31.121953645515706,
+    "base_cpu_us": 38171.938,
+    "new_cpu_us": 1225.682,
+    "coordinates_identical": true
+  },
+  {
+    "name": "plate_transformed",
+    "vertices": 7296,
+    "contours": 26,
+    "base_us": 38561.388,
+    "new_us": 1180.115,
+    "speedup": 32.675957851565315,
+    "base_cpu_us": 38559.639,
+    "new_cpu_us": 1179.455,
+    "coordinates_identical": true
+  },
+  {
+    "name": "plate_scaled_small",
+    "vertices": 7296,
+    "contours": 26,
+    "base_us": 37617.369,
+    "new_us": 1265.05,
+    "speedup": 29.735875261847358,
+    "base_cpu_us": 37610.036,
+    "new_cpu_us": 1263.625,
+    "coordinates_identical": true
+  },
+  {
+    "name": "one_small_hole",
+    "vertices": 4224,
+    "contours": 2,
+    "base_us": 1512.499,
+    "new_us": 113.815,
+    "speedup": 13.289100733646707,
+    "base_cpu_us": 1511.664,
+    "new_cpu_us": 113.302,
+    "coordinates_identical": true
+  },
+  {
+    "name": "close_concentric_ring",
+    "vertices": 1280,
+    "contours": 2,
+    "base_us": 771.011,
+    "new_us": 737.171,
+    "speedup": 1.0459052241610156,
+    "base_cpu_us": 769.806,
+    "new_cpu_us": 736.281,
+    "coordinates_identical": true
+  },
+  {
+    "name": "nested_holes_and_islands",
+    "vertices": 1280,
+    "contours": 10,
+    "base_us": 2432.94,
+    "new_us": 691.238,
+    "speedup": 3.519684971023005,
+    "base_cpu_us": 2431.661,
+    "new_cpu_us": 680.82,
+    "coordinates_identical": true
+  },
+  {
+    "name": "concave_with_separate_island",
+    "vertices": 264,
+    "contours": 3,
+    "base_us": 6.481,
+    "new_us": 6.358,
+    "speedup": 1.0193457061969173,
+    "base_cpu_us": 6.02,
+    "new_cpu_us": 5.927,
+    "coordinates_identical": true
+  },
+  {
+    "name": "concave_star_with_9_holes",
+    "vertices": 1216,
+    "contours": 10,
+    "base_us": 206.368,
+    "new_us": 212.884,
+    "speedup": 0.9693917814396573,
+    "base_cpu_us": 205.528,
+    "new_cpu_us": 212.358,
+    "coordinates_identical": true
+  },
+  {
+    "name": "boundary_gap_0",
+    "vertices": 133,
+    "contours": 2,
+    "base_us": 4.276,
+    "new_us": 4.137,
+    "speedup": 1.0335992264926275,
+    "base_cpu_us": 3.88,
+    "new_cpu_us": 3.692,
+    "coordinates_identical": true
+  },
+  {
+    "name": "boundary_gap_1e-10",
+    "vertices": 132,
+    "contours": 2,
+    "base_us": 3.829,
+    "new_us": 2.014,
+    "speedup": 1.9011916583912611,
+    "base_cpu_us": 3.357,
+    "new_cpu_us": 1.617,
+    "coordinates_identical": true
+  },
+  {
+    "name": "boundary_gap_1e-06",
+    "vertices": 132,
+    "contours": 2,
+    "base_us": 3.7,
+    "new_us": 1.978,
+    "speedup": 1.8705763397371082,
+    "base_cpu_us": 3.321,
+    "new_cpu_us": 1.598,
+    "coordinates_identical": true
+  },
+  {
+    "name": "disconnected_circles",
+    "vertices": 3200,
+    "contours": 25,
+    "base_us": 28.118,
+    "new_us": 28.809,
+    "speedup": 0.9760144399319657,
+    "base_cpu_us": 27.593,
+    "new_cpu_us": 28.37,
+    "coordinates_identical": true
+  },
+  {
+    "name": "single_contour",
+    "vertices": 1024,
+    "contours": 1,
+    "base_us": 0.91,
+    "new_us": 0.87,
+    "speedup": 1.0459770114942528,
+    "base_cpu_us": 0.512,
+    "new_cpu_us": 0.493,
+    "coordinates_identical": true
+  },
+  {
+    "name": "four_vertex_hole",
+    "vertices": 1028,
+    "contours": 2,
+    "base_us": 18.062,
+    "new_us": 17.595,
+    "speedup": 1.0265416311452118,
+    "base_cpu_us": 17.574,
+    "new_cpu_us": 17.121,
+    "coordinates_identical": true
+  }
+]

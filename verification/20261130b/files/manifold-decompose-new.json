@@ -1,0 +1,63 @@
+{
+  "repository": "elalish/manifold",
+  "category": "Latest verified top-30 contributor positions",
+  "title": "perf: accelerate containment checks when decomposing cross-sections",
+  "branch": "perf/convex-containment-boxes-20261130b",
+  "source_sha": "b9883cc293f30311efe0e7eee25812adf3984004",
+  "source_tree": "3bd463c3c6804d1e08ca7064e0731f5ce1696849",
+  "base_branch": "master",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "open_author_prs": 3,
+  "cap": 20,
+  "reserved_this_round": 2,
+  "source_url": "https://github.com/Afloat16/manifold/commit/b9883cc293f30311efe0e7eee25812adf3984004",
+  "compare_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/convex-containment-boxes-20261130b",
+  "prefill_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/convex-containment-boxes-20261130b?expand=1&title=perf%3A%20accelerate%20containment%20checks%20when%20decomposing%20cross-sections&body=%23%23%20Problem%0A%0A%60CrossSection%3A%3ADecompose()%60%20tests%20every%20vertex%20of%20a%20candidate%20ring%20against%20every%20edge%20of%20a%20possible%20parent.%20A%20detailed%20circular%20plate%20with%20many%20curved%20holes%20therefore%20repeats%20the%20same%20containment%20work%20thousands%20of%20times.%20The%20public%20example%20below%20takes%20about%2038%20ms%20per%20decomposition%20on%20the%20baseline.%0A%0A%23%23%20Change%0A%0AUse%20a%20sufficient%20containment%20test%20for%20strictly%20convex%20parent%20rings%3A%20if%20all%20four%20corners%20of%20the%20child's%20bounding%20box%20are%20strictly%20inside%20the%20parent%2C%20every%20child%20vertex%20is%20inside%20as%20well.%20Determine%20convexity%20lazily%20once%20per%20candidate%20parent%2C%20using%20normalized%20edge%20directions%20and%20the%20existing%20CCW%20predicate.%0A%0ABoundary%20contacts%2C%20ambiguous%20turns%2C%20nonconvex%20parents%2C%20and%20boxes%20that%20do%20not%20fit%20continue%20through%20the%20complete%20vertex%20test.%20Four-vertex%20rings%20keep%20their%20existing%20test.%20The%20change%20preserves%20the%20input%20vertices%2C%20component%20ordering%2C%20and%20public%20API.%0A%0AThis%20is%20separate%20from%20%232016%2C%20which%20groups%20vertices%20and%20faces%20during%203D%20mesh%20decomposition.%20This%20patch%20changes%20the%202D%20ring%20containment%20work.%0A%0A%23%23%20Validation%0A%0ABase%3A%20%60a945474eafae5e64c47d3a809d52be556985c607%60.%0A%0A-%20Related%20native%20CrossSection%2C%20CrossSectionComplex%2C%20offset%20corpus%2C%20triangulation%2C%20and%20polygon%20suites%3A%20**300%20passed**%20on%20the%20final%20source.%0A-%20Python%20binding%20suite%3A%20**146%20passed%2C%201%20skipped**%20(the%20free-threaded-Python-only%20test%20on%20regular%20CPython).%0A-%20The%20added%20public-API%20test%20covers%20nested%20holes%20and%20islands%2C%20a%20hole%20whose%20box%20extends%20outside%20its%20circular%20parent%2C%20a%20separate%20island%20within%20a%20concave%20parent's%20bounding%20box%2C%20and%20boundary%20contact.%20It%20includes%20rotation%2C%20reflection%2C%20translation%2C%20and%20small-scale%20inputs.%20It%20also%20passes%20on%20the%20unchanged%20baseline%3A%20this%20is%20a%20performance%20improvement%2C%20not%20a%20baseline%20functional-failure%20claim.%0A-%20**250**%20deterministic%20public-API%20geometry%20combinations%20produce%20identical%20complete-output%20coordinate%20hashes%2C%20component%20counts%2C%20and%20areas%20with%20the%20baseline.%20Input%20contours%20remain%20unchanged.%0A-%20All%20**16**%20benchmark%20workloads%20produce%20exactly%20the%20same%20complete%20output%20coordinates%20in%20all%20five%20process%20pairs.%0A-%20Clang-format%2020.1.8%20on%20changed%20lines%20and%20%60git%20diff%20--check%60%20pass.%0A%0ANative%20test%20command%3A%0A%0A%60%60%60sh%0Abuild%2Ftest%2Fmanifold_test%20--gtest_filter%3D'CrossSection*%3A*Triangulat*%3A*Polygon*'%0A%60%60%60%0A%0ABuild%3A%20Linux%20x86-64%2C%20GCC%2014.2%2C%20Release%2C%20%60MANIFOLD_PAR%3DOFF%60%2C%20C%20and%20Python%20bindings%20enabled.%20Python%203.12.14%2C%20nanobind%203.1.0%2C%20NumPy%202.5.5.%0A%0A%23%23%20Public-call%20benchmark%0A%0AThe%20measured%20operation%20is%20%60section.decompose()%60%20through%20the%20Python%20binding%2C%20after%20constructing%20and%20materializing%20each%20input.%20The%20main%20workload%20is%3A%0A%0A%60%60%60python%0Aimport%20manifold3d%20as%20m%0A%0Ahole%20%3D%20m.CrossSection.circle(25%2C%20128)%0Aholes%20%3D%20m.CrossSection.batch_boolean(%0A%20%20%20%20%5Bhole.translate((x%2C%20y))%0A%20%20%20%20%20for%20x%20in%20(-400%2C%20-200%2C%200%2C%20200%2C%20400)%0A%20%20%20%20%20for%20y%20in%20(-400%2C%20-200%2C%200%2C%20200%2C%20400)%5D%2C%0A%20%20%20%20m.OpType.Add%2C%0A)%0Asection%20%3D%20m.CrossSection.circle(1000%2C%204096)%20-%20holes%0Asection.to_polygons()%0Acomponents%20%3D%20section.decompose()%0A%60%60%60%0A%0AThe%20same%20build%20configuration%20uses%20either%20the%20baseline%20or%20patched%20native%20library.%20Processes%20are%20pinned%20to%20CPU%208.%20Each%20process%20performs%20two%20warmups%20and%20eleven%20measured%20calls.%20Values%20below%20are%20the%20median%20of%20the%20per-process%20medians%20across%20five%20fresh%20baseline%2Fcandidate%20process%20pairs%2C%20alternating%20their%20order.%20Both%20wall-clock%20and%20thread%20CPU%20time%20were%20recorded.%0A%0AWall-clock%20medians%2C%20in%20microseconds%3A%0A%0A%7C%20Workload%20%7C%20Base%20%7C%20Change%20%7C%0A%7C%20---%20%7C%20---%3A%20%7C%20---%3A%20%7C%0A%7C%20256-vertex%20plate%2C%2025%20holes%20of%20128%20vertices%20%7C%202%2C502.299%20%7C%2098.529%20%7C%0A%7C%201%2C024-vertex%20plate%2C%20same%20holes%20%7C%209%2C202.213%20%7C%20330.580%20%7C%0A%7C%204%2C096-vertex%20plate%2C%20same%20holes%20%7C%2038%2C172.570%20%7C%201%2C226.548%20%7C%0A%7C%204%2C096-vertex%20plate%2C%20one%20small%20128-vertex%20hole%20%7C%201%2C512.499%20%7C%20113.815%20%7C%0A%7C%20Ten%20nested%20circular%20contours%20%7C%202%2C432.940%20%7C%20691.238%20%7C%0A%7C%20Close%20concentric%20ring%20requiring%20the%20complete%20test%20%7C%20771.011%20%7C%20737.171%20%7C%0A%7C%20Nonconvex%20star%20with%20nine%20holes%20%7C%20206.368%20%7C%20212.884%20%7C%0A%7C%2025%20disconnected%20circles%20%7C%2028.118%20%7C%2028.809%20%7C%0A%0AThe%204%2C096-vertex%20plate%20is%20about%20**31%20times%20faster**%20in%20this%20setup.%20Other%20cases%20cover%20transformed%20and%20scaled%20plates%2C%20concave%20parents%20with%20separate%20islands%2C%20exact%20and%20near%20boundary%20contact%2C%20a%20single%20contour%2C%20and%20four-vertex%20holes.%0A%0AThe%20benefit%20depends%20on%20a%20multi-vertex%20child%20box%20fitting%20strictly%20inside%20a%20convex%20parent.%20The%20complete-test%20cases%20are%20not%20expected%20to%20improve%3B%20small%20controls%20vary%20on%20the%20shared%20machine%2C%20including%20the%20roughly%203%25%20slower%20nonconvex-star%20control%20shown%20above.%20These%20numbers%20do%20not%20describe%20general%20Boolean%20or%203D%20decomposition%20performance.%20The%20parallel%20backend%20and%20Wasm%20were%20not%20benchmarked.",
+  "pr_created": false,
+  "pr_error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
+  "merged": false,
+  "tests": {
+    "native_related": {
+      "passed": 300,
+      "failed": 0
+    },
+    "python_bindings": {
+      "passed": 146,
+      "skipped": 1
+    },
+    "added_baseline_controls": {
+      "passed": 1
+    },
+    "format": "clang-format 20.1.8 changed lines; git diff --check clean",
+    "public_geometry_corpus": {
+      "cases": 250,
+      "complete_output_coordinate_hashes_identical": true,
+      "counts_and_areas_identical": true,
+      "inputs_unchanged": true,
+      "script": "numeric_new/check_manifold_decompose.py"
+    },
+    "benchmark": {
+      "workloads": 16,
+      "fresh_pairs": 5,
+      "warmups": 2,
+      "repeats": 11,
+      "affinity": [
+        8
+      ],
+      "complete_output_coordinates_identical": true,
+      "summary_file": "numeric_new/manifold-decompose-summary-final.json",
+      "script": "numeric_new/benchmark_manifold_decompose.py"
+    }
+  },
+  "files": [
+    "src/boolean2_offset.cpp",
+    "test/cross_section_test.cpp"
+  ],
+  "policy": "CONTRIBUTING.md requires ordinary PR review and community guidelines; no AI/coauthor statement or stricter author-open count found.",
+  "dedup_file": "numeric_new/manifold-decompose-dedup.json",
+  "body_file": "numeric_new/manifold-decompose-pr-body.md"
+}

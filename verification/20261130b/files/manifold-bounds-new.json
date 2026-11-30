@@ -1,0 +1,57 @@
+{
+  "repository": "elalish/manifold",
+  "category": "Latest verified top-30 contributor positions",
+  "title": "perf: reject cross-section intersections with separated bounds",
+  "branch": "perf/cross-section-separated-bounds-20261130b",
+  "source_sha": "e451b29123406d46ec93500b29de8a583afad4df",
+  "source_tree": "80e6fdfccdbb814c2fc69df3d51c394daceea2c6",
+  "base_branch": "master",
+  "base_sha": "a945474eafae5e64c47d3a809d52be556985c607",
+  "author": {
+    "name": "Afloat",
+    "email": "ShuffleMonkey@163.com"
+  },
+  "open_author_prs": 3,
+  "cap": 20,
+  "reserved_this_round": 1,
+  "source_url": "https://github.com/Afloat16/manifold/commit/e451b29123406d46ec93500b29de8a583afad4df",
+  "compare_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/cross-section-separated-bounds-20261130b",
+  "prefill_url": "https://github.com/elalish/manifold/compare/master...Afloat16:manifold:perf/cross-section-separated-bounds-20261130b?expand=1&title=perf%3A%20reject%20cross-section%20intersections%20with%20separated%20bounds&body=%23%23%20Problem%0A%0AA%20binary%20intersection%20of%20two%20nonempty%20CrossSections%20runs%20the%20complete%20Boolean2%20arrangement%20even%20when%20the%20input%20bounds%20are%20well%20separated.%20Detailed%202D%20profiles%20used%20as%20clipping%20masks%20can%20spend%20tens%20of%20milliseconds%20constructing%20and%20classifying%20an%20arrangement%20whose%20result%20is%20already%20known%20to%20be%20empty.%0A%0A%23%23%20Change%0A%0ACheck%20the%20two%20polygon%20bounds%20before%20arranging%20an%20intersection.%20Reject%20only%20a%20strict%20separation%20greater%20than%20twice%20the%20operation%20epsilon%2C%20keeping%20touching%20and%20near-contact%20inputs%20on%20the%20existing%20arrangement%20path.%20Infer%20the%20epsilon%20inside%20Boolean2D%20so%20the%20intersection%20reuses%20those%20bounds%20instead%20of%20scanning%20the%20vertices%20again.%0A%0AUnion%20and%20difference%20retain%20their%20existing%20arrangement%20algorithms.%20There%20is%20no%20new%20API%2C%20persistent%20cache%2C%20or%20geometry%20approximation.%0A%0AThis%20is%20separate%20from%20%232056%3A%20that%20change%20stops%20later%20batch%20steps%20after%20an%20empty%20intermediate%20result%3B%20this%20change%20avoids%20the%20first%20arrangement%20for%20two%20nonempty%2C%20spatially%20separated%20operands.%0A%0A%23%23%20Validation%0A%0ABase%3A%20%60a945474eafae5e64c47d3a809d52be556985c607%60.%0A%0A-%20Final-source%20native%20CrossSection%2C%20CrossSectionComplex%2C%20offset%20corpus%2C%20triangulation%20and%20polygon%20suites%3A%20**301%20passed**.%0A-%20Two%20added%20public-API%20controls%20also%20pass%20against%20the%20unchanged%20baseline%3B%20this%20is%20a%20performance%20improvement%2C%20not%20a%20claim%20of%20a%20baseline%20functional%20failure.%0A-%20Python%20binding%20suite%3A%20**146%20passed%2C%201%20skipped**%20(the%20free-threaded-Python-only%20case%20on%20regular%20CPython).%0A-%20Complete%20output%20polygon%20coordinates%20match%20baseline%20across%20all%20**20%20benchmark%20cases**%2C%20in%20every%20process%20pair.%20Source%20polygons%20remain%20unchanged.%0A-%20Clang-format%2020.1.8%20on%20the%20changed%20lines%20and%20%60git%20diff%20--check%60%20pass.%0A%0ANative%20test%20command%3A%0A%0A%60%60%60sh%0Abuild%2Ftest%2Fmanifold_test%20--gtest_filter%3D'CrossSection*%3A*Triangulat*%3A*Polygon*'%0A%60%60%60%0A%0ABuild%3A%20GCC%2014.2%2C%20Linux%20x86-64%2C%20Release%2C%20%60MANIFOLD_PAR%3DOFF%60%2C%20C%20and%20Python%20bindings%20enabled.%20Python%203.12.14%2C%20nanobind%203.1.0%2C%20NumPy%202.5.5.%0A%0A%23%23%20Public-call%20benchmark%0A%0AThe%20probe%20calls%20the%20Python%20binding's%20%60a%20%5E%20b%60%20after%20constructing%20and%20materializing%20both%20operands.%20It%20compares%20the%20same%20native%20build%20configuration%20with%20the%20base%20or%20patched%20shared%20library%2C%20pinned%20to%20CPU%208.%20Each%20process%20uses%20two%20warmups%20and%20eleven%20measured%20calls%3B%20the%20table%20is%20the%20median%20of%20the%20per-process%20medians%20across%20five%20fresh%20baseline%2Fcandidate%20pairs%2C%20alternating%20their%20order.%20Both%20wall-clock%20and%20thread%20CPU%20times%20were%20recorded.%0A%0ASelected%20wall-clock%20medians%2C%20in%20microseconds%3A%0A%0A%7C%20Public%20workload%20%7C%20Base%20%7C%20Change%20%7C%0A%7C%20---%20%7C%20---%3A%20%7C%20---%3A%20%7C%0A%7C%20256-vertex%20radius-100%20circles%2C%20x%20separation%20250%20%7C%20240.642%20%7C%201.629%20%7C%0A%7C%204%2C096-vertex%20circles%2C%20x%20separation%20250%20%7C%204%2C784.128%20%7C%2012.156%20%7C%0A%7C%2016%2C384-vertex%20circles%2C%20x%20separation%20250%20%7C%2021%2C531.463%20%7C%2045.155%20%7C%0A%7C%206%2C144-vertex%20ring%20profiles%2C%20x%20separation%20250%20%7C%207%2C080.971%20%7C%2017.728%20%7C%0A%7C%20Overlapping%20256-vertex%20circles%20%7C%20295.932%20%7C%20282.992%20%7C%0A%7C%20A%20circle%20entirely%20inside%20a%20ring's%20hole%20(overlapping%20bounds)%20%7C%203%2C828.168%20%7C%203%2C780.554%20%7C%0A%7C%20Ordinary%20256-vertex%20difference%20control%20%7C%20293.158%20%7C%20306.246%20%7C%0A%0AOther%20cases%20cover%20separation%20along%20both%20axes%2C%20coincident%20and%20touching%20circles%2C%20square%20contacts%20and%20overlaps%20within%20and%20beyond%20the%20epsilon%20band%2C%20and%20union%20controls.%20The%2016%2C384-vertex%20x-separated%20case%20is%20about%20477%20times%20faster%20in%20this%20setup%3B%20thread%20CPU%20medians%20independently%20change%20from%2021%2C529.918%20to%2044.636%20microseconds.%0A%0AThe%20benefit%20is%20specifically%20for%20intersections%20with%20separated%20bounds.%20It%20does%20not%20speed%20up%20arrangements%20whose%20bounds%20overlap.%20Small%20controls%20vary%20on%20the%20shared%20machine%2C%20including%20the%20roughly%204.5%25%20slower%20difference%20control%20shown%20above%3B%20these%20measurements%20are%20not%20a%20claim%20of%20generally%20faster%20Boolean%20operations.%20The%20parallel%20backend%20and%20Wasm%20were%20not%20benchmarked.",
+  "pr_created": false,
+  "pr_error": "GitHub API error 403: {\"message\":\"Resource not accessible by integration\",\"documentation_url\":\"https://docs.github.com/rest/pulls/pulls#create-a-pull-request\",\"status\":\"403\"}",
+  "merged": false,
+  "tests": {
+    "native_related": {
+      "passed": 301,
+      "failed": 0
+    },
+    "python_bindings": {
+      "passed": 146,
+      "skipped": 1
+    },
+    "added_baseline_controls": {
+      "passed": 2
+    },
+    "format": "clang-format 20.1.8 changed lines; git diff --check clean",
+    "benchmark": {
+      "workloads": 20,
+      "fresh_pairs": 5,
+      "warmups": 2,
+      "repeats": 11,
+      "affinity": [
+        8
+      ],
+      "coordinates_identical": true,
+      "summary_file": "numeric_new/manifold-bounds-summary-pinned.json"
+    },
+    "full_suite_note": "Two unmodified death tests require unavailable /tmp. An earlier intermediate full run excluding those is supplementary only; the final source's required related native suite completed."
+  },
+  "files": [
+    "src/boolean2.cpp",
+    "src/cross_section.cpp",
+    "test/cross_section_test.cpp"
+  ],
+  "policy": "CONTRIBUTING.md requires ordinary PR review and community guidelines; no AI/coauthor statement or stricter author-open count found.",
+  "dedup_file": "numeric_new/manifold-bounds-dedup.json",
+  "body_file": "numeric_new/manifold-bounds-pr-body.md"
+}

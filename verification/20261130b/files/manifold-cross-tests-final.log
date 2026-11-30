@@ -1,0 +1,626 @@
+Note: Google Test filter = CrossSection*:*Triangulat*:*Polygon*
+[==========] Running 301 tests from 6 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from TriangulatorReuse
+[ RUN      ] TriangulatorReuse.ClearsState
+[       OK ] TriangulatorReuse.ClearsState (0 ms)
+[----------] 1 test from TriangulatorReuse (0 ms total)
+
+[----------] 5 tests from Triangulation
+[ RUN      ] Triangulation.ShortContours
+[       OK ] Triangulation.ShortContours (0 ms)
+[ RUN      ] Triangulation.LargeSmoothContour
+[       OK ] Triangulation.LargeSmoothContour (132 ms)
+[ RUN      ] Triangulation.LargeConvexContour
+[       OK ] Triangulation.LargeConvexContour (63 ms)
+[ RUN      ] Triangulation.NoFansOnSmoothContour
+[       OK ] Triangulation.NoFansOnSmoothContour (175 ms)
+[ RUN      ] Triangulation.ShortEdgesOnConvexContour
+[       OK ] Triangulation.ShortEdgesOnConvexContour (5 ms)
+[----------] 5 tests from Triangulation (377 ms total)
+
+[----------] 116 tests from CrossSection
+[ RUN      ] CrossSection.Square
+[       OK ] CrossSection.Square (0 ms)
+[ RUN      ] CrossSection.EvenOddNestedContours
+[       OK ] CrossSection.EvenOddNestedContours (0 ms)
+[ RUN      ] CrossSection.EvenOddReversedInnerIsAHoleEitherWay
+[       OK ] CrossSection.EvenOddReversedInnerIsAHoleEitherWay (0 ms)
+[ RUN      ] CrossSection.EvenOddBowtieKeepsBothLobes
+[       OK ] CrossSection.EvenOddBowtieKeepsBothLobes (0 ms)
+[ RUN      ] CrossSection.EvenOddNestingAlternatesByDepth
+[       OK ] CrossSection.EvenOddNestingAlternatesByDepth (0 ms)
+[ RUN      ] CrossSection.EvenOddFillsAClockwiseContour
+[       OK ] CrossSection.EvenOddFillsAClockwiseContour (0 ms)
+[ RUN      ] CrossSection.EvenOddSelfIntersectingContour
+[       OK ] CrossSection.EvenOddSelfIntersectingContour (0 ms)
+[ RUN      ] CrossSection.NonZeroFillsBothSignsAndEvenWinding
+[       OK ] CrossSection.NonZeroFillsBothSignsAndEvenWinding (0 ms)
+[ RUN      ] CrossSection.NonZeroSameDirectionNestingStaysFilled
+[       OK ] CrossSection.NonZeroSameDirectionNestingStaysFilled (0 ms)
+[ RUN      ] CrossSection.NonZeroSelfIntersectingContour
+[       OK ] CrossSection.NonZeroSelfIntersectingContour (0 ms)
+[ RUN      ] CrossSection.NonZeroCancelsOppositeCoincidentContours
+[       OK ] CrossSection.NonZeroCancelsOppositeCoincidentContours (0 ms)
+[ RUN      ] CrossSection.NonZeroOppositeOverlapsLeaveZeroWindingEmpty
+[       OK ] CrossSection.NonZeroOppositeOverlapsLeaveZeroWindingEmpty (0 ms)
+[ RUN      ] CrossSection.NonZeroNormalizesHolesForLaterOperations
+[       OK ] CrossSection.NonZeroNormalizesHolesForLaterOperations (0 ms)
+[ RUN      ] CrossSection.NonZeroSelfIntersectionsMatchPositiveReverseUnion
+[       OK ] CrossSection.NonZeroSelfIntersectionsMatchPositiveReverseUnion (0 ms)
+[ RUN      ] CrossSection.EvenOddOutputIsCanonicalPositive
+[       OK ] CrossSection.EvenOddOutputIsCanonicalPositive (0 ms)
+[ RUN      ] CrossSection.MirrorUnion
+[       OK ] CrossSection.MirrorUnion (0 ms)
+[ RUN      ] CrossSection.MirrorCheckAxis
+[       OK ] CrossSection.MirrorCheckAxis (0 ms)
+[ RUN      ] CrossSection.RoundOffset
+[       OK ] CrossSection.RoundOffset (0 ms)
+[ RUN      ] CrossSection.BevelOffset
+[       OK ] CrossSection.BevelOffset (0 ms)
+[ RUN      ] CrossSection.MiterOffset
+[       OK ] CrossSection.MiterOffset (0 ms)
+[ RUN      ] CrossSection.OffsetMiterHexagonVertexCount
+[       OK ] CrossSection.OffsetMiterHexagonVertexCount (0 ms)
+[ RUN      ] CrossSection.OffsetSquareJoinSquareVertexCount
+[       OK ] CrossSection.OffsetSquareJoinSquareVertexCount (0 ms)
+[ RUN      ] CrossSection.OffsetMiterKeepsCollinearInputVerts
+[       OK ] CrossSection.OffsetMiterKeepsCollinearInputVerts (0 ms)
+[ RUN      ] CrossSection.OffsetMiterNextToSubEpsEdge
+[       OK ] CrossSection.OffsetMiterNextToSubEpsEdge (0 ms)
+[ RUN      ] CrossSection.OffsetWithHole
+[       OK ] CrossSection.OffsetWithHole (0 ms)
+[ RUN      ] CrossSection.OffsetThinPinch
+[       OK ] CrossSection.OffsetThinPinch (0 ms)
+[ RUN      ] CrossSection.OffsetMultipleDisjointOuters
+[       OK ] CrossSection.OffsetMultipleDisjointOuters (0 ms)
+[ RUN      ] CrossSection.OffsetCollapsedOuterVanishes
+[       OK ] CrossSection.OffsetCollapsedOuterVanishes (0 ms)
+[ RUN      ] CrossSection.OffsetCollapsedHoleVanishes
+[       OK ] CrossSection.OffsetCollapsedHoleVanishes (1 ms)
+[ RUN      ] CrossSection.OffsetFarCollapsedContoursVanish
+[       OK ] CrossSection.OffsetFarCollapsedContoursVanish (12 ms)
+[ RUN      ] CrossSection.FourConcurrentEdges
+[       OK ] CrossSection.FourConcurrentEdges (0 ms)
+[ RUN      ] CrossSection.ConcurrentIndependentEdgePairs
+[       OK ] CrossSection.ConcurrentIndependentEdgePairs (0 ms)
+[ RUN      ] CrossSection.TranslatedShallowConcurrentEdges
+[       OK ] CrossSection.TranslatedShallowConcurrentEdges (0 ms)
+[ RUN      ] CrossSection.TranslatedSmallPolygonDroppedBelowEps
+[       OK ] CrossSection.TranslatedSmallPolygonDroppedBelowEps (0 ms)
+[ RUN      ] CrossSection.TinyFeatureNearCornerEdgeSoupParity
+[       OK ] CrossSection.TinyFeatureNearCornerEdgeSoupParity (0 ms)
+[ RUN      ] CrossSection.TinyFeatureNearCornerHostFeatureSwap
+[       OK ] CrossSection.TinyFeatureNearCornerHostFeatureSwap (0 ms)
+[ RUN      ] CrossSection.TinyFeatureNearCornerHostDropAtOffset4096
+[       OK ] CrossSection.TinyFeatureNearCornerHostDropAtOffset4096 (0 ms)
+[ RUN      ] CrossSection.NearCornerTouchDropsMacroFeature
+[       OK ] CrossSection.NearCornerTouchDropsMacroFeature (0 ms)
+[ RUN      ] CrossSection.NearCoincidentLargeCoordIsValid
+[       OK ] CrossSection.NearCoincidentLargeCoordIsValid (0 ms)
+[ RUN      ] CrossSection.CenteredSubEpsNonClosingWalk
+[       OK ] CrossSection.CenteredSubEpsNonClosingWalk (0 ms)
+[ RUN      ] CrossSection.NearCoincidentCornersMatchSequentialUnion
+[       OK ] CrossSection.NearCoincidentCornersMatchSequentialUnion (0 ms)
+[ RUN      ] CrossSection.ExtrudeProjectSliceNonClosingWalk
+[       OK ] CrossSection.ExtrudeProjectSliceNonClosingWalk (0 ms)
+[ RUN      ] CrossSection.DenseNeedleClusterNonClosingWalk
+[       OK ] CrossSection.DenseNeedleClusterNonClosingWalk (0 ms)
+[ RUN      ] CrossSection.DenseNearConcurrentFanNonClosingWalk
+[       OK ] CrossSection.DenseNearConcurrentFanNonClosingWalk (0 ms)
+[ RUN      ] CrossSection.OffsetOverBooleanOutput
+[       OK ] CrossSection.OffsetOverBooleanOutput (0 ms)
+[ RUN      ] CrossSection.NearParallelPencilNonClosingWalk
+[       OK ] CrossSection.NearParallelPencilNonClosingWalk (0 ms)
+[ RUN      ] CrossSection.CornerChainLargeCoord
+[       OK ] CrossSection.CornerChainLargeCoord (0 ms)
+[ RUN      ] CrossSection.NearVerticalConcurrenceStaysConsistent
+[       OK ] CrossSection.NearVerticalConcurrenceStaysConsistent (0 ms)
+[ RUN      ] CrossSection.TinyEdgeFeatureKeepsSquare
+[       OK ] CrossSection.TinyEdgeFeatureKeepsSquare (0 ms)
+[ RUN      ] CrossSection.TinyFeatureNearCornerHostDropAtOffset1024
+[       OK ] CrossSection.TinyFeatureNearCornerHostDropAtOffset1024 (0 ms)
+[ RUN      ] CrossSection.SquareAnnihilation
+[       OK ] CrossSection.SquareAnnihilation (0 ms)
+[ RUN      ] CrossSection.InclusionExclusionSliver
+[       OK ] CrossSection.InclusionExclusionSliver (0 ms)
+[ RUN      ] CrossSection.SubEpsRectangleOverlap
+[       OK ] CrossSection.SubEpsRectangleOverlap (0 ms)
+[ RUN      ] CrossSection.CornerCrossingStrip
+[       OK ] CrossSection.CornerCrossingStrip (0 ms)
+[ RUN      ] CrossSection.TJunctionAtSharedEndpoint
+[       OK ] CrossSection.TJunctionAtSharedEndpoint (0 ms)
+[ RUN      ] CrossSection.CollinearSegmentOverlap
+[       OK ] CrossSection.CollinearSegmentOverlap (0 ms)
+[ RUN      ] CrossSection.ManyPolygonsShareCenterVertex
+[       OK ] CrossSection.ManyPolygonsShareCenterVertex (0 ms)
+[ RUN      ] CrossSection.OffsetPositiveOnExtremeRadiusStar
+[       OK ] CrossSection.OffsetPositiveOnExtremeRadiusStar (0 ms)
+[ RUN      ] CrossSection.SubtractInvariantsSeeds
+[       OK ] CrossSection.SubtractInvariantsSeeds (0 ms)
+[ RUN      ] CrossSection.BooleanCommutativitySeeds
+[       OK ] CrossSection.BooleanCommutativitySeeds (0 ms)
+[ RUN      ] CrossSection.PrismSeeds
+[       OK ] CrossSection.PrismSeeds (0 ms)
+[ RUN      ] CrossSection.BooleanAssociativitySeeds
+[       OK ] CrossSection.BooleanAssociativitySeeds (0 ms)
+[ RUN      ] CrossSection.BooleanDistributivitySeeds
+[       OK ] CrossSection.BooleanDistributivitySeeds (14 ms)
+[ RUN      ] CrossSection.OffsetInverseTriangleMiter
+[       OK ] CrossSection.OffsetInverseTriangleMiter (0 ms)
+[ RUN      ] CrossSection.DecomposeRecomposeOuterStarWithSmallHole
+[       OK ] CrossSection.DecomposeRecomposeOuterStarWithSmallHole (0 ms)
+[ RUN      ] CrossSection.DecomposeRecomposeNearTangentSmallHole
+[       OK ] CrossSection.DecomposeRecomposeNearTangentSmallHole (0 ms)
+[ RUN      ] CrossSection.DegenerateCoincidentVertexUnion
+[       OK ] CrossSection.DegenerateCoincidentVertexUnion (0 ms)
+[ RUN      ] CrossSection.DegenerateCoincidentVertexUnionReduced
+[       OK ] CrossSection.DegenerateCoincidentVertexUnionReduced (0 ms)
+[ RUN      ] CrossSection.DegenerateCoincidentVertexUnionTinyTriangle
+[       OK ] CrossSection.DegenerateCoincidentVertexUnionTinyTriangle (0 ms)
+[ RUN      ] CrossSection.NonFiniteInputReturnsEmpty
+[       OK ] CrossSection.NonFiniteInputReturnsEmpty (0 ms)
+[ RUN      ] CrossSection.NonFiniteCircleIsEmpty
+[       OK ] CrossSection.NonFiniteCircleIsEmpty (0 ms)
+[ RUN      ] CrossSection.NonFiniteSquareIsEmpty
+[       OK ] CrossSection.NonFiniteSquareIsEmpty (0 ms)
+[ RUN      ] CrossSection.NonFiniteRectangleIsEmpty
+[       OK ] CrossSection.NonFiniteRectangleIsEmpty (0 ms)
+[ RUN      ] CrossSection.OffsetNotInvariantUnderLargeTranslation
+[       OK ] CrossSection.OffsetNotInvariantUnderLargeTranslation (0 ms)
+[ RUN      ] CrossSection.SimplifyPostFiltersBoolean2Output
+[       OK ] CrossSection.SimplifyPostFiltersBoolean2Output (0 ms)
+[ RUN      ] CrossSection.SimplifyRemovesCollinearVertices
+[       OK ] CrossSection.SimplifyRemovesCollinearVertices (0 ms)
+[ RUN      ] CrossSection.SimplifyNaNTolerance
+[       OK ] CrossSection.SimplifyNaNTolerance (0 ms)
+[ RUN      ] CrossSection.SimplifyReducesCurveWithoutCollapsing
+[       OK ] CrossSection.SimplifyReducesCurveWithoutCollapsing (0 ms)
+[ RUN      ] CrossSection.SimplifyEqualDeviationsKeepDeterministicCorners
+[       OK ] CrossSection.SimplifyEqualDeviationsKeepDeterministicCorners (0 ms)
+[ RUN      ] CrossSection.Empty
+[       OK ] CrossSection.Empty (0 ms)
+[ RUN      ] CrossSection.Rect
+[       OK ] CrossSection.Rect (0 ms)
+[ RUN      ] CrossSection.RectAxisAlignedTransform
+[       OK ] CrossSection.RectAxisAlignedTransform (0 ms)
+[ RUN      ] CrossSection.LargeRotationsPreserveArea
+[       OK ] CrossSection.LargeRotationsPreserveArea (0 ms)
+[ RUN      ] CrossSection.Transform
+[       OK ] CrossSection.Transform (0 ms)
+[ RUN      ] CrossSection.Warp
+[       OK ] CrossSection.Warp (0 ms)
+[ RUN      ] CrossSection.Decompose
+[       OK ] CrossSection.Decompose (0 ms)
+[ RUN      ] CrossSection.DecomposeNestedHoleAndIsland
+[       OK ] CrossSection.DecomposeNestedHoleAndIsland (0 ms)
+[ RUN      ] CrossSection.WarpAffineMatchesScaleTranslate
+[       OK ] CrossSection.WarpAffineMatchesScaleTranslate (0 ms)
+[ RUN      ] CrossSection.ShearTransformPreservesArea
+[       OK ] CrossSection.ShearTransformPreservesArea (0 ms)
+[ RUN      ] CrossSection.InformationPreservesDeferredTransforms
+[       OK ] CrossSection.InformationPreservesDeferredTransforms (0 ms)
+[ RUN      ] CrossSection.InformationMatchesTransformedContours
+[       OK ] CrossSection.InformationMatchesTransformedContours (0 ms)
+[ RUN      ] CrossSection.ConcurrentConstAccessorsAreRaceFree
+[       OK ] CrossSection.ConcurrentConstAccessorsAreRaceFree (3 ms)
+[ RUN      ] CrossSection.ConcurrentInformationAndMaterialization
+[       OK ] CrossSection.ConcurrentInformationAndMaterialization (4 ms)
+[ RUN      ] CrossSection.PublicRoundOffsetRoundTripsMismatchCount
+[       OK ] CrossSection.PublicRoundOffsetRoundTripsMismatchCount (0 ms)
+[ RUN      ] CrossSection.OffsetRoundNonFiniteAndHugeDelta
+[       OK ] CrossSection.OffsetRoundNonFiniteAndHugeDelta (0 ms)
+[ RUN      ] CrossSection.OffsetDoesNotInflateToleranceDownstream
+[       OK ] CrossSection.OffsetDoesNotInflateToleranceDownstream (0 ms)
+[ RUN      ] CrossSection.PublicOffsetSquareInsetCapStaysOnSolidSide
+[       OK ] CrossSection.PublicOffsetSquareInsetCapStaysOnSolidSide (0 ms)
+[ RUN      ] CrossSection.HullDegenerateInputIsEmpty
+[       OK ] CrossSection.HullDegenerateInputIsEmpty (0 ms)
+[ RUN      ] CrossSection.HullRawContoursPreservesInput
+[       OK ] CrossSection.HullRawContoursPreservesInput (0 ms)
+[ RUN      ] CrossSection.TransformNonFiniteIsNoOp
+[       OK ] CrossSection.TransformNonFiniteIsNoOp (0 ms)
+[ RUN      ] CrossSection.SquareDegenerateDimIsEmpty
+[       OK ] CrossSection.SquareDegenerateDimIsEmpty (0 ms)
+[ RUN      ] CrossSection.Hull
+[       OK ] CrossSection.Hull (2 ms)
+[ RUN      ] CrossSection.HullError
+[       OK ] CrossSection.HullError (0 ms)
+[ RUN      ] CrossSection.BatchBoolean
+[       OK ] CrossSection.BatchBoolean (0 ms)
+[ RUN      ] CrossSection.BatchIntersectionEmptyOperands
+[       OK ] CrossSection.BatchIntersectionEmptyOperands (2 ms)
+[ RUN      ] CrossSection.BatchIntersectionDisjointPrefix
+[       OK ] CrossSection.BatchIntersectionDisjointPrefix (0 ms)
+[ RUN      ] CrossSection.IntersectionSeparatedBounds
+[       OK ] CrossSection.IntersectionSeparatedBounds (0 ms)
+[ RUN      ] CrossSection.IntersectionBoundsRetainOverlaps
+[       OK ] CrossSection.IntersectionBoundsRetainOverlaps (0 ms)
+[ RUN      ] CrossSection.BatchIntersectionNonemptyAndOtherOperations
+[       OK ] CrossSection.BatchIntersectionNonemptyAndOtherOperations (0 ms)
+[ RUN      ] CrossSection.SubtractInvariantsEmptyIntersectionDrop
+[       OK ] CrossSection.SubtractInvariantsEmptyIntersectionDrop (0 ms)
+[ RUN      ] CrossSection.BooleanOperatorAssignments
+[       OK ] CrossSection.BooleanOperatorAssignments (0 ms)
+[ RUN      ] CrossSection.NegativeOffset
+[       OK ] CrossSection.NegativeOffset (1 ms)
+[ RUN      ] CrossSection.ResolvedWindingInputsWithVerticalTJunctions
+[       OK ] CrossSection.ResolvedWindingInputsWithVerticalTJunctions (1 ms)
+[ RUN      ] CrossSection.WindingSweepCrossingsAndRoundOffsets
+[       OK ] CrossSection.WindingSweepCrossingsAndRoundOffsets (0 ms)
+[ RUN      ] CrossSection.EmptyDecompositionHasNoComponents
+[       OK ] CrossSection.EmptyDecompositionHasNoComponents (0 ms)
+[ RUN      ] CrossSection.DecompositionCountsNonemptyConnectedComponents
+[       OK ] CrossSection.DecompositionCountsNonemptyConnectedComponents (0 ms)
+[----------] 116 tests from CrossSection (56 ms total)
+
+[----------] 69 tests from CrossSectionComplex
+[ RUN      ] CrossSectionComplex.CleanInputsKeepEpsSeparatedVerts
+[       OK ] CrossSectionComplex.CleanInputsKeepEpsSeparatedVerts (0 ms)
+[ RUN      ] CrossSectionComplex.RemoveOverlaps2DTopologyMixedScale
+[       OK ] CrossSectionComplex.RemoveOverlaps2DTopologyMixedScale (0 ms)
+[ RUN      ] CrossSectionComplex.MergeVertsTransitiveChainCanDriftPastEps
+[       OK ] CrossSectionComplex.MergeVertsTransitiveChainCanDriftPastEps (0 ms)
+[ RUN      ] CrossSectionComplex.MergeVertsExactDuplicatesMatchSingleCopy
+[       OK ] CrossSectionComplex.MergeVertsExactDuplicatesMatchSingleCopy (0 ms)
+[ RUN      ] CrossSectionComplex.MergeVertsCopiesWeightTheCentroid
+[       OK ] CrossSectionComplex.MergeVertsCopiesWeightTheCentroid (0 ms)
+[ RUN      ] CrossSectionComplex.MergeVertsJoinsCopiesWithoutNearPairs
+[       OK ] CrossSectionComplex.MergeVertsJoinsCopiesWithoutNearPairs (0 ms)
+[ RUN      ] CrossSectionComplex.DuplicateContoursMatchSingleContour
+[       OK ] CrossSectionComplex.DuplicateContoursMatchSingleContour (12 ms)
+[ RUN      ] CrossSectionComplex.VertexMergeIdempotenceTightCluster
+[       OK ] CrossSectionComplex.VertexMergeIdempotenceTightCluster (0 ms)
+[ RUN      ] CrossSectionComplex.MergeVertsChainAcrossSlabs
+[       OK ] CrossSectionComplex.MergeVertsChainAcrossSlabs (0 ms)
+[ RUN      ] CrossSectionComplex.MergeVertsSharedColumns
+[       OK ] CrossSectionComplex.MergeVertsSharedColumns (26 ms)
+[ RUN      ] CrossSectionComplex.MergeVertsGrid
+[       OK ] CrossSectionComplex.MergeVertsGrid (107 ms)
+[ RUN      ] CrossSectionComplex.IncidenceListsAlongLongEdge
+[       OK ] CrossSectionComplex.IncidenceListsAlongLongEdge (0 ms)
+[ RUN      ] CrossSectionComplex.IncidenceListsAlongLongEdgeUnevenLayout
+[       OK ] CrossSectionComplex.IncidenceListsAlongLongEdgeUnevenLayout (0 ms)
+[ RUN      ] CrossSectionComplex.IncidenceClusterInRandomOrder
+[       OK ] CrossSectionComplex.IncidenceClusterInRandomOrder (204 ms)
+[ RUN      ] CrossSectionComplex.IncidenceParallelDiagonalSlivers
+[       OK ] CrossSectionComplex.IncidenceParallelDiagonalSlivers (1268 ms)
+[ RUN      ] CrossSectionComplex.IncidenceExtremeExtents
+[       OK ] CrossSectionComplex.IncidenceExtremeExtents (22 ms)
+[ RUN      ] CrossSectionComplex.IncidenceUnevenLayout
+[       OK ] CrossSectionComplex.IncidenceUnevenLayout (213 ms)
+[ RUN      ] CrossSectionComplex.IncidenceBrickWall
+[       OK ] CrossSectionComplex.IncidenceBrickWall (286 ms)
+[ RUN      ] CrossSectionComplex.ValidatorRejectsRetainedVertsWithinEps
+[       OK ] CrossSectionComplex.ValidatorRejectsRetainedVertsWithinEps (0 ms)
+[ RUN      ] CrossSectionComplex.ValidatorRejectsNearEndpointTJunction
+[       OK ] CrossSectionComplex.ValidatorRejectsNearEndpointTJunction (0 ms)
+[ RUN      ] CrossSectionComplex.ValidatorRejectsRetainedStrictCrossing
+[       OK ] CrossSectionComplex.ValidatorRejectsRetainedStrictCrossing (0 ms)
+[ RUN      ] CrossSectionComplex.CleanupPassMatchesValidAddSinglePass
+[       OK ] CrossSectionComplex.CleanupPassMatchesValidAddSinglePass (0 ms)
+[ RUN      ] CrossSectionComplex.FillRulesRetainedGraphMatchAddArrangement
+[       OK ] CrossSectionComplex.FillRulesRetainedGraphMatchAddArrangement (2 ms)
+[ RUN      ] CrossSectionComplex.OffsetRoundUsesRequestedSegments
+[       OK ] CrossSectionComplex.OffsetRoundUsesRequestedSegments (0 ms)
+[ RUN      ] CrossSectionComplex.OffsetRoundClampsHugeSegmentCount
+[       OK ] CrossSectionComplex.OffsetRoundClampsHugeSegmentCount (47 ms)
+[ RUN      ] CrossSectionComplex.OffsetZeroDeltaRejectsNonFiniteInput
+[       OK ] CrossSectionComplex.OffsetZeroDeltaRejectsNonFiniteInput (0 ms)
+[ RUN      ] CrossSectionComplex.OffsetExtremeFiniteEdgesStayFinite
+[       OK ] CrossSectionComplex.OffsetExtremeFiniteEdgesStayFinite (0 ms)
+[ RUN      ] CrossSectionComplex.OffsetSquareJoinKeepsCapOnSharpSpike
+[       OK ] CrossSectionComplex.OffsetSquareJoinKeepsCapOnSharpSpike (0 ms)
+[ RUN      ] CrossSectionComplex.DecomposeContainmentBboxUsesTolerance
+[       OK ] CrossSectionComplex.DecomposeContainmentBboxUsesTolerance (0 ms)
+[ RUN      ] CrossSectionComplex.DecomposeContainmentDropsDegenerateRings
+[       OK ] CrossSectionComplex.DecomposeContainmentDropsDegenerateRings (0 ms)
+[ RUN      ] CrossSectionComplex.OffsetSquareInsetCapStaysOnSolidSide
+[       OK ] CrossSectionComplex.OffsetSquareInsetCapStaysOnSolidSide (0 ms)
+[ RUN      ] CrossSectionComplex.OffsetLargeMiterLimitStaysBounded
+[       OK ] CrossSectionComplex.OffsetLargeMiterLimitStaysBounded (0 ms)
+[ RUN      ] CrossSectionComplex.OffsetReversalSpikeKeepsFarCap
+[       OK ] CrossSectionComplex.OffsetReversalSpikeKeepsFarCap (0 ms)
+[ RUN      ] CrossSectionComplex.DecomposeContainmentDropsZeroAreaRing
+[       OK ] CrossSectionComplex.DecomposeContainmentDropsZeroAreaRing (0 ms)
+[ RUN      ] CrossSectionComplex.DecomposeContainmentKeepsFiniteThinHole
+[       OK ] CrossSectionComplex.DecomposeContainmentKeepsFiniteThinHole (0 ms)
+[ RUN      ] CrossSectionComplex.DecomposeContainmentKeepsNestedPositiveRing
+[       OK ] CrossSectionComplex.DecomposeContainmentKeepsNestedPositiveRing (0 ms)
+[ RUN      ] CrossSectionComplex.DecomposeContainmentToleranceIsSizeScaledOffOrigin
+[       OK ] CrossSectionComplex.DecomposeContainmentToleranceIsSizeScaledOffOrigin (0 ms)
+[ RUN      ] CrossSectionComplex.BooleanRobustnessMergeTopologyBalance
+[       OK ] CrossSectionComplex.BooleanRobustnessMergeTopologyBalance (0 ms)
+[ RUN      ] CrossSectionComplex.BooleanRobustnessDirectCastKeepsExpectedArea
+[       OK ] CrossSectionComplex.BooleanRobustnessDirectCastKeepsExpectedArea (0 ms)
+[ RUN      ] CrossSectionComplex.OutEdgesToPolygonsClosesSimpleRing
+[       OK ] CrossSectionComplex.OutEdgesToPolygonsClosesSimpleRing (0 ms)
+[ RUN      ] CrossSectionComplex.OutEdgesToPolygonsLongLoop2048
+[       OK ] CrossSectionComplex.OutEdgesToPolygonsLongLoop2048 (10 ms)
+[ RUN      ] CrossSectionComplex.OutEdgesToPolygonsLongLoop8192
+[       OK ] CrossSectionComplex.OutEdgesToPolygonsLongLoop8192 (11 ms)
+[ RUN      ] CrossSectionComplex.OutEdgesToPolygonsManySmallContours
+[       OK ] CrossSectionComplex.OutEdgesToPolygonsManySmallContours (13 ms)
+[ RUN      ] CrossSectionComplex.OutEdgesToPolygonsSplitsExactRepeatedVertex
+[       OK ] CrossSectionComplex.OutEdgesToPolygonsSplitsExactRepeatedVertex (0 ms)
+[ RUN      ] CrossSectionComplex.OutEdgesToPolygonsPreservesSplitOrderAndResetsPositions
+[       OK ] CrossSectionComplex.OutEdgesToPolygonsPreservesSplitOrderAndResetsPositions (0 ms)
+[ RUN      ] CrossSectionComplex.OutEdgesToPolygonsKeepsNearDistinctVertex
+[       OK ] CrossSectionComplex.OutEdgesToPolygonsKeepsNearDistinctVertex (0 ms)
+[ RUN      ] CrossSectionComplex.KeepsNearDistinctPresentationVertex
+[       OK ] CrossSectionComplex.KeepsNearDistinctPresentationVertex (0 ms)
+[ RUN      ] CrossSectionComplex.NearCornerCrossingDistinctUnlessIncident
+[       OK ] CrossSectionComplex.NearCornerCrossingDistinctUnlessIncident (0 ms)
+[ RUN      ] CrossSectionComplex.RemoveOverlapsMergesExactDuplicateCoordinates
+[       OK ] CrossSectionComplex.RemoveOverlapsMergesExactDuplicateCoordinates (0 ms)
+[ RUN      ] CrossSectionComplex.NonFiniteInputReturnsEmpty
+[       OK ] CrossSectionComplex.NonFiniteInputReturnsEmpty (0 ms)
+[ RUN      ] CrossSectionComplex.NearOriginSubtractStaysValid
+[       OK ] CrossSectionComplex.NearOriginSubtractStaysValid (0 ms)
+[ RUN      ] CrossSectionComplex.ShortEdgeFusion
+[       OK ] CrossSectionComplex.ShortEdgeFusion (0 ms)
+[ RUN      ] CrossSectionComplex.ShortEdgeFusionAddIntersect
+[       OK ] CrossSectionComplex.ShortEdgeFusionAddIntersect (0 ms)
+[ RUN      ] CrossSectionComplex.VisibleMissedCrossingLargeEps
+[       OK ] CrossSectionComplex.VisibleMissedCrossingLargeEps (0 ms)
+[ RUN      ] CrossSectionComplex.SweepSharedStartPreservesSubdivisions
+[       OK ] CrossSectionComplex.SweepSharedStartPreservesSubdivisions (0 ms)
+[ RUN      ] CrossSectionComplex.SweepOppositeOverlappingRemainders
+[       OK ] CrossSectionComplex.SweepOppositeOverlappingRemainders (0 ms)
+[ RUN      ] CrossSectionComplex.SweepPreservesExtremeScaleResults
+[       OK ] CrossSectionComplex.SweepPreservesExtremeScaleResults (0 ms)
+[ RUN      ] CrossSectionComplex.SweepHighDegreeSharedOriginExactEdges
+[       OK ] CrossSectionComplex.SweepHighDegreeSharedOriginExactEdges (1 ms)
+[ RUN      ] CrossSectionComplex.SweepThreeWayCrossingsExactEdges
+[       OK ] CrossSectionComplex.SweepThreeWayCrossingsExactEdges (0 ms)
+[ RUN      ] CrossSectionComplex.SweepPreservesSignedZeroRepresentative
+[       OK ] CrossSectionComplex.SweepPreservesSignedZeroRepresentative (0 ms)
+[ RUN      ] CrossSectionComplex.SignedZeroReducerPreservesPublicCoordinateBits
+[       OK ] CrossSectionComplex.SignedZeroReducerPreservesPublicCoordinateBits (0 ms)
+[ RUN      ] CrossSectionComplex.SweepRequeuedRemaindersExactOutput
+[       OK ] CrossSectionComplex.SweepRequeuedRemaindersExactOutput (0 ms)
+[ RUN      ] CrossSectionComplex.SweepManySeparatedContours
+[       OK ] CrossSectionComplex.SweepManySeparatedContours (108 ms)
+[ RUN      ] CrossSectionComplex.SweepManySeparatedContoursRotated90
+[       OK ] CrossSectionComplex.SweepManySeparatedContoursRotated90 (42 ms)
+[ RUN      ] CrossSectionComplex.SweepCrossingContours
+[       OK ] CrossSectionComplex.SweepCrossingContours (60 ms)
+[ RUN      ] CrossSectionComplex.OffsetRoundMergingContours
+[       OK ] CrossSectionComplex.OffsetRoundMergingContours (39 ms)
+[ RUN      ] CrossSectionComplex.OffsetMiterWavyRing
+[       OK ] CrossSectionComplex.OffsetMiterWavyRing (71 ms)
+[ RUN      ] CrossSectionComplex.OffsetMiterCleanupChain
+[       OK ] CrossSectionComplex.OffsetMiterCleanupChain (266 ms)
+[ RUN      ] CrossSectionComplex.DifferenceManyContoursFewCrossings
+[       OK ] CrossSectionComplex.DifferenceManyContoursFewCrossings (234 ms)
+[----------] 69 tests from CrossSectionComplex (3057 ms total)
+
+[----------] 1 test from CrossSectionOffsetCorpus
+[ RUN      ] CrossSectionOffsetCorpus.TriangulatesCleanly
+[       OK ] CrossSectionOffsetCorpus.TriangulatesCleanly (76 ms)
+[----------] 1 test from CrossSectionOffsetCorpus (77 ms total)
+
+[----------] 109 tests from Polygon
+[ RUN      ] Polygon.SimpleHole
+[       OK ] Polygon.SimpleHole (0 ms)
+[ RUN      ] Polygon.SimpleHole2
+[       OK ] Polygon.SimpleHole2 (0 ms)
+[ RUN      ] Polygon.MultiMerge
+[       OK ] Polygon.MultiMerge (0 ms)
+[ RUN      ] Polygon.SimpleHoles
+[       OK ] Polygon.SimpleHoles (0 ms)
+[ RUN      ] Polygon.SimpleHoles2
+[       OK ] Polygon.SimpleHoles2 (0 ms)
+[ RUN      ] Polygon.PinchedHole
+[       OK ] Polygon.PinchedHole (0 ms)
+[ RUN      ] Polygon.Looping1
+[       OK ] Polygon.Looping1 (0 ms)
+[ RUN      ] Polygon.Looping2
+[       OK ] Polygon.Looping2 (0 ms)
+[ RUN      ] Polygon.AlignedHoles
+[       OK ] Polygon.AlignedHoles (0 ms)
+[ RUN      ] Polygon.Outers
+[       OK ] Polygon.Outers (0 ms)
+[ RUN      ] Polygon.Holes
+[       OK ] Polygon.Holes (0 ms)
+[ RUN      ] Polygon.Holes2
+[       OK ] Polygon.Holes2 (0 ms)
+[ RUN      ] Polygon.Holes3
+[       OK ] Polygon.Holes3 (0 ms)
+[ RUN      ] Polygon.Holes4
+[       OK ] Polygon.Holes4 (0 ms)
+[ RUN      ] Polygon.SmallHole
+[       OK ] Polygon.SmallHole (0 ms)
+[ RUN      ] Polygon.Precision4
+[       OK ] Polygon.Precision4 (0 ms)
+[ RUN      ] Polygon.CoincidentHole
+[       OK ] Polygon.CoincidentHole (0 ms)
+[ RUN      ] Polygon.Holes5
+[       OK ] Polygon.Holes5 (0 ms)
+[ RUN      ] Polygon.Holes6
+[       OK ] Polygon.Holes6 (0 ms)
+[ RUN      ] Polygon.Holes7
+[       OK ] Polygon.Holes7 (0 ms)
+[ RUN      ] Polygon.Holes8
+[       OK ] Polygon.Holes8 (0 ms)
+[ RUN      ] Polygon.Holes9
+[       OK ] Polygon.Holes9 (0 ms)
+[ RUN      ] Polygon.Eberly
+[       OK ] Polygon.Eberly (0 ms)
+[ RUN      ] Polygon.Ugly
+[       OK ] Polygon.Ugly (0 ms)
+[ RUN      ] Polygon.Sponge4a
+[       OK ] Polygon.Sponge4a (0 ms)
+[ RUN      ] Polygon.CoincidentHole2
+[       OK ] Polygon.CoincidentHole2 (0 ms)
+[ RUN      ] Polygon.CoincidentHole3
+[       OK ] Polygon.CoincidentHole3 (0 ms)
+[ RUN      ] Polygon.CoincidentHole4
+[       OK ] Polygon.CoincidentHole4 (0 ms)
+[ RUN      ] Polygon.Colinear
+[       OK ] Polygon.Colinear (0 ms)
+[ RUN      ] Polygon.Colinear4
+[       OK ] Polygon.Colinear4 (0 ms)
+[ RUN      ] Polygon.Merges
+[       OK ] Polygon.Merges (0 ms)
+[ RUN      ] Polygon.ExtraTriangle
+[       OK ] Polygon.ExtraTriangle (0 ms)
+[ RUN      ] Polygon.SpongeThin
+[       OK ] Polygon.SpongeThin (0 ms)
+[ RUN      ] Polygon.ColinearY
+[       OK ] Polygon.ColinearY (0 ms)
+[ RUN      ] Polygon.NearlyColinearY
+[       OK ] Polygon.NearlyColinearY (0 ms)
+[ RUN      ] Polygon.Concave
+[       OK ] Polygon.Concave (0 ms)
+[ RUN      ] Polygon.Concave2
+[       OK ] Polygon.Concave2 (0 ms)
+[ RUN      ] Polygon.Sliver
+[       OK ] Polygon.Sliver (0 ms)
+[ RUN      ] Polygon.Duplicate
+[       OK ] Polygon.Duplicate (0 ms)
+[ RUN      ] Polygon.Duplicate2
+[       OK ] Polygon.Duplicate2 (0 ms)
+[ RUN      ] Polygon.Folded
+[       OK ] Polygon.Folded (0 ms)
+[ RUN      ] Polygon.NearlyLinear
+[       OK ] Polygon.NearlyLinear (0 ms)
+[ RUN      ] Polygon.Sliver2
+[       OK ] Polygon.Sliver2 (0 ms)
+[ RUN      ] Polygon.Sliver3
+[       OK ] Polygon.Sliver3 (0 ms)
+[ RUN      ] Polygon.Sliver4
+[       OK ] Polygon.Sliver4 (0 ms)
+[ RUN      ] Polygon.Sliver5
+[       OK ] Polygon.Sliver5 (0 ms)
+[ RUN      ] Polygon.Sliver6
+[       OK ] Polygon.Sliver6 (0 ms)
+[ RUN      ] Polygon.Sliver7
+[       OK ] Polygon.Sliver7 (0 ms)
+[ RUN      ] Polygon.Sliver8
+[       OK ] Polygon.Sliver8 (0 ms)
+[ RUN      ] Polygon.Sliver9
+[       OK ] Polygon.Sliver9 (0 ms)
+[ RUN      ] Polygon.Sliver10
+[       OK ] Polygon.Sliver10 (0 ms)
+[ RUN      ] Polygon.Colinear2
+[       OK ] Polygon.Colinear2 (0 ms)
+[ RUN      ] Polygon.Colinear3
+[       OK ] Polygon.Colinear3 (0 ms)
+[ RUN      ] Polygon.Envelope
+[       OK ] Polygon.Envelope (0 ms)
+[ RUN      ] Polygon.Split
+[       OK ] Polygon.Split (0 ms)
+[ RUN      ] Polygon.Duplicates
+[       OK ] Polygon.Duplicates (0 ms)
+[ RUN      ] Polygon.Simple1
+[       OK ] Polygon.Simple1 (0 ms)
+[ RUN      ] Polygon.Simple2
+[       OK ] Polygon.Simple2 (0 ms)
+[ RUN      ] Polygon.Simple3
+[       OK ] Polygon.Simple3 (0 ms)
+[ RUN      ] Polygon.Simple4
+[       OK ] Polygon.Simple4 (0 ms)
+[ RUN      ] Polygon.Simple5
+[       OK ] Polygon.Simple5 (0 ms)
+[ RUN      ] Polygon.Simple6
+[       OK ] Polygon.Simple6 (0 ms)
+[ RUN      ] Polygon.TouchingHole
+[       OK ] Polygon.TouchingHole (0 ms)
+[ RUN      ] Polygon.TouchingHole2
+[       OK ] Polygon.TouchingHole2 (0 ms)
+[ RUN      ] Polygon.Degenerate
+[       OK ] Polygon.Degenerate (0 ms)
+[ RUN      ] Polygon.Degenerate2
+[       OK ] Polygon.Degenerate2 (0 ms)
+[ RUN      ] Polygon.Degenerate3
+[       OK ] Polygon.Degenerate3 (0 ms)
+[ RUN      ] Polygon.Degenerate4
+[       OK ] Polygon.Degenerate4 (0 ms)
+[ RUN      ] Polygon.Degenerate5
+[       OK ] Polygon.Degenerate5 (0 ms)
+[ RUN      ] Polygon.Degenerate6
+[       OK ] Polygon.Degenerate6 (0 ms)
+[ RUN      ] Polygon.Tricky
+[       OK ] Polygon.Tricky (0 ms)
+[ RUN      ] Polygon.Tricky2
+[       OK ] Polygon.Tricky2 (0 ms)
+[ RUN      ] Polygon.Slit
+[       OK ] Polygon.Slit (0 ms)
+[ RUN      ] Polygon.SharedEdge
+[       OK ] Polygon.SharedEdge (0 ms)
+[ RUN      ] Polygon.Precision
+[       OK ] Polygon.Precision (0 ms)
+[ RUN      ] Polygon.Precision2
+[       OK ] Polygon.Precision2 (0 ms)
+[ RUN      ] Polygon.Precision3
+[       OK ] Polygon.Precision3 (0 ms)
+[ RUN      ] Polygon.DegenerateRing
+[       OK ] Polygon.DegenerateRing (0 ms)
+[ RUN      ] Polygon.Sweep
+[       OK ] Polygon.Sweep (0 ms)
+[ RUN      ] Polygon.Hole
+[       OK ] Polygon.Hole (0 ms)
+[ RUN      ] Polygon.Hole2
+[       OK ] Polygon.Hole2 (0 ms)
+[ RUN      ] Polygon.Hole3
+[       OK ] Polygon.Hole3 (0 ms)
+[ RUN      ] Polygon.Separate3
+[       OK ] Polygon.Separate3 (0 ms)
+[ RUN      ] Polygon.Small
+[       OK ] Polygon.Small (0 ms)
+[ RUN      ] Polygon.Comb
+[       OK ] Polygon.Comb (0 ms)
+[ RUN      ] Polygon.Comb2
+[       OK ] Polygon.Comb2 (0 ms)
+[ RUN      ] Polygon.PointPoly
+[       OK ] Polygon.PointPoly (0 ms)
+[ RUN      ] Polygon.KissingZigzag
+[       OK ] Polygon.KissingZigzag (0 ms)
+[ RUN      ] Polygon.Sponge
+[       OK ] Polygon.Sponge (1 ms)
+[ RUN      ] Polygon.Sponge2
+[       OK ] Polygon.Sponge2 (0 ms)
+[ RUN      ] Polygon.SquareHoles
+[       OK ] Polygon.SquareHoles (0 ms)
+[ RUN      ] Polygon.SquareHoles2
+[       OK ] Polygon.SquareHoles2 (0 ms)
+[ RUN      ] Polygon.Woodgrain1
+[       OK ] Polygon.Woodgrain1 (0 ms)
+[ RUN      ] Polygon.Woodgrain2
+[       OK ] Polygon.Woodgrain2 (0 ms)
+[ RUN      ] Polygon.Separate_Quad_And_Tri
+[       OK ] Polygon.Separate_Quad_And_Tri (0 ms)
+[ RUN      ] Polygon.Very_Branchy_With_hole
+[       OK ] Polygon.Very_Branchy_With_hole (0 ms)
+[ RUN      ] Polygon.CondensedMatter64
+[       OK ] Polygon.CondensedMatter64 (0 ms)
+[ RUN      ] Polygon.BarelyValid
+[       OK ] Polygon.BarelyValid (0 ms)
+[ RUN      ] Polygon.SpongeReduced
+[       OK ] Polygon.SpongeReduced (0 ms)
+[ RUN      ] Polygon.Sponge4b
+[       OK ] Polygon.Sponge4b (4 ms)
+[ RUN      ] Polygon.Sponge4
+[       OK ] Polygon.Sponge4 (2 ms)
+[ RUN      ] Polygon.Sponge3
+[       OK ] Polygon.Sponge3 (0 ms)
+[ RUN      ] Polygon.SpongeMore
+[       OK ] Polygon.SpongeMore (0 ms)
+[ RUN      ] Polygon.Sponge3b
+[       OK ] Polygon.Sponge3b (1 ms)
+[ RUN      ] Polygon.Sponge3a
+[       OK ] Polygon.Sponge3a (3 ms)
+[ RUN      ] Polygon.BigSponge
+[       OK ] Polygon.BigSponge (41 ms)
+[ RUN      ] Polygon.Zebra1
+[       OK ] Polygon.Zebra1 (6 ms)
+[ RUN      ] Polygon.Zebra
+[       OK ] Polygon.Zebra (2361 ms)
+[ RUN      ] Polygon.Zebra3
+[       OK ] Polygon.Zebra3 (2320 ms)
+[----------] 109 tests from Polygon (4754 ms total)
+
+[----------] Global test environment tear-down
+[==========] 301 tests from 6 test suites ran. (8325 ms total)
+[  PASSED  ] 301 tests.
