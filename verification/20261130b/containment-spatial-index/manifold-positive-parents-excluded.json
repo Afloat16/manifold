@@ -1,0 +1,7 @@
+{
+  "candidate": "Skip positive-ring parent searches in CrossSection decomposition",
+  "status": "excluded_not_published_or_counted",
+  "reason": "3D Manifold::Decompose in merged upstream PR #1964 already implements the same complete positive/negative parent invariant; rejected as a mechanical 2D transfer under the strict novelty requirement.",
+  "prior_url": "https://github.com/elalish/manifold/pull/1964",
+  "patch": "manifold-positive-parents-excluded.patch"
+}

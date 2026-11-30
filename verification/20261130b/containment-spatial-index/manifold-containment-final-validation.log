@@ -1,0 +1,35 @@
+{'stage': 'build-final', 'command': ['taskset', '-c', '3', '/workspace/scratch/bca8d20cf45d/numeric_new/manifold-py/bin/cmake', '--build', 'build', '-j', '1'], 'exit_code': 0}
+{'stage': 'native-final', 'command': ['taskset', '-c', '3', './build/test/manifold_test', '--gtest_filter=CrossSection.*:CrossSectionComplex.*:CrossSectionOffsetCorpus.*:Boolean2.*:CBIND.*-CBIND.meshgl_options_short_size_aborts'], 'exit_code': 0}
+{'stage': 'python-final', 'command': ['taskset', '-c', '3', '/workspace/scratch/bca8d20cf45d/numeric_new/manifold-py/bin/python', '-m', 'pytest', '-q', 'bindings/python/tests'], 'exit_code': 0}
+{"file": "00-A.json", "lane": "A", "elapsed_seconds": 3.411452293395996, "libraries": {"/workspace/scratch/bca8d20cf45d/numeric_new/manifold-baseline/libmanifold.so.3": "7accda78a084c08314fb66c749577cec8098457d43f9c161e31541929382b43d"}}
+{"file": "01-B.json", "lane": "B", "elapsed_seconds": 2.325072765350342, "libraries": {"/workspace/scratch/bca8d20cf45d/manifold-containment/build/src/libmanifold.so.3.5.1": "2709ed7b58b22f8b2ca5de92a74cf0ffe94a349a5463e9611380af1c5f9680f3"}}
+{"file": "02-B.json", "lane": "B", "elapsed_seconds": 2.397498607635498, "libraries": {"/workspace/scratch/bca8d20cf45d/manifold-containment/build/src/libmanifold.so.3.5.1": "2709ed7b58b22f8b2ca5de92a74cf0ffe94a349a5463e9611380af1c5f9680f3"}}
+{"file": "03-A.json", "lane": "A", "elapsed_seconds": 7.017276763916016, "libraries": {"/workspace/scratch/bca8d20cf45d/numeric_new/manifold-baseline/libmanifold.so.3": "7accda78a084c08314fb66c749577cec8098457d43f9c161e31541929382b43d"}}
+{"file": "04-A.json", "lane": "A", "elapsed_seconds": 7.067467927932739, "libraries": {"/workspace/scratch/bca8d20cf45d/numeric_new/manifold-baseline/libmanifold.so.3": "7accda78a084c08314fb66c749577cec8098457d43f9c161e31541929382b43d"}}
+{"file": "05-B.json", "lane": "B", "elapsed_seconds": 1.7153520584106445, "libraries": {"/workspace/scratch/bca8d20cf45d/manifold-containment/build/src/libmanifold.so.3.5.1": "2709ed7b58b22f8b2ca5de92a74cf0ffe94a349a5463e9611380af1c5f9680f3"}}
+{"file": "06-B.json", "lane": "B", "elapsed_seconds": 0.8573071956634521, "libraries": {"/workspace/scratch/bca8d20cf45d/manifold-containment/build/src/libmanifold.so.3.5.1": "2709ed7b58b22f8b2ca5de92a74cf0ffe94a349a5463e9611380af1c5f9680f3"}}
+{"file": "07-A.json", "lane": "A", "elapsed_seconds": 2.1217899322509766, "libraries": {"/workspace/scratch/bca8d20cf45d/numeric_new/manifold-baseline/libmanifold.so.3": "7accda78a084c08314fb66c749577cec8098457d43f9c161e31541929382b43d"}}
+empty 0.001165 0.00124 0.9395161290322581
+single_circle 0.0013575 0.0012245 1.1086157615353207
+4_disjoint_squares 0.002256 0.0023135 0.9751458828614654
+64_disjoint_squares 0.030323 0.030267500000000003 1.0018336499545717
+512_disjoint_squares 0.7619385 0.292748 2.6027112055419677
+2048_disjoint_squares 11.1464575 1.3093054999999998 8.513259510480939
+8192_disjoint_squares 157.2258975 5.3389135 29.449043798892788
+256_disjoint_circles 0.28164500000000003 0.174958 1.6097863487236939
+256_circles_mirrored_translated 0.2828095 0.175776 1.6089198752958311
+512_clustered_squares_far_outlier 0.7493129999999999 0.29423299999999997 2.546665397830971
+256_nested_square_rings 3.389164 3.275196 1.0347973067871357
+one_outer_16_holes 0.005435499999999999 0.0054199999999999995 1.002859778597786
+one_outer_64_holes 0.0254985 0.025502499999999997 0.999843152632095
+one_outer_256_holes 0.20352 0.12754500000000002 1.595672115723862
+one_outer_1024_holes 2.6788345 0.600128 4.463771895328996
+one_outer_4096_holes 39.7291245 2.5463215000000003 15.602556275788423
+16_disjoint_annuli 0.013108999999999999 0.012299500000000001 1.0658156835643724
+128_disjoint_annuli 0.242567 0.127993 1.8951583289711158
+512_disjoint_annuli 2.972438 0.620647 4.7892570172739095
+nested_holes_islands 1.073517 1.007207 1.065835523382979
+concave_outer_hole_island 0.003617 0.003415 1.0591508052708638
+tangent_hole_0 0.00592 0.0055245 1.0715901891573898
+tangent_hole_1e-10 0.005339 0.0050935 1.0481986845980171
+tangent_hole_1e-06 0.0053535 0.0051125 1.0471393643031786

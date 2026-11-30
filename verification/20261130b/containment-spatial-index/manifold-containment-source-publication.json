@@ -1,0 +1,26 @@
+{
+  "commit": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "b8251dc941ac261270fba3ccbbfc4532a3c43f20"
+    },
+    "isError": false
+  },
+  "branch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "branch": "perf/index-cross-section-containment-20261130b"
+    },
+    "isError": false
+  }
+}

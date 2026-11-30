@@ -1,0 +1,2013 @@
+[
+  {
+    "i": 0,
+    "payload": {
+      "name": "master",
+      "commit": {
+        "sha": "a945474eafae5e64c47d3a809d52be556985c607",
+        "node_id": "C_kwDOCk1tjtoAKGE5NDU0NzRlYWZhZTVlNjRjNDdkM2E4MDlkNTJiZTU1Njk4NWM2MDc",
+        "commit": {
+          "author": {
+            "name": "Afloat",
+            "email": "ShuffleMonkey@163.com",
+            "date": "2026-11-29T20:13:35Z"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com",
+            "date": "2026-11-29T20:13:35Z"
+          },
+          "message": "fix: retain obtuse dihedral angles in mean curvature (#2122)\n\n* fix: retain obtuse dihedral angles in mean curvature\n\n* test: cover mean curvature on rotated cubes",
+          "tree": {
+            "sha": "78d3559b10713c559a7b97a48967536a59556301",
+            "url": "https://api.github.com/repos/elalish/manifold/git/trees/78d3559b10713c559a7b97a48967536a59556301"
+          },
+          "url": "https://api.github.com/repos/elalish/manifold/git/commits/a945474eafae5e64c47d3a809d52be556985c607",
+          "comment_count": 0,
+          "verification": {
+            "verified": true,
+            "reason": "valid",
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrDIdvCRC1aQ7uu5UhlAAAjDsQAK5Y7h/GTRVNuNkX42SoCE0f\nN0S8oT5RLXk1Iy1IeI1L9LgNrWAhj5TmLruqaFlUafXw0Aik9ugQFo6vgEXkhBOK\nCknLNB3Ffq6kOsALFRs+a5tpExsTOK1A0SQ57sLI/CZAw1+Mgm7o11XO6CW8g1h9\nHRNjfwtomyPShNS8MKLiReyf5m9ea4gYYV93l1WJoGq1e40pAPwI6GjUufIB2LxQ\nat7dPFDtA5PYKQx57Od7X6MfWwv0g+GPCIOs4j1Dz+WjB5s98t+54VXgN27COz9c\nUT/M2Yvkj87GYUC50UgPdnVrNWerw9fZPnvLp+8tYRHQt3FfTeexFixrjLp/Nq2L\nonzdBi7ipFIlYyKpTG3EW5IMvZf9vP4tRtTzz7tC7UstFTNwmVn35XGcg5+iRIaW\nQFuBgp6/ittVYhum6Zld52MujzIbFFjKuhgQuASa2nbkZQYHGYjL8/aeRoEHBRxj\nxd0YhmcExdoKD6hxs6QvnBjUM3rHfqbb8NHBAhTirEFpDFM5NDd2jeyFjwiC4snO\n6SZiXX42y11NyKsLm6KheWKWYeZhLXs8Rbn5Dnc9l++Jk1oI4Z+U7kwsFBVHucZW\nXy1TaAAz1FxgINTXnYq99uMsFs1w8iNng/RuOgdVT2BUvGp2l4axBdKEu+OcRMUO\nSajwzjgGrCYvLiAsVQIK\n=gcP2\n-----END PGP SIGNATURE-----\n",
+            "payload": "tree 78d3559b10713c559a7b97a48967536a59556301\nparent 74477128a747a70376ab9509de821cb6bb584267\nauthor Afloat <ShuffleMonkey@163.com> 1795983215 +0800\ncommitter GitHub <noreply@github.com> 1795983215 -0800\n\nfix: retain obtuse dihedral angles in mean curvature (#2122)\n\n* fix: retain obtuse dihedral angles in mean curvature\n\n* test: cover mean curvature on rotated cubes",
+            "verified_at": "2026-11-29T20:13:36Z"
+          }
+        },
+        "url": "https://api.github.com/repos/elalish/manifold/commits/a945474eafae5e64c47d3a809d52be556985c607",
+        "html_url": "https://github.com/elalish/manifold/commit/a945474eafae5e64c47d3a809d52be556985c607",
+        "comments_url": "https://api.github.com/repos/elalish/manifold/commits/a945474eafae5e64c47d3a809d52be556985c607/comments",
+        "author": {
+          "login": "Afloat16",
+          "id": 132809511,
+          "node_id": "U_kgDOB-qDJw",
+          "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/Afloat16",
+          "html_url": "https://github.com/Afloat16",
+          "followers_url": "https://api.github.com/users/Afloat16/followers",
+          "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+          "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+          "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+          "repos_url": "https://api.github.com/users/Afloat16/repos",
+          "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "committer": {
+          "login": "web-flow",
+          "id": 19864447,
+          "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+          "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/web-flow",
+          "html_url": "https://github.com/web-flow",
+          "followers_url": "https://api.github.com/users/web-flow/followers",
+          "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+          "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+          "organizations_url": "https://api.github.com/users/web-flow/orgs",
+          "repos_url": "https://api.github.com/users/web-flow/repos",
+          "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/web-flow/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "parents": [
+          {
+            "sha": "74477128a747a70376ab9509de821cb6bb584267",
+            "url": "https://api.github.com/repos/elalish/manifold/commits/74477128a747a70376ab9509de821cb6bb584267",
+            "html_url": "https://github.com/elalish/manifold/commit/74477128a747a70376ab9509de821cb6bb584267"
+          }
+        ]
+      },
+      "_links": {
+        "self": "https://api.github.com/repos/elalish/manifold/branches/master",
+        "html": "https://github.com/elalish/manifold/tree/master"
+      },
+      "protected": true,
+      "protection": {
+        "enabled": true,
+        "required_status_checks": {
+          "enforcement_level": "everyone",
+          "contexts": [
+            "check_format",
+            "WASM (TBB:OFF, DEBUG:OFF)",
+            "WASM (TBB:OFF, DEBUG:ON)",
+            "WASM (TBB:ON, DEBUG:OFF)",
+            "WASM (TBB:ON, DEBUG:ON)",
+            "Windows (TBB:OFF, SHARED:OFF)",
+            "Windows (TBB:OFF, SHARED:ON)",
+            "Windows (TBB:ON, SHARED:OFF)",
+            "Windows (TBB:ON, SHARED:ON)",
+            "MXE (TBB:false)",
+            "MXE (TBB:true)",
+            "build_mac_builtin_tbb",
+            "build_nix (manifold-js)",
+            "build_nix (manifold-js-tbb)",
+            "build_nix (manifold-none)",
+            "build_nix (manifold-tbb)",
+            "build_nix (manifold3d)",
+            "MacOS (TBB:false, shared lib:false, macos-latest)",
+            "MacOS (TBB:false, shared lib:true, macos-latest)",
+            "MacOS (TBB:true, shared lib:false, macos-latest)",
+            "MacOS (TBB:true, shared lib:true, macos-latest)",
+            "MacOS (TBB:false, shared lib:false, macos-15-intel)",
+            "MacOS (TBB:false, shared lib:true, macos-15-intel)",
+            "MacOS (TBB:true, shared lib:false, macos-15-intel)",
+            "MacOS (TBB:true, shared lib:true, macos-15-intel)",
+            "code coverage (OFF)",
+            "fuzzer (ubuntu-24.04)",
+            "fuzzer (macos-latest)",
+            "Cross-platform determinism check",
+            "TSAN (GCC 14, TBB_SANITIZE=thread)",
+            "NO_IOSTREAM (clang)",
+            "GCC 14 (TBB:ON)",
+            "GCC 14 (TBB:OFF)",
+            "GCC 11 (TBB:ON)",
+            "GCC 13 (TBB:ON)",
+            "GCC 13 (TBB:OFF)",
+            "Libc++ hardened (clang, EXTENSIVE, TBB:ON)",
+            "Libc++ hardened (clang, EXTENSIVE, TBB:OFF)",
+            "perfTest base-vs-head guard"
+          ],
+          "checks": [
+            {
+              "context": "check_format",
+              "app_id": 15368
+            },
+            {
+              "context": "WASM (TBB:OFF, DEBUG:OFF)",
+              "app_id": 15368
+            },
+            {
+              "context": "WASM (TBB:OFF, DEBUG:ON)",
+              "app_id": 15368
+            },
+            {
+              "context": "WASM (TBB:ON, DEBUG:OFF)",
+              "app_id": 15368
+            },
+            {
+              "context": "WASM (TBB:ON, DEBUG:ON)",
+              "app_id": 15368
+            },
+            {
+              "context": "Windows (TBB:OFF, SHARED:OFF)",
+              "app_id": 15368
+            },
+            {
+              "context": "Windows (TBB:OFF, SHARED:ON)",
+              "app_id": 15368
+            },
+            {
+              "context": "Windows (TBB:ON, SHARED:OFF)",
+              "app_id": 15368
+            },
+            {
+              "context": "Windows (TBB:ON, SHARED:ON)",
+              "app_id": 15368
+            },
+            {
+              "context": "MXE (TBB:false)",
+              "app_id": 15368
+            },
+            {
+              "context": "MXE (TBB:true)",
+              "app_id": 15368
+            },
+            {
+              "context": "build_mac_builtin_tbb",
+              "app_id": 15368
+            },
+            {
+              "context": "build_nix (manifold-js)",
+              "app_id": 15368
+            },
+            {
+              "context": "build_nix (manifold-js-tbb)",
+              "app_id": 15368
+            },
+            {
+              "context": "build_nix (manifold-none)",
+              "app_id": 15368
+            },
+            {
+              "context": "build_nix (manifold-tbb)",
+              "app_id": 15368
+            },
+            {
+              "context": "build_nix (manifold3d)",
+              "app_id": 15368
+            },
+            {
+              "context": "MacOS (TBB:false, shared lib:false, macos-latest)",
+              "app_id": 15368
+            },
+            {
+              "context": "MacOS (TBB:false, shared lib:true, macos-latest)",
+              "app_id": 15368
+            },
+            {
+              "context": "MacOS (TBB:true, shared lib:false, macos-latest)",
+              "app_id": 15368
+            },
+            {
+              "context": "MacOS (TBB:true, shared lib:true, macos-latest)",
+              "app_id": 15368
+            },
+            {
+              "context": "MacOS (TBB:false, shared lib:false, macos-15-intel)",
+              "app_id": 15368
+            },
+            {
+              "context": "MacOS (TBB:false, shared lib:true, macos-15-intel)",
+              "app_id": 15368
+            },
+            {
+              "context": "MacOS (TBB:true, shared lib:false, macos-15-intel)",
+              "app_id": 15368
+            },
+            {
+              "context": "MacOS (TBB:true, shared lib:true, macos-15-intel)",
+              "app_id": 15368
+            },
+            {
+              "context": "code coverage (OFF)",
+              "app_id": 15368
+            },
+            {
+              "context": "fuzzer (ubuntu-24.04)",
+              "app_id": 15368
+            },
+            {
+              "context": "fuzzer (macos-latest)",
+              "app_id": 15368
+            },
+            {
+              "context": "Cross-platform determinism check",
+              "app_id": 15368
+            },
+            {
+              "context": "TSAN (GCC 14, TBB_SANITIZE=thread)",
+              "app_id": 15368
+            },
+            {
+              "context": "NO_IOSTREAM (clang)",
+              "app_id": 15368
+            },
+            {
+              "context": "GCC 14 (TBB:ON)",
+              "app_id": 15368
+            },
+            {
+              "context": "GCC 14 (TBB:OFF)",
+              "app_id": 15368
+            },
+            {
+              "context": "GCC 11 (TBB:ON)",
+              "app_id": 15368
+            },
+            {
+              "context": "GCC 13 (TBB:ON)",
+              "app_id": 15368
+            },
+            {
+              "context": "GCC 13 (TBB:OFF)",
+              "app_id": 15368
+            },
+            {
+              "context": "Libc++ hardened (clang, EXTENSIVE, TBB:ON)",
+              "app_id": 15368
+            },
+            {
+              "context": "Libc++ hardened (clang, EXTENSIVE, TBB:OFF)",
+              "app_id": 15368
+            },
+            {
+              "context": "perfTest base-vs-head guard",
+              "app_id": 15368
+            }
+          ]
+        }
+      },
+      "protection_url": "https://api.github.com/repos/elalish/manifold/branches/master/protection"
+    }
+  },
+  {
+    "i": 1,
+    "payload": {
+      "total_count": 3,
+      "incomplete_results": false,
+      "items": [
+        {
+          "url": "https://api.github.com/repos/elalish/manifold/issues/2123",
+          "repository_url": "https://api.github.com/repos/elalish/manifold",
+          "labels_url": "https://api.github.com/repos/elalish/manifold/issues/2123/labels{/name}",
+          "comments_url": "https://api.github.com/repos/elalish/manifold/issues/2123/comments",
+          "events_url": "https://api.github.com/repos/elalish/manifold/issues/2123/events",
+          "html_url": "https://github.com/elalish/manifold/pull/2123",
+          "id": 6680297267,
+          "node_id": "PR_kwDOCk1tjs8AAAABSuy16Q",
+          "number": 2123,
+          "title": "perf: buffer OBJ rows until the completed mesh is flushed",
+          "user": {
+            "login": "Afloat16",
+            "id": 132809511,
+            "node_id": "U_kgDOB-qDJw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Afloat16",
+            "html_url": "https://github.com/Afloat16",
+            "followers_url": "https://api.github.com/users/Afloat16/followers",
+            "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+            "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+            "repos_url": "https://api.github.com/users/Afloat16/repos",
+            "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "labels": [],
+          "state": "open",
+          "locked": false,
+          "assignees": [],
+          "milestone": null,
+          "comments": 2,
+          "created_at": "2026-11-29T15:06:06Z",
+          "updated_at": "2026-11-30T02:52:29Z",
+          "closed_at": null,
+          "assignee": null,
+          "author_association": "CONTRIBUTOR",
+          "issue_field_values": [],
+          "type": null,
+          "active_lock_reason": null,
+          "draft": false,
+          "pull_request": {
+            "url": "https://api.github.com/repos/elalish/manifold/pulls/2123",
+            "html_url": "https://github.com/elalish/manifold/pull/2123",
+            "diff_url": "https://github.com/elalish/manifold/pull/2123.diff",
+            "patch_url": "https://github.com/elalish/manifold/pull/2123.patch",
+            "merged_at": null
+          },
+          "body": "## Problem\r\n\r\nThe OBJ writer uses `std::endl` after every header, vertex and face. On an ordinary buffered file stream, each line therefore flushes the stream buffer, making large debug exports perform one explicit flush per row.\r\n\r\n## Change\r\n\r\nWrite intermediate line endings with `\\n` and retain `std::endl` on the final mesh marker. The completed mesh is still flushed before either public writer returns. Stream flags such as `unitbuf` remain under the caller's control.\r\n\r\nThe branch now includes `master` through `a945474eafae5e64c47d3a809d52be556985c607`, including #2111's write/flush-error reporting and #2112's precision and hex-reader fixes. The header conflict is resolved by retaining both the `scientific` format label and buffered `\\n` line endings. Relative to this base, numeric formatting, face sorting, output bytes, return-status behavior and the reader are unchanged.\r\n\r\nThe public-API `ObjFlushesCompletedMeshOnce` regression remains. The redundant `ObjBufferedOutputPreservesGeometry` test was removed as suggested in review; the existing round-trip and precision tests cover that behavior.\r\n\r\n## Verification on the merged tree\r\n\r\n- **12/12** `Manifold.Obj*` tests pass in decimal mode and **12/12** pass with `MANIFOLD_OBJ_HEX_FLOAT=1`, including exact-double round trips and short-write/flush-error reporting.\r\n- The flush regression covers empty and refined meshes through both `WriteOBJ(stream, MeshGL64)` and `Manifold::WriteOBJ(stream)`, and verifies that the complete trailer reaches the stream buffer before return.\r\n- Loading the same test executable against the unchanged current-master production library makes the flush regression fail in both formats. The loaded library paths were verified with `ldd`.\r\n- GCC 14.2.0, C++17, `-O1 -ffp-contract=off -fexcess-precision=standard`, debug assertions, GoogleTest 1.17.0, and the sequential backend; built with the repository's CMake test target.\r\n- Changed-line clang-format 20.1.8 and `git diff --check` pass.\r\n- Current head: `75b41610361b68084fc0b23ba08d746a08d22986`. All **45 upstream checks pass** for this head, including Linux/macOS/Windows, WASM, Nix, sanitizers, coverage, and cross-platform determinism. [CI run](https://github.com/elalish/manifold/actions/runs/46335623318) · [All checks](https://github.com/elalish/manifold/pull/2123/checks).\r\n\r\n### Initial file-output measurement\r\n\r\nThe initial patch was measured before #2112's precision change, against `8b54948c7bb71cff20cdaf12c92898a33d183b0c`. These measurements have not been rerun on the merged tree.\r\n\r\nA native helper exports `Manifold::Cube().Refine(128)` (98,306 vertices, 196,608 triangles) through a real `std::filebuf`. It counts calls to `sync()` and times the public member writer, excluding mesh construction. Three alternating fresh processes per revision and format use the same release build and temporary output path.\r\n\r\n| Format in that baseline | Median before | Median after | Output size |\r\n| --- | ---: | ---: | ---: |\r\n| Fixed | 0.222693 s | 0.114297 s | 10,550,453 bytes |\r\n| Hex | 0.171583 s | 0.0961866 s | 10,255,538 bytes |\r\n\r\nIn every run, explicit stream flushes fell from 294,918 to one. All six files within each format had identical SHA-256 hashes. Timings have visible run-to-run variation and describe that local fixture, not a guaranteed filesystem speedup or durable-storage benchmark.\r\n",
+          "reactions": {
+            "url": "https://api.github.com/repos/elalish/manifold/issues/2123/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "timeline_url": "https://api.github.com/repos/elalish/manifold/issues/2123/timeline",
+          "performed_via_github_app": null,
+          "state_reason": null,
+          "score": 1
+        },
+        {
+          "url": "https://api.github.com/repos/elalish/manifold/issues/2119",
+          "repository_url": "https://api.github.com/repos/elalish/manifold",
+          "labels_url": "https://api.github.com/repos/elalish/manifold/issues/2119/labels{/name}",
+          "comments_url": "https://api.github.com/repos/elalish/manifold/issues/2119/comments",
+          "events_url": "https://api.github.com/repos/elalish/manifold/issues/2119/events",
+          "html_url": "https://github.com/elalish/manifold/pull/2119",
+          "id": 6675787835,
+          "node_id": "PR_kwDOCk1tjs8AAAABSrT6BA",
+          "number": 2119,
+          "title": "fix: stop OBJ imports after input stream failures",
+          "user": {
+            "login": "Afloat16",
+            "id": 132809511,
+            "node_id": "U_kgDOB-qDJw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Afloat16",
+            "html_url": "https://github.com/Afloat16",
+            "followers_url": "https://api.github.com/users/Afloat16/followers",
+            "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+            "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+            "repos_url": "https://api.github.com/users/Afloat16/repos",
+            "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "labels": [],
+          "state": "open",
+          "locked": false,
+          "assignees": [],
+          "milestone": null,
+          "comments": 3,
+          "created_at": "2026-11-29T06:40:55Z",
+          "updated_at": "2026-11-29T13:39:20Z",
+          "closed_at": null,
+          "assignee": null,
+          "author_association": "CONTRIBUTOR",
+          "issue_field_values": [],
+          "type": null,
+          "active_lock_reason": null,
+          "draft": false,
+          "pull_request": {
+            "url": "https://api.github.com/repos/elalish/manifold/pulls/2119",
+            "html_url": "https://github.com/elalish/manifold/pull/2119",
+            "diff_url": "https://github.com/elalish/manifold/pull/2119.diff",
+            "patch_url": "https://github.com/elalish/manifold/pull/2119.patch",
+            "merged_at": null
+          },
+          "body": "## Change\r\n\r\nStop `ReadOBJMesh` when the input stream is no longer good. A read failure can set `badbit` or `failbit` without reaching EOF, leaving both public `ReadOBJ` APIs in an endless loop when the condition checks only `eofbit`.\r\n\r\nAs requested in review, the PR now contains only the one-line change in `src/impl.cpp`. `test/manifold_test.cpp` matches the base exactly.\r\n\r\n## Validation\r\n\r\n- `git diff --check` passes.\r\n- All 45 checks pass on the current one-line-only head, `44c23ecf6a41ce4aa70e91c0ef5b3d75ec4d59ed`: the [build and test matrix](https://github.com/elalish/manifold/actions/runs/46246692301), [format check](https://github.com/elalish/manifold/actions/runs/46246692216), and [ThreadSanitizer](https://github.com/elalish/manifold/actions/runs/46246692151).\r\n",
+          "reactions": {
+            "url": "https://api.github.com/repos/elalish/manifold/issues/2119/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "timeline_url": "https://api.github.com/repos/elalish/manifold/issues/2119/timeline",
+          "performed_via_github_app": null,
+          "state_reason": null,
+          "score": 1
+        },
+        {
+          "url": "https://api.github.com/repos/elalish/manifold/issues/2113",
+          "repository_url": "https://api.github.com/repos/elalish/manifold",
+          "labels_url": "https://api.github.com/repos/elalish/manifold/issues/2113/labels{/name}",
+          "comments_url": "https://api.github.com/repos/elalish/manifold/issues/2113/comments",
+          "events_url": "https://api.github.com/repos/elalish/manifold/issues/2113/events",
+          "html_url": "https://github.com/elalish/manifold/pull/2113",
+          "id": 6646391322,
+          "node_id": "PR_kwDOCk1tjs8AAAABSWkUag",
+          "number": 2113,
+          "title": "fix: keep Gaussian curvature finite for nearly collinear edges",
+          "user": {
+            "login": "Afloat16",
+            "id": 132809511,
+            "node_id": "U_kgDOB-qDJw",
+            "avatar_url": "https://avatars.githubusercontent.com/u/132809511?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Afloat16",
+            "html_url": "https://github.com/Afloat16",
+            "followers_url": "https://api.github.com/users/Afloat16/followers",
+            "following_url": "https://api.github.com/users/Afloat16/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Afloat16/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Afloat16/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Afloat16/subscriptions",
+            "organizations_url": "https://api.github.com/users/Afloat16/orgs",
+            "repos_url": "https://api.github.com/users/Afloat16/repos",
+            "events_url": "https://api.github.com/users/Afloat16/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Afloat16/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "labels": [],
+          "state": "open",
+          "locked": false,
+          "assignees": [],
+          "milestone": null,
+          "comments": 4,
+          "created_at": "2026-11-27T12:25:34Z",
+          "updated_at": "2026-11-30T02:53:28Z",
+          "closed_at": null,
+          "assignee": null,
+          "author_association": "CONTRIBUTOR",
+          "issue_field_values": [],
+          "type": null,
+          "active_lock_reason": null,
+          "draft": false,
+          "pull_request": {
+            "url": "https://api.github.com/repos/elalish/manifold/pulls/2113",
+            "html_url": "https://github.com/elalish/manifold/pull/2113",
+            "diff_url": "https://github.com/elalish/manifold/pull/2113.diff",
+            "patch_url": "https://github.com/elalish/manifold/pull/2113.patch",
+            "merged_at": null
+          },
+          "body": "## Problem\r\n\r\n`CalculateCurvature` can emit NaN Gaussian curvature for a valid, nondegenerate mesh. The cosine computed from two normalized triangle edges can round slightly outside `[-1, 1]`, so the corner-angle `acos` returns NaN.\r\n\r\nA four-vertex `MeshGL64` tetrahedron with positions `(0,0,0), (1,1,1), (2,2+1e-8,2), (0,0,-1)` reproduces this: it has `NoError` status, four triangles, no degenerate triangles, and positive volume, but two Gaussian-curvature values are NaN.\r\n\r\n## Changes\r\n\r\nClamp the two Gaussian corner-angle cosine inputs to their mathematical domain before calling `acos`. Relative to current `master`, the mean-curvature implementation, summation order, property layout, and geometry are unchanged.\r\n\r\nThe branch now includes `master` through `a945474eafae5e64c47d3a809d52be556985c607`. The test insertion conflict with #2122 is resolved by preserving its three mean-curvature regressions and placing the two Gaussian regressions immediately after them.\r\n\r\n## Verification on the merged tree\r\n\r\nThe Gaussian regressions cover three thin-face heights at three geometry scales, finite values against an independent `atan2` corner-angle reference, and preservation of existing property channels and input geometry for Gaussian-only and combined Gaussian/mean requests. Each geometric case checks normal construction, positive volume, zero degenerate triangles, and triangle altitudes greater than ten times the mesh epsilon.\r\n\r\n- **49/49** `Properties.*` and `Smooth.*` tests pass, including #2122's obtuse-dihedral and rotated-cube coverage.\r\n- The same test executable, loaded against the unchanged current-master production library, fails both Gaussian regressions. The loaded library paths were verified with `ldd`.\r\n- The merged tree was built with the repository's CMake test target: GCC 14.2.0, C++17, `-O1 -ffp-contract=off -fexcess-precision=standard`, debug assertions, GoogleTest 1.17.0, and the sequential backend (`MANIFOLD_PAR=-1`).\r\n- Changed-line clang-format 20.1.8 and `git diff --check` pass.\r\n- Current head: `18c4e0bd0fc90ea0b0ed445d366b40ba52683e16`. All **45 upstream checks pass** for this head, including Linux/macOS/Windows, WASM, Nix, sanitizers, coverage, and cross-platform determinism. [CI run](https://github.com/elalish/manifold/actions/runs/46335587852) · [All checks](https://github.com/elalish/manifold/pull/2113/checks).\r\n",
+          "reactions": {
+            "url": "https://api.github.com/repos/elalish/manifold/issues/2113/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+          },
+          "timeline_url": "https://api.github.com/repos/elalish/manifold/issues/2113/timeline",
+          "performed_via_github_app": null,
+          "state_reason": null,
+          "score": 1
+        }
+      ],
+      "search_type": "lexical"
+    }
+  },
+  {
+    "i": 2,
+    "payload": {
+      "url": "https://api.github.com/repos/elalish/manifold/pulls/1751",
+      "id": 3826387508,
+      "node_id": "PR_kwDOCk1tjs7kEgo0",
+      "html_url": "https://github.com/elalish/manifold/pull/1751",
+      "diff_url": "https://github.com/elalish/manifold/pull/1751.diff",
+      "patch_url": "https://github.com/elalish/manifold/pull/1751.patch",
+      "issue_url": "https://api.github.com/repos/elalish/manifold/issues/1751",
+      "commits_url": "https://api.github.com/repos/elalish/manifold/pulls/1751/commits",
+      "review_comments_url": "https://api.github.com/repos/elalish/manifold/pulls/1751/comments",
+      "review_comment_url": "https://api.github.com/repos/elalish/manifold/pulls/comments{/number}",
+      "comments_url": "https://api.github.com/repos/elalish/manifold/issues/1751/comments",
+      "statuses_url": "https://api.github.com/repos/elalish/manifold/statuses/778cc0f4a0c66410b07c65533e13f1a9caafb60b",
+      "number": 1751,
+      "state": "closed",
+      "locked": false,
+      "title": "Cut over CrossSection from Clipper2 to boolean2",
+      "user": {
+        "login": "zmerlynn",
+        "id": 4942464,
+        "node_id": "MDQ6VXNlcjQ5NDI0NjQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/4942464?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/zmerlynn",
+        "html_url": "https://github.com/zmerlynn",
+        "followers_url": "https://api.github.com/users/zmerlynn/followers",
+        "following_url": "https://api.github.com/users/zmerlynn/following{/other_user}",
+        "gists_url": "https://api.github.com/users/zmerlynn/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/zmerlynn/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/zmerlynn/subscriptions",
+        "organizations_url": "https://api.github.com/users/zmerlynn/orgs",
+        "repos_url": "https://api.github.com/users/zmerlynn/repos",
+        "events_url": "https://api.github.com/users/zmerlynn/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/zmerlynn/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Makes the in-tree boolean2 backend (core #1722, offset/decompose #1749) the sole `CrossSection` implementation and removes the Clipper2 dependency, the `MANIFOLD_CROSS_SECTION_BACKEND` selector, and the related CI and packaging plumbing.\n\nThe public `CrossSection` API is unchanged. `FillRule` stays in the signature, but boolean2 is Positive-only, so a non-Positive argument is ignored (and rejected under `MANIFOLD_ASSERT`); the constructor docs note this.\n\n`Samples.Sponge4` extrudes a simplified projection of the cut sponge and bounds its near-degenerate triangle count; the bound is raised 32 -> 80. boolean2 and clipper2 simplify to the same vertices, area, and topology, but their coordinates differ at the sub-tolerance (~1e-13) level, so a few more triangles fall in the degenerate band. `Genus` is unchanged, so it's a numerical artifact rather than a geometry change.\n\nAdditional `CrossSection` tests and a fuzz harness follow in a later PR. Full `manifold_test` passes and `manifold3d` builds; no Clipper2 dependency remains.\n",
+      "labels": [
+        {
+          "id": 7089252912,
+          "node_id": "LA_kwDOCk1tjs8AAAABpo1qMA",
+          "url": "https://api.github.com/repos/elalish/manifold/labels/breaking%20change",
+          "name": "breaking change",
+          "description": "API changes for major versions",
+          "color": "0052cc",
+          "default": false,
+          "archived_at": null,
+          "archived_by": null
+        }
+      ],
+      "milestone": null,
+      "active_lock_reason": null,
+      "created_at": "2026-06-08T19:48:26Z",
+      "updated_at": "2026-11-30T00:17:14Z",
+      "closed_at": "2026-06-10T20:06:38Z",
+      "merged_at": "2026-06-10T20:06:38Z",
+      "merge_commit_sha": "db042ab153bf8e5dbef2eb00990e8024c2f272ec",
+      "assignee": null,
+      "assignees": [],
+      "requested_reviewers": [],
+      "requested_teams": [],
+      "head": {
+        "label": "zmerlynn:pr/boolean2-backend-wiring",
+        "ref": "pr/boolean2-backend-wiring",
+        "repo": {
+          "id": 1205559313,
+          "node_id": "R_kgDOR9tgEQ",
+          "name": "manifold",
+          "full_name": "zmerlynn/manifold",
+          "owner": {
+            "login": "zmerlynn",
+            "id": 4942464,
+            "node_id": "MDQ6VXNlcjQ5NDI0NjQ=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/4942464?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/zmerlynn",
+            "html_url": "https://github.com/zmerlynn",
+            "followers_url": "https://api.github.com/users/zmerlynn/followers",
+            "following_url": "https://api.github.com/users/zmerlynn/following{/other_user}",
+            "gists_url": "https://api.github.com/users/zmerlynn/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/zmerlynn/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/zmerlynn/subscriptions",
+            "organizations_url": "https://api.github.com/users/zmerlynn/orgs",
+            "repos_url": "https://api.github.com/users/zmerlynn/repos",
+            "events_url": "https://api.github.com/users/zmerlynn/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/zmerlynn/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": true,
+          "archived": false,
+          "disabled": false,
+          "description": "Geometry library for topological robustness",
+          "homepage": null,
+          "language": "C++",
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 0,
+          "forks": 0,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "watchers": 0,
+          "open_issues_count": 0,
+          "open_issues": 0,
+          "size": 72720,
+          "default_branch": "local/fork-ci-fuzz",
+          "has_issues": true,
+          "has_projects": true,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_downloads": false,
+          "has_discussions": false,
+          "has_pull_requests": true,
+          "pushed_at": "2026-11-30T02:34:18Z",
+          "created_at": "2026-04-09T04:27:23Z",
+          "updated_at": "2026-08-15T21:14:33Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "spdx_id": "Apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          },
+          "url": "https://api.github.com/repos/zmerlynn/manifold",
+          "html_url": "https://github.com/zmerlynn/manifold",
+          "archive_url": "https://api.github.com/repos/zmerlynn/manifold/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/zmerlynn/manifold/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/zmerlynn/manifold/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/zmerlynn/manifold/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/zmerlynn/manifold/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/zmerlynn/manifold/comments{/number}",
+          "commits_url": "https://api.github.com/repos/zmerlynn/manifold/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/zmerlynn/manifold/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/zmerlynn/manifold/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/zmerlynn/manifold/contributors",
+          "deployments_url": "https://api.github.com/repos/zmerlynn/manifold/deployments",
+          "downloads_url": "https://api.github.com/repos/zmerlynn/manifold/downloads",
+          "events_url": "https://api.github.com/repos/zmerlynn/manifold/events",
+          "forks_url": "https://api.github.com/repos/zmerlynn/manifold/forks",
+          "git_commits_url": "https://api.github.com/repos/zmerlynn/manifold/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/zmerlynn/manifold/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/zmerlynn/manifold/git/tags{/sha}",
+          "git_url": "git://github.com/zmerlynn/manifold.git",
+          "issue_comment_url": "https://api.github.com/repos/zmerlynn/manifold/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/zmerlynn/manifold/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/zmerlynn/manifold/issues{/number}",
+          "keys_url": "https://api.github.com/repos/zmerlynn/manifold/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/zmerlynn/manifold/labels{/name}",
+          "languages_url": "https://api.github.com/repos/zmerlynn/manifold/languages",
+          "merges_url": "https://api.github.com/repos/zmerlynn/manifold/merges",
+          "milestones_url": "https://api.github.com/repos/zmerlynn/manifold/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/zmerlynn/manifold/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/zmerlynn/manifold/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/zmerlynn/manifold/releases{/id}",
+          "ssh_url": "git@github.com:zmerlynn/manifold.git",
+          "stargazers_url": "https://api.github.com/repos/zmerlynn/manifold/stargazers",
+          "statuses_url": "https://api.github.com/repos/zmerlynn/manifold/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/zmerlynn/manifold/subscribers",
+          "subscription_url": "https://api.github.com/repos/zmerlynn/manifold/subscription",
+          "tags_url": "https://api.github.com/repos/zmerlynn/manifold/tags",
+          "teams_url": "https://api.github.com/repos/zmerlynn/manifold/teams",
+          "trees_url": "https://api.github.com/repos/zmerlynn/manifold/git/trees{/sha}",
+          "clone_url": "https://github.com/zmerlynn/manifold.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/zmerlynn/manifold/hooks",
+          "svn_url": "https://github.com/zmerlynn/manifold"
+        },
+        "sha": "778cc0f4a0c66410b07c65533e13f1a9caafb60b",
+        "user": {
+          "login": "zmerlynn",
+          "id": 4942464,
+          "node_id": "MDQ6VXNlcjQ5NDI0NjQ=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/4942464?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/zmerlynn",
+          "html_url": "https://github.com/zmerlynn",
+          "followers_url": "https://api.github.com/users/zmerlynn/followers",
+          "following_url": "https://api.github.com/users/zmerlynn/following{/other_user}",
+          "gists_url": "https://api.github.com/users/zmerlynn/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/zmerlynn/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/zmerlynn/subscriptions",
+          "organizations_url": "https://api.github.com/users/zmerlynn/orgs",
+          "repos_url": "https://api.github.com/users/zmerlynn/repos",
+          "events_url": "https://api.github.com/users/zmerlynn/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/zmerlynn/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "base": {
+        "label": "elalish:master",
+        "ref": "master",
+        "repo": {
+          "id": 172846478,
+          "node_id": "MDEwOlJlcG9zaXRvcnkxNzI4NDY0Nzg=",
+          "name": "manifold",
+          "full_name": "elalish/manifold",
+          "owner": {
+            "login": "elalish",
+            "id": 1649964,
+            "node_id": "MDQ6VXNlcjE2NDk5NjQ=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/1649964?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/elalish",
+            "html_url": "https://github.com/elalish",
+            "followers_url": "https://api.github.com/users/elalish/followers",
+            "following_url": "https://api.github.com/users/elalish/following{/other_user}",
+            "gists_url": "https://api.github.com/users/elalish/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/elalish/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/elalish/subscriptions",
+            "organizations_url": "https://api.github.com/users/elalish/orgs",
+            "repos_url": "https://api.github.com/users/elalish/repos",
+            "events_url": "https://api.github.com/users/elalish/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/elalish/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": false,
+          "archived": false,
+          "disabled": false,
+          "description": "Geometry library for topological robustness",
+          "homepage": null,
+          "language": "C++",
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 295,
+          "forks": 295,
+          "stargazers_count": 2456,
+          "watchers_count": 2456,
+          "watchers": 2456,
+          "open_issues_count": 40,
+          "open_issues": 40,
+          "size": 117129,
+          "default_branch": "master",
+          "has_issues": true,
+          "has_projects": false,
+          "has_wiki": true,
+          "has_pages": true,
+          "has_downloads": false,
+          "has_discussions": true,
+          "has_pull_requests": true,
+          "pushed_at": "2026-11-29T21:11:29Z",
+          "created_at": "2019-02-27T05:01:59Z",
+          "updated_at": "2026-11-30T06:15:29Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "spdx_id": "Apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          },
+          "url": "https://api.github.com/repos/elalish/manifold",
+          "html_url": "https://github.com/elalish/manifold",
+          "archive_url": "https://api.github.com/repos/elalish/manifold/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/elalish/manifold/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/elalish/manifold/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/elalish/manifold/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/elalish/manifold/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/elalish/manifold/comments{/number}",
+          "commits_url": "https://api.github.com/repos/elalish/manifold/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/elalish/manifold/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/elalish/manifold/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/elalish/manifold/contributors",
+          "deployments_url": "https://api.github.com/repos/elalish/manifold/deployments",
+          "downloads_url": "https://api.github.com/repos/elalish/manifold/downloads",
+          "events_url": "https://api.github.com/repos/elalish/manifold/events",
+          "forks_url": "https://api.github.com/repos/elalish/manifold/forks",
+          "git_commits_url": "https://api.github.com/repos/elalish/manifold/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/elalish/manifold/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/elalish/manifold/git/tags{/sha}",
+          "git_url": "git://github.com/elalish/manifold.git",
+          "issue_comment_url": "https://api.github.com/repos/elalish/manifold/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/elalish/manifold/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/elalish/manifold/issues{/number}",
+          "keys_url": "https://api.github.com/repos/elalish/manifold/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/elalish/manifold/labels{/name}",
+          "languages_url": "https://api.github.com/repos/elalish/manifold/languages",
+          "merges_url": "https://api.github.com/repos/elalish/manifold/merges",
+          "milestones_url": "https://api.github.com/repos/elalish/manifold/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/elalish/manifold/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/elalish/manifold/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/elalish/manifold/releases{/id}",
+          "ssh_url": "git@github.com:elalish/manifold.git",
+          "stargazers_url": "https://api.github.com/repos/elalish/manifold/stargazers",
+          "statuses_url": "https://api.github.com/repos/elalish/manifold/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/elalish/manifold/subscribers",
+          "subscription_url": "https://api.github.com/repos/elalish/manifold/subscription",
+          "tags_url": "https://api.github.com/repos/elalish/manifold/tags",
+          "teams_url": "https://api.github.com/repos/elalish/manifold/teams",
+          "trees_url": "https://api.github.com/repos/elalish/manifold/git/trees{/sha}",
+          "clone_url": "https://github.com/elalish/manifold.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/elalish/manifold/hooks",
+          "svn_url": "https://github.com/elalish/manifold"
+        },
+        "sha": "324bec7bd71cb0009a8ef3d2121c2e7a362fcb61",
+        "user": {
+          "login": "elalish",
+          "id": 1649964,
+          "node_id": "MDQ6VXNlcjE2NDk5NjQ=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/1649964?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/elalish",
+          "html_url": "https://github.com/elalish",
+          "followers_url": "https://api.github.com/users/elalish/followers",
+          "following_url": "https://api.github.com/users/elalish/following{/other_user}",
+          "gists_url": "https://api.github.com/users/elalish/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/elalish/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/elalish/subscriptions",
+          "organizations_url": "https://api.github.com/users/elalish/orgs",
+          "repos_url": "https://api.github.com/users/elalish/repos",
+          "events_url": "https://api.github.com/users/elalish/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/elalish/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "_links": {
+        "comments": {
+          "href": "https://api.github.com/repos/elalish/manifold/issues/1751/comments"
+        },
+        "commits": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/1751/commits"
+        },
+        "statuses": {
+          "href": "https://api.github.com/repos/elalish/manifold/statuses/778cc0f4a0c66410b07c65533e13f1a9caafb60b"
+        },
+        "html": {
+          "href": "https://github.com/elalish/manifold/pull/1751"
+        },
+        "issue": {
+          "href": "https://api.github.com/repos/elalish/manifold/issues/1751"
+        },
+        "review_comments": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/1751/comments"
+        },
+        "review_comment": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/comments{/number}"
+        },
+        "self": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/1751"
+        }
+      },
+      "author_association": "COLLABORATOR",
+      "auto_merge": null,
+      "draft": false,
+      "merged": true,
+      "mergeable": null,
+      "rebaseable": null,
+      "mergeable_state": "unknown",
+      "merged_by": {
+        "login": "elalish",
+        "id": 1649964,
+        "node_id": "MDQ6VXNlcjE2NDk5NjQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/1649964?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/elalish",
+        "html_url": "https://github.com/elalish",
+        "followers_url": "https://api.github.com/users/elalish/followers",
+        "following_url": "https://api.github.com/users/elalish/following{/other_user}",
+        "gists_url": "https://api.github.com/users/elalish/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/elalish/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/elalish/subscriptions",
+        "organizations_url": "https://api.github.com/users/elalish/orgs",
+        "repos_url": "https://api.github.com/users/elalish/repos",
+        "events_url": "https://api.github.com/users/elalish/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/elalish/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "comments": 2,
+      "review_comments": 25,
+      "maintainer_can_modify": false,
+      "commits": 13,
+      "additions": 495,
+      "deletions": 1288,
+      "changed_files": 56
+    }
+  },
+  {
+    "i": 3,
+    "files": [
+      {
+        "filename": ".github/workflows/manifold.yml",
+        "changes": 53
+      },
+      {
+        "filename": ".github/workflows/tsan.yml",
+        "changes": 2
+      },
+      {
+        "filename": "CMakeLists.txt",
+        "changes": 38
+      },
+      {
+        "filename": "README.md",
+        "changes": 6
+      },
+      {
+        "filename": "bindings/CMakeLists.txt",
+        "changes": 4
+      },
+      {
+        "filename": "bindings/python/manifold3d.cpp",
+        "changes": 5
+      },
+      {
+        "filename": "bindings/wasm/manifold-encapsulated-types.d.ts",
+        "changes": 6
+      },
+      {
+        "filename": "cmake/info.cmake",
+        "changes": 6
+      },
+      {
+        "filename": "cmake/manifold.pc.in",
+        "changes": 2
+      },
+      {
+        "filename": "cmake/manifoldConfig.cmake.in",
+        "changes": 13
+      },
+      {
+        "filename": "cmake/manifoldDeps.cmake",
+        "changes": 85
+      },
+      {
+        "filename": "cmake/patches/0001-clipper2-no-iostream.patch",
+        "changes": 153
+      },
+      {
+        "filename": "cmake/patches/apply-clipper2-patch.cmake",
+        "changes": 32
+      },
+      {
+        "filename": "docs/Boolean2.md",
+        "changes": 71
+      },
+      {
+        "filename": "flake.nix",
+        "changes": 26
+      },
+      {
+        "filename": "include/manifold/common.h",
+        "changes": 33
+      },
+      {
+        "filename": "include/manifold/cross_section.h",
+        "changes": 42
+      },
+      {
+        "filename": "samples/CMakeLists.txt",
+        "changes": 4
+      },
+      {
+        "filename": "scripts/benchmark_pr_perf_guard.sh",
+        "changes": 9
+      },
+      {
+        "filename": "scripts/ci/sanitizer_build.sh",
+        "changes": 2
+      },
+      {
+        "filename": "scripts/run_pr_perf_guard.sh",
+        "changes": 13
+      },
+      {
+        "filename": "scripts/test-cmake-subdir.sh",
+        "changes": 2
+      },
+      {
+        "filename": "src/CMakeLists.txt",
+        "changes": 47
+      },
+      {
+        "filename": "src/cross_section/boolean2/boolean2.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/boolean2.h",
+        "changes": 5
+      },
+      {
+        "filename": "src/cross_section/boolean2/bvh.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/bvh.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/canonicalize.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/canonicalize.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/containment.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/diagnostics.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/diagnostics.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/driver.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/driver.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/edge_vert_lists.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/edge_vert_lists.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/intersections.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/intersections.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/offset.cpp",
+        "changes": 15
+      },
+      {
+        "filename": "src/cross_section/boolean2/parallel_policy.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/predicates.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/predicates.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/vertex_merge.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/vertex_merge.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/winding_filter.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/boolean2/winding_filter.h",
+        "changes": 2
+      },
+      {
+        "filename": "src/cross_section/cross_section.cpp",
+        "changes": 765
+      },
+      {
+        "filename": "src/cross_section/cross_section_boolean2.cpp",
+        "changes": 229
+      },
+      {
+        "filename": "src/svd.h",
+        "changes": 20
+      },
+      {
+        "filename": "test/CMakeLists.txt",
+        "changes": 2
+      },
+      {
+        "filename": "test/boolean_complex_test.cpp",
+        "changes": 5
+      },
+      {
+        "filename": "test/cross_section_test.cpp",
+        "changes": 12
+      },
+      {
+        "filename": "test/manifold_test.cpp",
+        "changes": 12
+      },
+      {
+        "filename": "test/measurement_test.cpp",
+        "changes": 2
+      },
+      {
+        "filename": "test/samples_test.cpp",
+        "changes": 12
+      },
+      {
+        "filename": "test/smooth_test.cpp",
+        "changes": 8
+      }
+    ],
+    "containsContainmentIndexProposal": false
+  },
+  {
+    "i": 4,
+    "payload": {
+      "url": "https://api.github.com/repos/elalish/manifold/pulls/1755",
+      "id": 3847274035,
+      "node_id": "PR_kwDOCk1tjs7lUL4z",
+      "html_url": "https://github.com/elalish/manifold/pull/1755",
+      "diff_url": "https://github.com/elalish/manifold/pull/1755.diff",
+      "patch_url": "https://github.com/elalish/manifold/pull/1755.patch",
+      "issue_url": "https://api.github.com/repos/elalish/manifold/issues/1755",
+      "commits_url": "https://api.github.com/repos/elalish/manifold/pulls/1755/commits",
+      "review_comments_url": "https://api.github.com/repos/elalish/manifold/pulls/1755/comments",
+      "review_comment_url": "https://api.github.com/repos/elalish/manifold/pulls/comments{/number}",
+      "comments_url": "https://api.github.com/repos/elalish/manifold/issues/1755/comments",
+      "statuses_url": "https://api.github.com/repos/elalish/manifold/statuses/a2ee9329bb0ac400cc31634c81bef518fa2b26ac",
+      "number": 1755,
+      "state": "closed",
+      "locked": false,
+      "title": "Add boolean2 and CrossSection regression and corpus tests",
+      "user": {
+        "login": "zmerlynn",
+        "id": 4942464,
+        "node_id": "MDQ6VXNlcjQ5NDI0NjQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/4942464?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/zmerlynn",
+        "html_url": "https://github.com/zmerlynn",
+        "followers_url": "https://api.github.com/users/zmerlynn/followers",
+        "following_url": "https://api.github.com/users/zmerlynn/following{/other_user}",
+        "gists_url": "https://api.github.com/users/zmerlynn/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/zmerlynn/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/zmerlynn/subscriptions",
+        "organizations_url": "https://api.github.com/users/zmerlynn/orgs",
+        "repos_url": "https://api.github.com/users/zmerlynn/repos",
+        "events_url": "https://api.github.com/users/zmerlynn/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/zmerlynn/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "Test suite for the boolean2 cutover - #1707 staging item 5, following #1722/#1749/#1751/#1754. Adds 79 tests:\n\n- `test/boolean2_test.cpp` (new): 37 white-box tests of the engine in suite `Boolean2` - graph order, vertex merge, edge-vertex lists, intersection insertion, the retained-graph validator, and winding filtering. The validator's geometric predicates are deliberately independent of the engine's (using `IntersectSegments` to check its own output would be circular); a comment in the file records how their epsilon band differs from `CCW`'s.\n- `test/cross_section_test.cpp`: extended from its existing 15 tests with 41 new public-API tests - Boolean/BatchBoolean invariants (commutativity, distributivity, area conservation), Offset join types and edge cases, Decompose containment, Simplify, and degenerate/non-finite inputs.\n- `test/cross_section_offset_corpus_test.cpp` (new): offsets the polygon triangulation corpus across every join type and gates on clean triangulation; runs on WASM via the preloaded corpus.\n\nMost regression cases are seeds from a fuzz campaign against the backend, kept as literal geometry with a short note on what each shape triggers; the fuzz harness itself follows in a separate PR. Two of these - tiny-feature point contacts near a host vertex - are marked `DISABLED_`; they expose an arrangement/winding-robustness issue tracked separately. White-box `../src` includes follow the existing pattern (boolean_test, manifold_test, and three others). Suite runs green on Linux/Mac/Windows/WASM and under ASan+UBSan.\n\n",
+      "labels": [],
+      "milestone": null,
+      "active_lock_reason": null,
+      "created_at": "2026-06-11T12:47:07Z",
+      "updated_at": "2026-11-30T00:17:15Z",
+      "closed_at": "2026-06-16T07:46:49Z",
+      "merged_at": "2026-06-16T07:46:49Z",
+      "merge_commit_sha": "ecc145f4779d9af4f24087cfaaaa549a386d648b",
+      "assignee": null,
+      "assignees": [],
+      "requested_reviewers": [],
+      "requested_teams": [],
+      "head": {
+        "label": "zmerlynn:pr/boolean2-tests",
+        "ref": "pr/boolean2-tests",
+        "repo": {
+          "id": 1205559313,
+          "node_id": "R_kgDOR9tgEQ",
+          "name": "manifold",
+          "full_name": "zmerlynn/manifold",
+          "owner": {
+            "login": "zmerlynn",
+            "id": 4942464,
+            "node_id": "MDQ6VXNlcjQ5NDI0NjQ=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/4942464?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/zmerlynn",
+            "html_url": "https://github.com/zmerlynn",
+            "followers_url": "https://api.github.com/users/zmerlynn/followers",
+            "following_url": "https://api.github.com/users/zmerlynn/following{/other_user}",
+            "gists_url": "https://api.github.com/users/zmerlynn/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/zmerlynn/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/zmerlynn/subscriptions",
+            "organizations_url": "https://api.github.com/users/zmerlynn/orgs",
+            "repos_url": "https://api.github.com/users/zmerlynn/repos",
+            "events_url": "https://api.github.com/users/zmerlynn/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/zmerlynn/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": true,
+          "archived": false,
+          "disabled": false,
+          "description": "Geometry library for topological robustness",
+          "homepage": null,
+          "language": "C++",
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 0,
+          "forks": 0,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "watchers": 0,
+          "open_issues_count": 0,
+          "open_issues": 0,
+          "size": 72720,
+          "default_branch": "local/fork-ci-fuzz",
+          "has_issues": true,
+          "has_projects": true,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_downloads": false,
+          "has_discussions": false,
+          "has_pull_requests": true,
+          "pushed_at": "2026-11-30T02:34:18Z",
+          "created_at": "2026-04-09T04:27:23Z",
+          "updated_at": "2026-08-15T21:14:33Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "spdx_id": "Apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          },
+          "url": "https://api.github.com/repos/zmerlynn/manifold",
+          "html_url": "https://github.com/zmerlynn/manifold",
+          "archive_url": "https://api.github.com/repos/zmerlynn/manifold/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/zmerlynn/manifold/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/zmerlynn/manifold/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/zmerlynn/manifold/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/zmerlynn/manifold/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/zmerlynn/manifold/comments{/number}",
+          "commits_url": "https://api.github.com/repos/zmerlynn/manifold/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/zmerlynn/manifold/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/zmerlynn/manifold/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/zmerlynn/manifold/contributors",
+          "deployments_url": "https://api.github.com/repos/zmerlynn/manifold/deployments",
+          "downloads_url": "https://api.github.com/repos/zmerlynn/manifold/downloads",
+          "events_url": "https://api.github.com/repos/zmerlynn/manifold/events",
+          "forks_url": "https://api.github.com/repos/zmerlynn/manifold/forks",
+          "git_commits_url": "https://api.github.com/repos/zmerlynn/manifold/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/zmerlynn/manifold/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/zmerlynn/manifold/git/tags{/sha}",
+          "git_url": "git://github.com/zmerlynn/manifold.git",
+          "issue_comment_url": "https://api.github.com/repos/zmerlynn/manifold/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/zmerlynn/manifold/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/zmerlynn/manifold/issues{/number}",
+          "keys_url": "https://api.github.com/repos/zmerlynn/manifold/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/zmerlynn/manifold/labels{/name}",
+          "languages_url": "https://api.github.com/repos/zmerlynn/manifold/languages",
+          "merges_url": "https://api.github.com/repos/zmerlynn/manifold/merges",
+          "milestones_url": "https://api.github.com/repos/zmerlynn/manifold/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/zmerlynn/manifold/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/zmerlynn/manifold/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/zmerlynn/manifold/releases{/id}",
+          "ssh_url": "git@github.com:zmerlynn/manifold.git",
+          "stargazers_url": "https://api.github.com/repos/zmerlynn/manifold/stargazers",
+          "statuses_url": "https://api.github.com/repos/zmerlynn/manifold/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/zmerlynn/manifold/subscribers",
+          "subscription_url": "https://api.github.com/repos/zmerlynn/manifold/subscription",
+          "tags_url": "https://api.github.com/repos/zmerlynn/manifold/tags",
+          "teams_url": "https://api.github.com/repos/zmerlynn/manifold/teams",
+          "trees_url": "https://api.github.com/repos/zmerlynn/manifold/git/trees{/sha}",
+          "clone_url": "https://github.com/zmerlynn/manifold.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/zmerlynn/manifold/hooks",
+          "svn_url": "https://github.com/zmerlynn/manifold"
+        },
+        "sha": "a2ee9329bb0ac400cc31634c81bef518fa2b26ac",
+        "user": {
+          "login": "zmerlynn",
+          "id": 4942464,
+          "node_id": "MDQ6VXNlcjQ5NDI0NjQ=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/4942464?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/zmerlynn",
+          "html_url": "https://github.com/zmerlynn",
+          "followers_url": "https://api.github.com/users/zmerlynn/followers",
+          "following_url": "https://api.github.com/users/zmerlynn/following{/other_user}",
+          "gists_url": "https://api.github.com/users/zmerlynn/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/zmerlynn/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/zmerlynn/subscriptions",
+          "organizations_url": "https://api.github.com/users/zmerlynn/orgs",
+          "repos_url": "https://api.github.com/users/zmerlynn/repos",
+          "events_url": "https://api.github.com/users/zmerlynn/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/zmerlynn/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "base": {
+        "label": "elalish:master",
+        "ref": "master",
+        "repo": {
+          "id": 172846478,
+          "node_id": "MDEwOlJlcG9zaXRvcnkxNzI4NDY0Nzg=",
+          "name": "manifold",
+          "full_name": "elalish/manifold",
+          "owner": {
+            "login": "elalish",
+            "id": 1649964,
+            "node_id": "MDQ6VXNlcjE2NDk5NjQ=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/1649964?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/elalish",
+            "html_url": "https://github.com/elalish",
+            "followers_url": "https://api.github.com/users/elalish/followers",
+            "following_url": "https://api.github.com/users/elalish/following{/other_user}",
+            "gists_url": "https://api.github.com/users/elalish/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/elalish/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/elalish/subscriptions",
+            "organizations_url": "https://api.github.com/users/elalish/orgs",
+            "repos_url": "https://api.github.com/users/elalish/repos",
+            "events_url": "https://api.github.com/users/elalish/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/elalish/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": false,
+          "archived": false,
+          "disabled": false,
+          "description": "Geometry library for topological robustness",
+          "homepage": null,
+          "language": "C++",
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 295,
+          "forks": 295,
+          "stargazers_count": 2456,
+          "watchers_count": 2456,
+          "watchers": 2456,
+          "open_issues_count": 40,
+          "open_issues": 40,
+          "size": 117129,
+          "default_branch": "master",
+          "has_issues": true,
+          "has_projects": false,
+          "has_wiki": true,
+          "has_pages": true,
+          "has_downloads": false,
+          "has_discussions": true,
+          "has_pull_requests": true,
+          "pushed_at": "2026-11-29T21:11:29Z",
+          "created_at": "2019-02-27T05:01:59Z",
+          "updated_at": "2026-11-30T06:15:29Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "spdx_id": "Apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          },
+          "url": "https://api.github.com/repos/elalish/manifold",
+          "html_url": "https://github.com/elalish/manifold",
+          "archive_url": "https://api.github.com/repos/elalish/manifold/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/elalish/manifold/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/elalish/manifold/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/elalish/manifold/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/elalish/manifold/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/elalish/manifold/comments{/number}",
+          "commits_url": "https://api.github.com/repos/elalish/manifold/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/elalish/manifold/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/elalish/manifold/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/elalish/manifold/contributors",
+          "deployments_url": "https://api.github.com/repos/elalish/manifold/deployments",
+          "downloads_url": "https://api.github.com/repos/elalish/manifold/downloads",
+          "events_url": "https://api.github.com/repos/elalish/manifold/events",
+          "forks_url": "https://api.github.com/repos/elalish/manifold/forks",
+          "git_commits_url": "https://api.github.com/repos/elalish/manifold/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/elalish/manifold/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/elalish/manifold/git/tags{/sha}",
+          "git_url": "git://github.com/elalish/manifold.git",
+          "issue_comment_url": "https://api.github.com/repos/elalish/manifold/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/elalish/manifold/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/elalish/manifold/issues{/number}",
+          "keys_url": "https://api.github.com/repos/elalish/manifold/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/elalish/manifold/labels{/name}",
+          "languages_url": "https://api.github.com/repos/elalish/manifold/languages",
+          "merges_url": "https://api.github.com/repos/elalish/manifold/merges",
+          "milestones_url": "https://api.github.com/repos/elalish/manifold/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/elalish/manifold/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/elalish/manifold/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/elalish/manifold/releases{/id}",
+          "ssh_url": "git@github.com:elalish/manifold.git",
+          "stargazers_url": "https://api.github.com/repos/elalish/manifold/stargazers",
+          "statuses_url": "https://api.github.com/repos/elalish/manifold/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/elalish/manifold/subscribers",
+          "subscription_url": "https://api.github.com/repos/elalish/manifold/subscription",
+          "tags_url": "https://api.github.com/repos/elalish/manifold/tags",
+          "teams_url": "https://api.github.com/repos/elalish/manifold/teams",
+          "trees_url": "https://api.github.com/repos/elalish/manifold/git/trees{/sha}",
+          "clone_url": "https://github.com/elalish/manifold.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/elalish/manifold/hooks",
+          "svn_url": "https://github.com/elalish/manifold"
+        },
+        "sha": "0a68eae6ce1bda9c271fd1286b6371140a31f9b6",
+        "user": {
+          "login": "elalish",
+          "id": 1649964,
+          "node_id": "MDQ6VXNlcjE2NDk5NjQ=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/1649964?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/elalish",
+          "html_url": "https://github.com/elalish",
+          "followers_url": "https://api.github.com/users/elalish/followers",
+          "following_url": "https://api.github.com/users/elalish/following{/other_user}",
+          "gists_url": "https://api.github.com/users/elalish/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/elalish/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/elalish/subscriptions",
+          "organizations_url": "https://api.github.com/users/elalish/orgs",
+          "repos_url": "https://api.github.com/users/elalish/repos",
+          "events_url": "https://api.github.com/users/elalish/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/elalish/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "_links": {
+        "comments": {
+          "href": "https://api.github.com/repos/elalish/manifold/issues/1755/comments"
+        },
+        "commits": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/1755/commits"
+        },
+        "statuses": {
+          "href": "https://api.github.com/repos/elalish/manifold/statuses/a2ee9329bb0ac400cc31634c81bef518fa2b26ac"
+        },
+        "html": {
+          "href": "https://github.com/elalish/manifold/pull/1755"
+        },
+        "issue": {
+          "href": "https://api.github.com/repos/elalish/manifold/issues/1755"
+        },
+        "review_comments": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/1755/comments"
+        },
+        "review_comment": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/comments{/number}"
+        },
+        "self": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/1755"
+        }
+      },
+      "author_association": "COLLABORATOR",
+      "auto_merge": null,
+      "draft": false,
+      "merged": true,
+      "mergeable": null,
+      "rebaseable": null,
+      "mergeable_state": "unknown",
+      "merged_by": {
+        "login": "elalish",
+        "id": 1649964,
+        "node_id": "MDQ6VXNlcjE2NDk5NjQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/1649964?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/elalish",
+        "html_url": "https://github.com/elalish",
+        "followers_url": "https://api.github.com/users/elalish/followers",
+        "following_url": "https://api.github.com/users/elalish/following{/other_user}",
+        "gists_url": "https://api.github.com/users/elalish/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/elalish/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/elalish/subscriptions",
+        "organizations_url": "https://api.github.com/users/elalish/orgs",
+        "repos_url": "https://api.github.com/users/elalish/repos",
+        "events_url": "https://api.github.com/users/elalish/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/elalish/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "comments": 6,
+      "review_comments": 40,
+      "maintainer_can_modify": false,
+      "commits": 15,
+      "additions": 3424,
+      "deletions": 69,
+      "changed_files": 11
+    }
+  },
+  {
+    "i": 5,
+    "files": [
+      {
+        "filename": "src/boolean2.cpp",
+        "changes": 20
+      },
+      {
+        "filename": "src/boolean2_offset.cpp",
+        "changes": 30,
+        "patch": "@@ -86,7 +86,7 @@ void AppendRoundJoin(SimplePolygon& out, vec2 V, vec2 nPrev, vec2 nNext,\n // sin alpha; using the more FP-stable form sin / (1 + cos).\n void AppendSquareJoin(SimplePolygon& out, vec2 V, vec2 nPrev, vec2 nNext,\n                       double delta) {\n-  vec2 bisector(nPrev.x + nNext.x, nPrev.y + nNext.y);\n+  vec2 bisector = nPrev + nNext;\n   const ScaledDirection bisectorDir = UnitFromScaled(bisector);\n   if (bisectorDir.scale == 0) return;  // 180-deg reversal; nothing reasonable\n   bisector = bisectorDir.unit;\n@@ -95,8 +95,7 @@ void AppendSquareJoin(SimplePolygon& out, vec2 V, vec2 nPrev, vec2 nNext,\n   // 180-degree reversal; clamp to 0 so the cap degrades to its limiting\n   // half-width (|delta|) instead of vanishing. Exact reversals are handled by\n   // the bisectorDir.scale == 0 guard above.\n-  const double cosHalf =\n-      std::max(0.0, bisector.x * nPrev.x + bisector.y * nPrev.y);\n+  const double cosHalf = std::max(0.0, dot(bisector, nPrev));\n   const double sinHalf = std::sqrt(std::max(0.0, 1.0 - cosHalf * cosHalf));\n   const double half = std::fabs(delta) * sinHalf / (1.0 + cosHalf);\n   // Signed delta: the cap follows the offset side (outward for delta > 0,\n@@ -114,15 +113,16 @@ vec2 MiterPoint(vec2 V, vec2 nPrev, vec2 nNext, double delta) {\n   // The two offset lines pass through V + delta*nPrev (perp to ePrev)\n   // and V + delta*nNext (perp to eNext). Their intersection lies along\n   // the bisector at distance delta / cos(half-angle).\n-  const double dotN = nPrev.x * nNext.x + nPrev.y * nNext.y;\n+  const double dotN = dot(nPrev, nNext);\n   const double denom = 1.0 + dotN;\n   if (denom <= 0) {\n     // Opposite normals make the miter unbounded. The caller's miter-limit\n     // check handles near-opposite normals before this point.\n     return V + delta * nPrev;\n   }\n-  return V +\n-         delta * vec2((nPrev.x + nNext.x) / denom, (nPrev.y + nNext.y) / denom);\n+  // Divide before scaling by delta to match the original per-component order\n+  // ((sum / denom) * delta), so the linalg rewrite stays numerically identical.\n+  return V + delta * ((nPrev + nNext) / denom);\n }\n \n double ValidMiterLimit(double miterLimit) {\n@@ -152,8 +152,8 @@ SimplePolygon OffsetContour(const SimplePolygon& contour, double delta,\n     const vec2 V = contour[i];\n     const vec2 P = contour[(i + n - 1) % n];\n     const vec2 N = contour[(i + 1) % n];\n-    const vec2 ePrev = vec2(V.x - P.x, V.y - P.y);\n-    const vec2 eNext = vec2(N.x - V.x, N.y - V.y);\n+    const vec2 ePrev = V - P;\n+    const vec2 eNext = N - V;\n     const vec2 nPrev = OutwardNormal(ePrev);\n     const vec2 nNext = OutwardNormal(eNext);\n     if (nPrev == vec2(0, 0) || nNext == vec2(0, 0)) continue;\n@@ -169,7 +169,7 @@ SimplePolygon OffsetContour(const SimplePolygon& contour, double delta,\n     // Collinearity reuses the canonical CCW predicate, with a scale-derived\n     // tolerance from the larger adjacent edge.\n     const double eps = EpsilonFromScale(\n-        std::sqrt(std::max(dot(ePrev, ePrev), dot(eNext, eNext))));\n+        std::sqrt(std::max(la::length2(ePrev), la::length2(eNext))));\n     if (CCW(P, V, N, eps) == 0) {\n       // Zero cross is either a straight continuation (dot >= 0: nPrev == nNext,\n       // so endPrev == startNext - one point suffices) or an antiparallel\n@@ -206,7 +206,7 @@ SimplePolygon OffsetContour(const SimplePolygon& contour, double delta,\n         // clamped case (and avoids FP-fragility of MiterPoint when\n         // the denominator (1 + dot) approaches zero - exactly the\n         // case where we'd clamp anyway).\n-        const double dotN = nPrev.x * nNext.x + nPrev.y * nNext.y;\n+        const double dotN = dot(nPrev, nNext);\n         const double miterCosThresh = 2.0 / (miterLimit * miterLimit) - 1.0;\n         // Equality is allowed by the miter limit. `dotN` comes from rounded\n         // unit normals, so use only the baseline unit-scale predicate epsilon\n@@ -256,7 +256,7 @@ Polygons Offset(const Polygons& in, double delta, JoinType jt,\n   if (!std::isfinite(delta)) return {};\n   for (const auto& ring : in) {\n     for (const auto& v : ring) {\n-      if (!std::isfinite(v.x) || !std::isfinite(v.y)) return {};\n+      if (!la::all(la::isfinite(v))) return {};\n     }\n   }\n   if (delta == 0 || in.empty()) return in;\n@@ -326,7 +326,7 @@ bool PointInRing(vec2 p, const SimplePolygon& ring, double eps) {\n // max absolute coordinate); the two diverge for rings far from the origin.\n double BoxScale(const Rect& box) {\n   const vec2 size = box.Size();\n-  return 0.5 * std::max(size.x, size.y);\n+  return 0.5 * la::maxelem(size);\n }\n \n struct RingInfo {\n@@ -348,8 +348,8 @@ RingInfo Summarize(const SimplePolygon& ring) {\n // stricter than that test.\n bool BoxInside(const RingInfo& a, const RingInfo& b) {\n   const double eps = b.eps;\n-  return a.box.min.x >= b.box.min.x - eps && a.box.min.y >= b.box.min.y - eps &&\n-         a.box.max.x <= b.box.max.x + eps && a.box.max.y <= b.box.max.y + eps;\n+  return la::all(la::gequal(a.box.min, b.box.min - vec2(eps))) &&\n+         la::all(la::lequal(a.box.max, b.box.max + vec2(eps)));\n }\n \n bool RingInside(const SimplePolygon& a, const SimplePolygon& b, double bEps) {\n@@ -374,7 +374,7 @@ std::vector<Polygons> DecomposeByContainment(const Polygons& polys) {\n     // length * epsilon (scale-consistent), matching the CrossSection\n     // area-drop idiom rather than comparing an area against a length eps.\n     const vec2 size = ri.box.Size();\n-    if (std::fabs(ri.area) <= std::max(size.x, size.y) * ri.eps) continue;\n+    if (std::fabs(ri.area) <= la::maxelem(size) * ri.eps) continue;\n     rings.push_back(r);\n     info.push_back(ri);\n   }"
+      },
+      {
+        "filename": "src/boolean2_predicates.cpp",
+        "changes": 4
+      },
+      {
+        "filename": "src/boolean2_winding.cpp",
+        "changes": 8
+      },
+      {
+        "filename": "test/CMakeLists.txt",
+        "changes": 2
+      },
+      {
+        "filename": "test/boolean2_test.cpp",
+        "changes": 1177
+      },
+      {
+        "filename": "test/cross_section_offset_corpus_test.cpp",
+        "changes": 95
+      },
+      {
+        "filename": "test/cross_section_test.cpp",
+        "changes": 2031
+      },
+      {
+        "filename": "test/polygon_corpus.h",
+        "changes": 68
+      },
+      {
+        "filename": "test/polygon_test.cpp",
+        "changes": 41
+      },
+      {
+        "filename": "test/test.h",
+        "changes": 17
+      }
+    ],
+    "containsContainmentIndexProposal": false
+  },
+  {
+    "i": 6,
+    "payload": {
+      "url": "https://api.github.com/repos/elalish/manifold/pulls/2085",
+      "id": 5459483469,
+      "node_id": "PR_kwDOCk1tjs8AAAABRWkbTQ",
+      "html_url": "https://github.com/elalish/manifold/pull/2085",
+      "diff_url": "https://github.com/elalish/manifold/pull/2085.diff",
+      "patch_url": "https://github.com/elalish/manifold/pull/2085.patch",
+      "issue_url": "https://api.github.com/repos/elalish/manifold/issues/2085",
+      "commits_url": "https://api.github.com/repos/elalish/manifold/pulls/2085/commits",
+      "review_comments_url": "https://api.github.com/repos/elalish/manifold/pulls/2085/comments",
+      "review_comment_url": "https://api.github.com/repos/elalish/manifold/pulls/comments{/number}",
+      "comments_url": "https://api.github.com/repos/elalish/manifold/issues/2085/comments",
+      "statuses_url": "https://api.github.com/repos/elalish/manifold/statuses/753cbdfda7f2ebc723481022199c1b7f6f46ad9b",
+      "number": 2085,
+      "state": "closed",
+      "locked": false,
+      "title": "Speed up the Boolean2 sweep by sorting its edge sets once",
+      "user": {
+        "login": "rodovich",
+        "id": 887005,
+        "node_id": "MDQ6VXNlcjg4NzAwNQ==",
+        "avatar_url": "https://avatars.githubusercontent.com/u/887005?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/rodovich",
+        "html_url": "https://github.com/rodovich",
+        "followers_url": "https://api.github.com/users/rodovich/followers",
+        "following_url": "https://api.github.com/users/rodovich/following{/other_user}",
+        "gists_url": "https://api.github.com/users/rodovich/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/rodovich/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/rodovich/subscriptions",
+        "organizations_url": "https://api.github.com/users/rodovich/orgs",
+        "repos_url": "https://api.github.com/users/rodovich/repos",
+        "events_url": "https://api.github.com/users/rodovich/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/rodovich/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "body": "The Boolean2 sweep passes edge sets (PolySet2) between its stages as `std::map`. The map combines duplicate edges as they arrive and keeps the set in lexicographic order, but no stage reads a set before it's complete. This PR appends edges to a vector, sorts it once, and combines duplicate edges in one pass. The stages then read the sorted vector directly.\n\nOutput is identical to master.\n\nCommits:\n1. Call `MergeVerticals1D` from `CollectArrangement` instead of `SweepPass::Run` (no behavior change).\n2. Store edge sets as sorted vectors.\n\nWeekly 2D benchmarks that run the sweep (native Release, single-threaded, median of 5):\n\n| test | master | this PR | change |\n|---|---:|---:|---:|\n| `SweepManySeparatedContoursRotated90` | 43 ms | 29 ms | -33% |\n| `IncidenceBrickWall` | 221 ms | 158 ms | -29% |\n| `OffsetRoundMergingContours` | 31 ms | 22 ms | -29% |\n| `DifferenceManyContoursFewCrossings` | 142 ms | 109 ms | -23% |\n| `IncidenceClusterInRandomOrder` | 175 ms | 140 ms | -20% |\n| `OffsetMiterWavyRing` | 55 ms | 44 ms | -20% |\n| `SweepCrossingContours` | 37 ms | 30 ms | -19% |\n| `SweepManySeparatedContours` | 84 ms | 71 ms | -15% |\n| `IncidenceUnevenLayout` | 160 ms | 143 ms | -11% |\n| `IncidenceParallelDiagonalSlivers` | 688 ms | 698 ms | +1% |\n\nThe `MergeVerts` and `OutEdgesToPolygons` benchmarks don't run the sweep.\n\n`DifferenceManyContoursFewCrossings` through the JS API, in a serial WASM build: 48.5 ms -> 37.5 ms per call (-23%).\n\nTesting: I ran the full suite in Release and in a parallel build with debug assertions, and compared output bit for bit against master on 30,000 random CrossSection calls and on a few thousand recorded real-world calls. All matched.",
+      "labels": [],
+      "milestone": null,
+      "active_lock_reason": null,
+      "created_at": "2026-11-23T19:08:22Z",
+      "updated_at": "2026-11-23T20:59:20Z",
+      "closed_at": "2026-11-23T20:59:19Z",
+      "merged_at": "2026-11-23T20:59:19Z",
+      "merge_commit_sha": "ed68a5af7b84cce84c8e1695af9251b4c858933b",
+      "assignee": null,
+      "assignees": [],
+      "requested_reviewers": [],
+      "requested_teams": [],
+      "head": {
+        "label": "rodovich:perf/sweep-edge-set",
+        "ref": "perf/sweep-edge-set",
+        "repo": {
+          "id": 1388039471,
+          "node_id": "R_kgDOUrvNLw",
+          "name": "manifold",
+          "full_name": "rodovich/manifold",
+          "owner": {
+            "login": "rodovich",
+            "id": 887005,
+            "node_id": "MDQ6VXNlcjg4NzAwNQ==",
+            "avatar_url": "https://avatars.githubusercontent.com/u/887005?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/rodovich",
+            "html_url": "https://github.com/rodovich",
+            "followers_url": "https://api.github.com/users/rodovich/followers",
+            "following_url": "https://api.github.com/users/rodovich/following{/other_user}",
+            "gists_url": "https://api.github.com/users/rodovich/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/rodovich/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/rodovich/subscriptions",
+            "organizations_url": "https://api.github.com/users/rodovich/orgs",
+            "repos_url": "https://api.github.com/users/rodovich/repos",
+            "events_url": "https://api.github.com/users/rodovich/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/rodovich/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": true,
+          "archived": false,
+          "disabled": false,
+          "description": "Geometry library for topological robustness",
+          "homepage": null,
+          "language": null,
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 0,
+          "forks": 0,
+          "stargazers_count": 0,
+          "watchers_count": 0,
+          "watchers": 0,
+          "open_issues_count": 0,
+          "open_issues": 0,
+          "size": 67661,
+          "default_branch": "master",
+          "has_issues": false,
+          "has_projects": true,
+          "has_wiki": true,
+          "has_pages": false,
+          "has_downloads": false,
+          "has_discussions": false,
+          "has_pull_requests": true,
+          "pushed_at": "2026-11-24T17:31:06Z",
+          "created_at": "2026-09-25T18:31:03Z",
+          "updated_at": "2026-09-25T18:31:03Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "spdx_id": "Apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          },
+          "url": "https://api.github.com/repos/rodovich/manifold",
+          "html_url": "https://github.com/rodovich/manifold",
+          "archive_url": "https://api.github.com/repos/rodovich/manifold/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/rodovich/manifold/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/rodovich/manifold/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/rodovich/manifold/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/rodovich/manifold/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/rodovich/manifold/comments{/number}",
+          "commits_url": "https://api.github.com/repos/rodovich/manifold/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/rodovich/manifold/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/rodovich/manifold/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/rodovich/manifold/contributors",
+          "deployments_url": "https://api.github.com/repos/rodovich/manifold/deployments",
+          "downloads_url": "https://api.github.com/repos/rodovich/manifold/downloads",
+          "events_url": "https://api.github.com/repos/rodovich/manifold/events",
+          "forks_url": "https://api.github.com/repos/rodovich/manifold/forks",
+          "git_commits_url": "https://api.github.com/repos/rodovich/manifold/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/rodovich/manifold/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/rodovich/manifold/git/tags{/sha}",
+          "git_url": "git://github.com/rodovich/manifold.git",
+          "issue_comment_url": "https://api.github.com/repos/rodovich/manifold/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/rodovich/manifold/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/rodovich/manifold/issues{/number}",
+          "keys_url": "https://api.github.com/repos/rodovich/manifold/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/rodovich/manifold/labels{/name}",
+          "languages_url": "https://api.github.com/repos/rodovich/manifold/languages",
+          "merges_url": "https://api.github.com/repos/rodovich/manifold/merges",
+          "milestones_url": "https://api.github.com/repos/rodovich/manifold/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/rodovich/manifold/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/rodovich/manifold/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/rodovich/manifold/releases{/id}",
+          "ssh_url": "git@github.com:rodovich/manifold.git",
+          "stargazers_url": "https://api.github.com/repos/rodovich/manifold/stargazers",
+          "statuses_url": "https://api.github.com/repos/rodovich/manifold/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/rodovich/manifold/subscribers",
+          "subscription_url": "https://api.github.com/repos/rodovich/manifold/subscription",
+          "tags_url": "https://api.github.com/repos/rodovich/manifold/tags",
+          "teams_url": "https://api.github.com/repos/rodovich/manifold/teams",
+          "trees_url": "https://api.github.com/repos/rodovich/manifold/git/trees{/sha}",
+          "clone_url": "https://github.com/rodovich/manifold.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/rodovich/manifold/hooks",
+          "svn_url": "https://github.com/rodovich/manifold"
+        },
+        "sha": "753cbdfda7f2ebc723481022199c1b7f6f46ad9b",
+        "user": {
+          "login": "rodovich",
+          "id": 887005,
+          "node_id": "MDQ6VXNlcjg4NzAwNQ==",
+          "avatar_url": "https://avatars.githubusercontent.com/u/887005?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/rodovich",
+          "html_url": "https://github.com/rodovich",
+          "followers_url": "https://api.github.com/users/rodovich/followers",
+          "following_url": "https://api.github.com/users/rodovich/following{/other_user}",
+          "gists_url": "https://api.github.com/users/rodovich/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/rodovich/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/rodovich/subscriptions",
+          "organizations_url": "https://api.github.com/users/rodovich/orgs",
+          "repos_url": "https://api.github.com/users/rodovich/repos",
+          "events_url": "https://api.github.com/users/rodovich/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/rodovich/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "base": {
+        "label": "elalish:master",
+        "ref": "master",
+        "repo": {
+          "id": 172846478,
+          "node_id": "MDEwOlJlcG9zaXRvcnkxNzI4NDY0Nzg=",
+          "name": "manifold",
+          "full_name": "elalish/manifold",
+          "owner": {
+            "login": "elalish",
+            "id": 1649964,
+            "node_id": "MDQ6VXNlcjE2NDk5NjQ=",
+            "avatar_url": "https://avatars.githubusercontent.com/u/1649964?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/elalish",
+            "html_url": "https://github.com/elalish",
+            "followers_url": "https://api.github.com/users/elalish/followers",
+            "following_url": "https://api.github.com/users/elalish/following{/other_user}",
+            "gists_url": "https://api.github.com/users/elalish/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/elalish/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/elalish/subscriptions",
+            "organizations_url": "https://api.github.com/users/elalish/orgs",
+            "repos_url": "https://api.github.com/users/elalish/repos",
+            "events_url": "https://api.github.com/users/elalish/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/elalish/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "private": false,
+          "fork": false,
+          "archived": false,
+          "disabled": false,
+          "description": "Geometry library for topological robustness",
+          "homepage": null,
+          "language": "C++",
+          "visibility": "public",
+          "is_template": false,
+          "topics": [],
+          "forks_count": 295,
+          "forks": 295,
+          "stargazers_count": 2456,
+          "watchers_count": 2456,
+          "watchers": 2456,
+          "open_issues_count": 40,
+          "open_issues": 40,
+          "size": 117129,
+          "default_branch": "master",
+          "has_issues": true,
+          "has_projects": false,
+          "has_wiki": true,
+          "has_pages": true,
+          "has_downloads": false,
+          "has_discussions": true,
+          "has_pull_requests": true,
+          "pushed_at": "2026-11-29T21:11:29Z",
+          "created_at": "2019-02-27T05:01:59Z",
+          "updated_at": "2026-11-30T06:15:29Z",
+          "allow_forking": true,
+          "web_commit_signoff_required": false,
+          "pull_request_creation_policy": "all",
+          "license": {
+            "key": "apache-2.0",
+            "name": "Apache License 2.0",
+            "url": "https://api.github.com/licenses/apache-2.0",
+            "spdx_id": "Apache-2.0",
+            "node_id": "MDc6TGljZW5zZTI="
+          },
+          "url": "https://api.github.com/repos/elalish/manifold",
+          "html_url": "https://github.com/elalish/manifold",
+          "archive_url": "https://api.github.com/repos/elalish/manifold/{archive_format}{/ref}",
+          "assignees_url": "https://api.github.com/repos/elalish/manifold/assignees{/user}",
+          "blobs_url": "https://api.github.com/repos/elalish/manifold/git/blobs{/sha}",
+          "branches_url": "https://api.github.com/repos/elalish/manifold/branches{/branch}",
+          "collaborators_url": "https://api.github.com/repos/elalish/manifold/collaborators{/collaborator}",
+          "comments_url": "https://api.github.com/repos/elalish/manifold/comments{/number}",
+          "commits_url": "https://api.github.com/repos/elalish/manifold/commits{/sha}",
+          "compare_url": "https://api.github.com/repos/elalish/manifold/compare/{base}...{head}",
+          "contents_url": "https://api.github.com/repos/elalish/manifold/contents/{+path}",
+          "contributors_url": "https://api.github.com/repos/elalish/manifold/contributors",
+          "deployments_url": "https://api.github.com/repos/elalish/manifold/deployments",
+          "downloads_url": "https://api.github.com/repos/elalish/manifold/downloads",
+          "events_url": "https://api.github.com/repos/elalish/manifold/events",
+          "forks_url": "https://api.github.com/repos/elalish/manifold/forks",
+          "git_commits_url": "https://api.github.com/repos/elalish/manifold/git/commits{/sha}",
+          "git_refs_url": "https://api.github.com/repos/elalish/manifold/git/refs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/elalish/manifold/git/tags{/sha}",
+          "git_url": "git://github.com/elalish/manifold.git",
+          "issue_comment_url": "https://api.github.com/repos/elalish/manifold/issues/comments{/number}",
+          "issue_events_url": "https://api.github.com/repos/elalish/manifold/issues/events{/number}",
+          "issues_url": "https://api.github.com/repos/elalish/manifold/issues{/number}",
+          "keys_url": "https://api.github.com/repos/elalish/manifold/keys{/key_id}",
+          "labels_url": "https://api.github.com/repos/elalish/manifold/labels{/name}",
+          "languages_url": "https://api.github.com/repos/elalish/manifold/languages",
+          "merges_url": "https://api.github.com/repos/elalish/manifold/merges",
+          "milestones_url": "https://api.github.com/repos/elalish/manifold/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/elalish/manifold/notifications{?since,all,participating}",
+          "pulls_url": "https://api.github.com/repos/elalish/manifold/pulls{/number}",
+          "releases_url": "https://api.github.com/repos/elalish/manifold/releases{/id}",
+          "ssh_url": "git@github.com:elalish/manifold.git",
+          "stargazers_url": "https://api.github.com/repos/elalish/manifold/stargazers",
+          "statuses_url": "https://api.github.com/repos/elalish/manifold/statuses/{sha}",
+          "subscribers_url": "https://api.github.com/repos/elalish/manifold/subscribers",
+          "subscription_url": "https://api.github.com/repos/elalish/manifold/subscription",
+          "tags_url": "https://api.github.com/repos/elalish/manifold/tags",
+          "teams_url": "https://api.github.com/repos/elalish/manifold/teams",
+          "trees_url": "https://api.github.com/repos/elalish/manifold/git/trees{/sha}",
+          "clone_url": "https://github.com/elalish/manifold.git",
+          "mirror_url": null,
+          "hooks_url": "https://api.github.com/repos/elalish/manifold/hooks",
+          "svn_url": "https://github.com/elalish/manifold"
+        },
+        "sha": "f3dfaa843511344431207f4403c1366685fd9040",
+        "user": {
+          "login": "elalish",
+          "id": 1649964,
+          "node_id": "MDQ6VXNlcjE2NDk5NjQ=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/1649964?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/elalish",
+          "html_url": "https://github.com/elalish",
+          "followers_url": "https://api.github.com/users/elalish/followers",
+          "following_url": "https://api.github.com/users/elalish/following{/other_user}",
+          "gists_url": "https://api.github.com/users/elalish/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/elalish/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/elalish/subscriptions",
+          "organizations_url": "https://api.github.com/users/elalish/orgs",
+          "repos_url": "https://api.github.com/users/elalish/repos",
+          "events_url": "https://api.github.com/users/elalish/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/elalish/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "_links": {
+        "comments": {
+          "href": "https://api.github.com/repos/elalish/manifold/issues/2085/comments"
+        },
+        "commits": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/2085/commits"
+        },
+        "statuses": {
+          "href": "https://api.github.com/repos/elalish/manifold/statuses/753cbdfda7f2ebc723481022199c1b7f6f46ad9b"
+        },
+        "html": {
+          "href": "https://github.com/elalish/manifold/pull/2085"
+        },
+        "issue": {
+          "href": "https://api.github.com/repos/elalish/manifold/issues/2085"
+        },
+        "review_comments": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/2085/comments"
+        },
+        "review_comment": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/comments{/number}"
+        },
+        "self": {
+          "href": "https://api.github.com/repos/elalish/manifold/pulls/2085"
+        }
+      },
+      "author_association": "CONTRIBUTOR",
+      "auto_merge": {
+        "commit_message": null,
+        "commit_title": null,
+        "merge_method": "squash",
+        "enabled_by": {
+          "login": "zmerlynn",
+          "id": 4942464,
+          "node_id": "MDQ6VXNlcjQ5NDI0NjQ=",
+          "avatar_url": "https://avatars.githubusercontent.com/u/4942464?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/zmerlynn",
+          "html_url": "https://github.com/zmerlynn",
+          "followers_url": "https://api.github.com/users/zmerlynn/followers",
+          "following_url": "https://api.github.com/users/zmerlynn/following{/other_user}",
+          "gists_url": "https://api.github.com/users/zmerlynn/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/zmerlynn/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/zmerlynn/subscriptions",
+          "organizations_url": "https://api.github.com/users/zmerlynn/orgs",
+          "repos_url": "https://api.github.com/users/zmerlynn/repos",
+          "events_url": "https://api.github.com/users/zmerlynn/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/zmerlynn/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        }
+      },
+      "draft": false,
+      "merged": true,
+      "mergeable": null,
+      "rebaseable": null,
+      "mergeable_state": "unknown",
+      "merged_by": {
+        "login": "zmerlynn",
+        "id": 4942464,
+        "node_id": "MDQ6VXNlcjQ5NDI0NjQ=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/4942464?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/zmerlynn",
+        "html_url": "https://github.com/zmerlynn",
+        "followers_url": "https://api.github.com/users/zmerlynn/followers",
+        "following_url": "https://api.github.com/users/zmerlynn/following{/other_user}",
+        "gists_url": "https://api.github.com/users/zmerlynn/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/zmerlynn/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/zmerlynn/subscriptions",
+        "organizations_url": "https://api.github.com/users/zmerlynn/orgs",
+        "repos_url": "https://api.github.com/users/zmerlynn/repos",
+        "events_url": "https://api.github.com/users/zmerlynn/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/zmerlynn/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "comments": 1,
+      "review_comments": 0,
+      "maintainer_can_modify": false,
+      "commits": 2,
+      "additions": 102,
+      "deletions": 48,
+      "changed_files": 1
+    }
+  },
+  {
+    "i": 7,
+    "files": [
+      {
+        "filename": "src/boolean2_sweep.cpp",
+        "changes": 150
+      }
+    ],
+    "containsContainmentIndexProposal": false
+  }
+]

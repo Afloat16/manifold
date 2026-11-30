@@ -1,0 +1,41 @@
+[
+  {
+    "stage": "build-final",
+    "command": [
+      "taskset",
+      "-c",
+      "3",
+      "/workspace/scratch/bca8d20cf45d/numeric_new/manifold-py/bin/cmake",
+      "--build",
+      "build",
+      "-j",
+      "1"
+    ],
+    "exit_code": 0
+  },
+  {
+    "stage": "native-final",
+    "command": [
+      "taskset",
+      "-c",
+      "3",
+      "./build/test/manifold_test",
+      "--gtest_filter=CrossSection.*:CrossSectionComplex.*:CrossSectionOffsetCorpus.*:Boolean2.*:CBIND.*-CBIND.meshgl_options_short_size_aborts"
+    ],
+    "exit_code": 0
+  },
+  {
+    "stage": "python-final",
+    "command": [
+      "taskset",
+      "-c",
+      "3",
+      "/workspace/scratch/bca8d20cf45d/numeric_new/manifold-py/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "bindings/python/tests"
+    ],
+    "exit_code": 0
+  }
+]

@@ -1,0 +1,13 @@
+[1/13] Building CXX object src/CMakeFiles/manifold.dir/boolean2_offset.cpp.o
+[2/13] Linking CXX shared library src/libmanifold.so.3.5.1
+[3/13] Creating library symlink src/libmanifold.so.3 src/libmanifold.so
+[4/13] Linking CXX shared library bindings/c/libmanifoldc.so.3.5.1
+[5/13] Linking CXX shared module bindings/python/manifold3d.cpython-312-x86_64-linux-gnu.so
+[6/13] Linking CXX shared library samples/libsamples.so.3.5.1
+[7/13] Creating library symlink bindings/c/libmanifoldc.so.3 bindings/c/libmanifoldc.so
+[8/13] Generating manifold3d.pyi
+[9/13] Creating library symlink samples/libsamples.so.3 samples/libsamples.so
+[10/13] Running utility command for manifold3d_stub
+[11/13] Linking CXX executable test/manifold_test
+[12/13] Linking CXX executable extras/perfTest
+[13/13] Linking CXX executable extras/largeSceneTest

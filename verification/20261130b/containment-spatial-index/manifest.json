@@ -1,0 +1,79 @@
+{
+  "source_commit": "b8251dc941ac261270fba3ccbbfc4532a3c43f20",
+  "source_tree": "701c229839d4f7c2e38296b3bb44e9af4561be97",
+  "base": "a945474eafae5e64c47d3a809d52be556985c607",
+  "files": {
+    "README.md": {
+      "bytes": 7464,
+      "sha256": "0da678ae542356a177a9e27b23fac8f121c97e38fe7c99118a1e894cfb830e2c"
+    },
+    "benchmark-summary.json": {
+      "bytes": 14076,
+      "sha256": "23fcf528d63e447f36e6c927ecbbdcaa8a4dd2ddc89b2ab5f11736f8422b83a9"
+    },
+    "benchmark_manifold_containment.py": {
+      "bytes": 4739,
+      "sha256": "35bd0e2a8e27ad5b9f5c32bb6ee36059b22d6ad91bd1bf5cfd896d8aea285ec0"
+    },
+    "finish_manifold_containment_validation.py": {
+      "bytes": 1619,
+      "sha256": "92ee8c5bfd8f6a0f37690ba39b9251bdd17c79f99db3d5c55fa9a668040afe67"
+    },
+    "manifold-containment-build-final.log": {
+      "bytes": 830,
+      "sha256": "3b0f9d831c4d9d954cb0f304c97c80e50f15f20fe3d7586487de27d5d63dd4be"
+    },
+    "manifold-containment-configure.log": {
+      "bytes": 2939,
+      "sha256": "9a14e11a15bf6f55cdf164a86c5f3578cf8a7bc257bc7c1e7c4caa8d15153829"
+    },
+    "manifold-containment-final-validation.log": {
+      "bytes": 4071,
+      "sha256": "450a56f3b85d382cfdaa50cf03c334437bcfe04679c3b11f358f4cf71b63c332"
+    },
+    "manifold-containment-fork-audit.json": {
+      "bytes": 44516,
+      "sha256": "f98ab7bcb5b5e9e7ef5cdb988a337ea56e900f411c7241749375308ef74bbb11"
+    },
+    "manifold-containment-native-final.log": {
+      "bytes": 28006,
+      "sha256": "3c50f673b8036fde1499910d9016665ea9be004375e2d269841828a4efc4b40d"
+    },
+    "manifold-containment-python-final.log": {
+      "bytes": 271,
+      "sha256": "2c6f1ae6344e2f8e9211eb70aec48e2b736b4732cd1045e72db3c8f270c214e7"
+    },
+    "manifold-containment-source-publication.json": {
+      "bytes": 472,
+      "sha256": "7ef7b2d5cbd35609a586e36bf129352a595bec92f43b556daf8c5ba442e3ac34"
+    },
+    "manifold-containment-upstream-audit.json": {
+      "bytes": 508643,
+      "sha256": "d01bbd7ceb0ad7d070255a282bfa7b31f257a94cf3cf6b8597ae2b4271e44ea3"
+    },
+    "manifold-containment-upstream-extra-audit.json": {
+      "bytes": 110060,
+      "sha256": "7b2552d8cab3c8c0e7a96daf4a879f466cc69a79d2d75ef79ddd7d3e15fd5574"
+    },
+    "manifold-containment-validation-final.json": {
+      "bytes": 821,
+      "sha256": "7ebace630b8b1425bd2e06392b22ddaae757fdc38fd7197c80d292cbd46e86d7"
+    },
+    "manifold-positive-parents-excluded.json": {
+      "bytes": 468,
+      "sha256": "cee753ca56e8010a22c7a1c2ee3b4d2e178fa6534afa88565e7e66c1ad6f62df"
+    },
+    "raw-benchmark-runs.tar.xz": {
+      "bytes": 177128,
+      "sha256": "1ea650bacc9ff67621de8a4cb24ff29e1b5fd7db358c29b8ecc1af34b33460b7"
+    },
+    "run_manifold_containment_bench.py": {
+      "bytes": 2300,
+      "sha256": "854a205de1aac10d5f3e9bd2447ee5d61e02cfdde7a13152bcfaa14c05ad9e5f"
+    },
+    "source.patch": {
+      "bytes": 7066,
+      "sha256": "057ece77a633c6aa2f90b5f1b8e6dd0f9f036020e732a2fef7d9ae67668a89b5"
+    }
+  }
+}
