@@ -1,0 +1,56 @@
+name: Hull simplex regression validation
+
+on:
+  push:
+    branches:
+      - validate/hull-simplex-20261202-83dd9a44
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: debug-serial
+            debug: 'ON'
+            parallel: 'OFF'
+          - mode: release-parallel
+            debug: 'OFF'
+            parallel: 'ON'
+    steps:
+      - name: Check out validation harness
+        uses: actions/checkout@v7
+      - name: Check out exact candidate source
+        uses: actions/checkout@v7
+        with:
+          repository: Afloat16/manifold
+          ref: 83dd9a44ca6907742f1784e0005510fc84a0f866
+          path: source
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install build dependencies without a shared apt cache
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y cmake ninja-build libgtest-dev libtbb-dev
+          python -m pip install clang-format==20.1.8
+      - name: Validate candidate, old behavior controls, and complete C++ suite
+        env:
+          MODE: ${{ matrix.mode }}
+          DEBUG: ${{ matrix.debug }}
+          PARALLEL: ${{ matrix.parallel }}
+        run: python .github/scripts/hull_simplex_validation_20261202.py
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: hull-simplex-${{ matrix.mode }}
+          path: hull-results/
+          if-no-files-found: warn
