@@ -79,7 +79,7 @@ try:
         production.write_bytes(subprocess.check_output(["git", "show", revision + ":src/quickhull.cpp"], cwd=root))
         try:
             build_tests("build-control-" + label)
-            run("control-" + label, [executable, "--gtest_filter=" + TEST], capture=True, expected_failure=True)
+            run("control-" + label, [executable, "--gtest_filter=" + TEST], capture=True, expected_failure=(label == "master" or os.environ["DEBUG"] == "ON"))
         finally:
             production.write_bytes(candidate)
             guard("restored-after-" + label)

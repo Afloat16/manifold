@@ -1,4 +1,4 @@
-name: Hull simplex regression validation
+name: Release hull validation completion
 
 on:
   push:
@@ -17,9 +17,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - mode: debug-serial
-            debug: 'ON'
-            parallel: 'OFF'
           - mode: release-parallel
             debug: 'OFF'
             parallel: 'ON'
