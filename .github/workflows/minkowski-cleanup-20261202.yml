@@ -1,0 +1,55 @@
+name: Empty Minkowski cleanup validation
+
+on:
+  push:
+    branches:
+      - validate/minkowski-cleanup-20261202-7ea99614
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: ${{ matrix.mode }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: debug-serial
+            debug: 'ON'
+            parallel: 'OFF'
+          - mode: release-parallel
+            debug: 'OFF'
+            parallel: 'ON'
+    steps:
+      - name: Check out validation harness
+        uses: actions/checkout@v7
+      - name: Check out exact candidate source
+        uses: actions/checkout@v7
+        with:
+          repository: Afloat16/manifold
+          ref: 7ea9961401cf3cb13fd58d83dfdca2c986eb91c0
+          path: source
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install dependencies without a shared apt cache
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y cmake ninja-build libgtest-dev libtbb-dev
+          python -m pip install clang-format==20.1.8
+      - name: Validate the exact cleanup candidate
+        env:
+          MODE: ${{ matrix.mode }}
+          DEBUG: ${{ matrix.debug }}
+          PARALLEL: ${{ matrix.parallel }}
+        run: python .github/scripts/minkowski_cleanup_validation_20261202.py
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: minkowski-cleanup-${{ matrix.mode }}
+          path: minkowski-results/
+          if-no-files-found: warn
